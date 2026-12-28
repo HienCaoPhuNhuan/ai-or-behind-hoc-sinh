@@ -1,0 +1,583 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143847"><title>Kỹ thuật prompt cơ bản | AI or BEHIND</title><link rel="stylesheet" href="style.css"></head><body><header><div class="bar"><a class="brand" href="index.html"><span class="brandmark">AI</span><span>AI or BEHIND<span class="small">THPT PHÚ NHUẬN · 2026–2027</span></span></a><a class="nav" href="index.html">8 bài học</a></div></header><main class="lesson"><div class="crumb"><a href="index.html">Trang chủ</a> / Bài 04</div><div class="lesson-intro"><div class="kicker">Prompt · 20 câu luyện</div><h1>Bài 04. Kỹ thuật prompt cơ bản</h1><p>Viết yêu cầu rõ ràng cho văn bản, hình ảnh và video.</p><button onclick="window.print()">In / lưu PDF</button></div><div class="lesson-grid"><aside><h2>Nội dung bài</h2><a href="#mục-tiêu">1. Mục tiêu</a><a href="#prompt-là-gì">2. Prompt là gì?</a><a href="#prompt-để-khai-thác-tóm-tắt-và-tạo-văn-bản-mục-2.1">3. Prompt để khai thác, tóm tắt và tạo văn bản — mục 2.1</a><a href="#prompt-chuyển-đổi-nội-dung-mục-2.2">4. Prompt chuyển đổi nội dung — mục 2.2</a><a href="#prompt-tạo-và-chỉnh-sửa-hình-ảnh-mục-2.3">5. Prompt tạo và chỉnh sửa hình ảnh — mục 2.3</a><a href="#prompt-tạo-và-chuyển-đổi-video-mục-2.4">6. Prompt tạo và chuyển đổi video — mục 2.4</a><a href="#hoạt-động-tự-học">7. Hoạt động tự học</a><a href="#từ-vựng-song-ngữ">8. Từ vựng song ngữ</a><a href="#luyện-tập-bài-04-20-câu-đáp-án-tách-riêng">9. Luyện tập Bài 04 (20 câu, đáp án tách riêng)</a><a href="#tự-đánh-giá">10. Tự đánh giá</a><a href="#ghi-chú-phạm-vi">Ghi chú phạm vi</a></aside><article class="prose"><h1 id="bài-04.-kỹ-thuật-prompt-cơ-bản">BÀI 04. KỸ THUẬT PROMPT CƠ BẢN</h1>
+<h2 id="mục-tiêu">1. Mục tiêu</h2>
+<ul>
+<li>Viết prompt phù hợp để thu thập/khai thác thông tin, tóm tắt, sáng tạo ý tưởng (2.1).</li>
+<li>Tái định dạng, biên tập, trực quan hóa, chuyển loại nội dung, dịch, cá nhân hóa (2.2).</li>
+<li>Viết prompt để tạo/chỉnh hình ảnh, mô tả ảnh và khám phá ý tưởng (2.3).</li>
+<li>Nhận biết các yêu cầu khi tạo/chỉnh video: chuyển động, nội suy, tô màu, avatar, thêm/xóa đối tượng và phụ đề (2.4).</li>
+<li>Kiểm tra đầu ra và hiểu giới hạn công cụ, quyền riêng tư và quyền sử dụng nội dung.</li>
+</ul>
+<h2 id="prompt-là-gì">2. Prompt là gì?</h2>
+<p>Prompt (lời nhắc/chỉ dẫn) là đầu vào dùng để giao nhiệm vụ, đặt câu hỏi hoặc mô tả kết quả người dùng muốn nhận. Prompt có thể gồm văn bản, tệp hoặc các phương thức khác nếu công cụ hỗ trợ.</p>
+<p>Prompt engineering (kỹ thuật thiết kế lời nhắc) là việc xây dựng, đánh giá và cải thiện các yêu cầu nhằm hướng tới đầu ra hữu ích hơn. Một prompt hiệu quả có thể giảm hiểu nhầm, nhưng không bảo đảm sự thật hoặc thay thế việc kiểm tra.</p>
+<h3 id="những-thành-phần-thường-hữu-ích">2.1. Những thành phần thường hữu ích</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Thành phần</th>
+<th>Câu hỏi giúp viết rõ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nhiệm vụ (task)</td>
+<td>Muốn công cụ làm gì?</td>
+</tr>
+<tr class="even">
+<td>Ngữ cảnh (context)</td>
+<td>Dựa vào nội dung nào, dành cho ai?</td>
+</tr>
+<tr class="odd">
+<td>Dữ liệu đầu vào (input)</td>
+<td>Văn bản, ảnh, bảng hay mô tả nào được phép dùng?</td>
+</tr>
+<tr class="even">
+<td>Yêu cầu/ràng buộc (constraints)</td>
+<td>Độ dài, ngôn ngữ, phạm vi, điều không được thêm?</td>
+</tr>
+<tr class="odd">
+<td>Định dạng đầu ra (output format)</td>
+<td>Danh sách, bảng, dàn ý, ảnh hay video nào?</td>
+</tr>
+<tr class="even">
+<td>Tiêu chí kiểm tra</td>
+<td>Đầu ra nào được coi là đạt? Phần nào phải xác minh?</td>
+</tr>
+</tbody>
+</table>
+<p>Không cần prompt nào cũng có đủ sáu thành phần. Câu hỏi đơn giản có thể ngắn. Nhiệm vụ phức tạp hoặc cần kiểm chứng nguồn thường đòi hỏi nhiều yêu cầu hơn. Đây là khung học tập gợi ý, không phải cấu trúc bắt buộc của đề thi.</p>
+<h3 id="so-sánh-prompt-mơ-hồ-và-cụ-thể">2.2. So sánh prompt mơ hồ và cụ thể</h3>
+<p><strong>Prompt A:</strong> “Viết về AI.”</p>
+<p><strong>Prompt B:</strong> “Hãy viết đoạn 120–150 từ bằng tiếng Việt giải thích AI tạo sinh cho học sinh lớp 10 chưa biết AI. Nêu một ví dụ trong học tập và một giới hạn cần kiểm chứng. Không đưa số liệu chưa được cung cấp.”</p>
+<p>Prompt B xác định đối tượng, chủ đề, độ dài, nội dung và giới hạn; có khả năng cho kết quả gần yêu cầu hơn. Sau khi nhận đầu ra, vẫn phải kiểm tra tính chính xác của khái niệm, độ dài và việc tuân theo giới hạn.</p>
+<h3 id="công-thức-thực-hành">2.3. Công thức thực hành</h3>
+<pre><code>MỤC TIÊU + NGỮ CẢNH/DỮ LIỆU + YÊU CẦU + ĐỊNH DẠNG
+             ↓
+             PROMPT
+             ↓
+             ĐẦU RA
+             ↓
+   KIỂM TRA, CHỈNH SỬA HOẶC HỎI LẠI</code></pre>
+<p>Bài 05 sẽ rèn kỹ thuật tinh chỉnh nâng cao. Bài 04 tập trung xác định đúng loại tác vụ và đưa yêu cầu phù hợp.</p>
+<h2 id="prompt-để-khai-thác-tóm-tắt-và-tạo-văn-bản-mục-2.1">3. Prompt để khai thác, tóm tắt và tạo văn bản — mục 2.1</h2>
+<h3 id="khai-thác-thông-tin-information-gathering">3.1. Khai thác thông tin (information gathering)</h3>
+<p><strong>Tình huống:</strong> Em cần tìm hiểu cách phân loại rác nhưng chưa biết nguồn nào phù hợp.</p>
+<p>Prompt tham khảo:</p>
+<blockquote>
+<p>Hãy đề xuất 5 câu hỏi cần tìm hiểu về phân loại rác trong trường học, kèm loại nguồn cần tìm cho từng câu (ví dụ cơ quan quản lý, tài liệu khoa học). Nếu không có quyền truy cập nguồn, không bịa tên tài liệu hay đường dẫn.</p>
+</blockquote>
+<p>Nếu hỏi sự kiện hiện thời, công cụ phải có khả năng truy xuất nguồn hoặc em cần tự tìm. <strong>AI tạo danh sách nội dung cần tìm khác với việc thật sự truy xuất và đọc bằng chứng.</strong></p>
+<p><strong>Kiểm tra:</strong> câu hỏi có trọng tâm không? nguồn có phù hợp không? có URL/tài liệu thật hay chỉ là đề xuất? Dùng ngày truy cập và văn bản gốc để xác minh.</p>
+<h3 id="tóm-tắt-summarization">3.2. Tóm tắt (summarization)</h3>
+<p>Dữ liệu giả lập (không phải số liệu thật):</p>
+<blockquote>
+<p>Nhóm môi trường thử thu gom giấy ở hai khu vực giả định A và B. Trong ba ngày, A thu 8 kg còn B thu 5 kg. Nhóm chưa khảo sát số học sinh hoặc sự khác biệt thời gian sử dụng giữa hai khu vực.</p>
+</blockquote>
+<p>Prompt:</p>
+<blockquote>
+<p>Tóm tắt đoạn trên thành 3 gạch đầu dòng. Giữ nguyên các số liệu, ghi rõ đây là ví dụ giả định, không kết luận khu vực A có ý thức tốt hơn B vì thiếu dữ kiện.</p>
+</blockquote>
+<p><strong>Kiểm tra bắt buộc:</strong> 8 kg và 5 kg không bị đổi, không thêm tỷ lệ hoặc nguyên nhân thiếu căn cứ. Tóm tắt không được lược bỏ điều kiện hoặc giới hạn làm thay đổi ý nghĩa.</p>
+<h3 id="tạo-nội-dung-và-ý-tưởng-content-creation-and-ideation">3.3. Tạo nội dung và ý tưởng (content creation and ideation)</h3>
+<p>Prompt:</p>
+<blockquote>
+<p>Đề xuất 5 ý tưởng truyền thông giảm rác nhựa cho CLB học sinh THPT, mỗi ý gồm mục tiêu và hoạt động dễ thực hiện. Chỉ dùng các vật liệu an toàn, không giả định ngân sách hay số liệu thực tế. Trình bày bảng.</p>
+</blockquote>
+<p>Đây là tạo sinh ý tưởng, không phải chứng minh các ý tưởng sẽ hiệu quả. Học sinh cần đánh giá tính khả thi, chi phí, người thực hiện, sự phù hợp với nội quy.</p>
+<h3 id="chọn-prompt-thích-hợp">3.4. Chọn prompt thích hợp</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tác vụ</th>
+<th>Từ khóa yêu cầu</th>
+<th>Tiêu chí kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tìm hiểu</td>
+<td>Gợi ý câu hỏi, nguồn cần tìm, giải thích phạm vi</td>
+<td>Nguồn và dữ kiện xác thực</td>
+</tr>
+<tr class="even">
+<td>Tóm tắt</td>
+<td>Nêu ý chính, giữ số liệu, giới hạn độ dài</td>
+<td>Không thêm/bớt sai ý</td>
+</tr>
+<tr class="odd">
+<td>Tạo ý tưởng</td>
+<td>Đề xuất phương án, tiêu chí, đối tượng</td>
+<td>Đa dạng, phù hợp, khả thi</td>
+</tr>
+<tr class="even">
+<td>Soạn văn bản</td>
+<td>Tạo bản nháp, giọng văn, định dạng</td>
+<td>Đúng thông tin, không cam kết ngoài dữ liệu</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prompt-chuyển-đổi-nội-dung-mục-2.2">4. Prompt chuyển đổi nội dung — mục 2.2</h2>
+<h3 id="tái-định-dạng-reformatting">4.1. Tái định dạng (reformatting)</h3>
+<p>Yêu cầu: “Chuyển đoạn văn trên thành bảng gồm Hoạt động – Người thực hiện – Thời hạn. Nếu thiếu người thực hiện hoặc ngày, ghi ‘Chưa xác định’; không tự bổ sung.”</p>
+<p>Dùng khi tổ chức lại nội dung nhưng bảo toàn dữ kiện. Nếu bảng sai cột hoặc thiếu dữ liệu, sửa đầu ra hoặc chỉ dẫn.</p>
+<h3 id="biên-tập-và-hiệu-đính-editing-proofreading">4.2. Biên tập và hiệu đính (editing, proofreading)</h3>
+<p>Yêu cầu: “Sửa lỗi chính tả, dấu câu và câu rườm rà trong đoạn văn. Giữ nguyên thông tin, tên riêng và số liệu. Liệt kê thay đổi quan trọng.”</p>
+<p>Biên tập không đồng nghĩa kiểm chứng sự thật. Công cụ có thể sửa sai tên riêng hoặc làm thay đổi sắc thái; đọc lại bản gốc và bản sửa.</p>
+<h3 id="trực-quan-hóa-visualization">4.3. Trực quan hóa (visualization)</h3>
+<p>Dữ liệu giả định:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Ngày</th>
+<th style="text-align: right;">Lượng giấy thu gom (kg)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Thứ Hai</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td>Thứ Ba</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td>Thứ Tư</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>Yêu cầu: “Đề xuất biểu đồ cột cho ba ngày, trục ngang là ngày, trục dọc là kg từ 0. Viết tiêu đề, nhãn trục và mô tả xu hướng. Không tự thêm ngày hoặc số liệu.”</p>
+<p>Kiểm tra: trục, đơn vị, thứ tự, điểm 2–5–3, tỷ lệ biểu diễn. Tạo biểu đồ bằng công cụ phù hợp nếu chatbot chỉ đưa mô tả hoặc mã. Không xem hình biểu đồ trông đẹp là bằng chứng số liệu đúng.</p>
+<h3 id="chuyển-phương-tiệntrình-bày-transformation">4.4. Chuyển phương tiện/trình bày (transformation)</h3>
+<ul>
+<li>Đoạn bài báo → dàn ý slide: nêu số slide, ý chính, đối tượng, nguồn.</li>
+<li>Văn bản → kịch bản giọng đọc: chỉ định thời lượng dự kiến, nhịp, giọng điệu; kiểm tra liệu công cụ có tạo được tệp âm thanh.</li>
+<li>Biên bản → bản tóm tắt hành động: giữ các quyết định, người phụ trách nếu có, thời hạn; nếu thiếu ghi rõ.</li>
+</ul>
+<p>Ví dụ: “Chuyển bài giới thiệu môi trường thành dàn ý 4 slide. Mỗi slide 1 thông điệp, tối đa 3 gạch đầu dòng, gợi ý hình minh họa gốc; không thêm dữ kiện.”</p>
+<h3 id="dịch-translation">4.5. Dịch (translation)</h3>
+<p>Prompt: “Dịch đoạn tiếng Anh sau sang tiếng Việt cho học sinh THPT. Giữ thuật ngữ ‘token’, ‘dataset’, ‘Transformer’ trong ngoặc sau bản dịch. Nếu thuật ngữ có nhiều cách hiểu, ghi chú chứ không tự thay nghĩa.”</p>
+<p>Kiểm tra: số liệu/đơn vị, tên riêng, từ viết tắt, bối cảnh và thuật ngữ; bản dịch tự nhiên có thể vẫn sai nghĩa.</p>
+<h3 id="cá-nhân-hóa-và-điều-chỉnh-độ-khó-personalizationadaptation">4.6. Cá nhân hóa và điều chỉnh độ khó (personalization/adaptation)</h3>
+<p>Prompt: “Giải thích tokenization cho học sinh lớp 10 chưa học lập trình, dùng ví dụ một câu tiếng Việt giả lập, không khẳng định ví dụ là token hóa thật của một mô hình. Kết thúc bằng một câu tự kiểm tra.”</p>
+<p>Cá nhân hóa là điều chỉnh cách trình bày cho người học, không cần thu thập danh tính hay dữ liệu nhạy cảm. Có thể cho cùng nội dung hai phiên bản: giải thích trực quan cho người mới, chú giải kỹ thuật cho giáo viên.</p>
+<h2 id="prompt-tạo-và-chỉnh-sửa-hình-ảnh-mục-2.3">5. Prompt tạo và chỉnh sửa hình ảnh — mục 2.3</h2>
+<h3 id="tạo-ảnh-cho-mục-đích-xác-định">5.1. Tạo ảnh cho mục đích xác định</h3>
+<p>Một yêu cầu tạo ảnh có thể nêu chủ thể, bối cảnh, bố cục, ánh sáng, màu sắc, phong cách, tỷ lệ khung hình, chi tiết cần giữ hoặc tránh nếu công cụ hỗ trợ.</p>
+<p>Ví dụ tự tạo:</p>
+<blockquote>
+<p>Tạo minh họa giáo dục về hai thùng phân loại giấy và nhựa trong sân trường giả định, góc nhìn ngang, ánh sáng ban ngày, nền gọn gàng, bố cục để có khoảng trống đặt tiêu đề, tỷ lệ 16:9, không có logo hay người nhận diện được.</p>
+</blockquote>
+<p><strong>Kiểm tra:</strong> minh họa đúng hai vật thể, cấu trúc hợp lý, không xuất hiện chữ sai, dấu hiệu nhận diện không mong muốn, hình ảnh gây hiểu lầm. Nếu cần chữ chính xác, có thể đặt chữ bằng công cụ thiết kế sau khi tạo ảnh, không dựa hoàn toàn vào chữ do AI sinh.</p>
+<h3 id="khám-phá-ý-tưởng-nghệ-thuật">5.2. Khám phá ý tưởng nghệ thuật</h3>
+<p>Prompt: “Đề xuất ba cách bố cục cho một poster truyền thông giảm giấy dùng một lần, mỗi cách mô tả màu chủ đạo, biểu tượng, chỗ đặt tiêu đề và khác biệt về thông điệp; không sao chép poster có sẵn.”</p>
+<p>Đầu ra có thể là văn bản đề xuất hoặc hình minh họa theo khả năng công cụ. Mục đích là khảo sát phương án, không khẳng định một bản thiết kế là đáp án duy nhất.</p>
+<h3 id="chỉnh-sửa-hình-ảnh-hiện-có">5.3. Chỉnh sửa hình ảnh hiện có</h3>
+<p>Ví dụ sử dụng ảnh giả lập về một vật thể:</p>
+<blockquote>
+<p>Giữ nguyên hình dáng và màu sắc của mô hình thùng rác; chỉ thay nền phức tạp bằng nền sáng trung tính. Không thêm chữ, không thêm vật thể, giữ chủ thể ở giữa khung.</p>
+</blockquote>
+<p>Phân biệt <strong>tạo ảnh mới</strong> với <strong>chỉnh vùng của ảnh đầu vào</strong>. Prompt chỉnh sửa nên xác định giữ gì và thay gì. Khả năng xử lý từng vùng, giữ nguyên pixel, độ chính xác phụ thuộc công cụ; chỉ nói “giữ nguyên” không bảo đảm toàn bộ ảnh ngoài vùng chỉnh không đổi. So sánh ảnh trước/sau để kiểm tra chi tiết ngoài ý muốn. Chỉ dùng ảnh được phép.</p>
+<h3 id="mô-tả-ảnh-image-description">5.4. Mô tả ảnh (image description)</h3>
+<p>Prompt: “Mô tả các vật thể có thể quan sát trong ảnh biểu đồ được cấp; ghi rõ phần nhỏ/khó đọc. Không suy ra danh tính, ý định hoặc đặc điểm không thể xác định từ ảnh.”</p>
+<p>Công cụ có thể đọc nhầm chữ, số, vật thể. Chỉ nhận xét điều thấy được và ghi nhận bất định; đối chiếu nguồn gốc ảnh.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Yêu cầu ảnh</th>
+<th>Dạng tác vụ</th>
+<th>Đầu ra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sinh minh họa theo mô tả</td>
+<td>Text-to-image</td>
+<td>Ảnh</td>
+</tr>
+<tr class="even">
+<td>Thay nền, giữ chủ thể</td>
+<td>Image editing</td>
+<td>Ảnh chỉnh</td>
+</tr>
+<tr class="odd">
+<td>Gợi ý 3 cách bố cục</td>
+<td>Ideation</td>
+<td>Ý tưởng văn bản/ảnh mẫu</td>
+</tr>
+<tr class="even">
+<td>Mô tả hình biểu đồ</td>
+<td>Image-to-text</td>
+<td>Văn bản</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prompt-tạo-và-chuyển-đổi-video-mục-2.4">6. Prompt tạo và chuyển đổi video — mục 2.4</h2>
+<p>Các ví dụ dưới đây là bài tập nhận diện yêu cầu, không cần công cụ video trả phí. Công cụ chỉ tạo video khi có tính năng phù hợp; prompt văn bản trên chatbot không tự sinh được tệp video. Khi làm video thật, cần kiểm tra quyền sử dụng ảnh, giọng nói, người xuất hiện; không giả mạo người thật hoặc sử dụng thông tin nhận diện không được phép.</p>
+<h3 id="thêm-chuyển-động-vào-ảnh-image-animation">6.1. Thêm chuyển động vào ảnh (image animation)</h3>
+<p>Yêu cầu: “Từ ảnh minh họa giả lập một chiếc lá trong sân trường, tạo đoạn chuyển động 4 giây với lá rung nhẹ, camera cố định, giữ nền và màu sắc nhất quán.”</p>
+<p>Đầu vào ảnh; đầu ra video/chuỗi khung hình nếu hệ thống hỗ trợ. Kiểm tra chuyển động tự nhiên, biến dạng hình, nhảy cảnh.</p>
+<h3 id="nội-suy-khung-hình-frame-interpolation">6.2. Nội suy khung hình (frame interpolation)</h3>
+<p>Nội suy tạo khung hình trung gian giữa các khung đã có để chuyển động mượt hơn hoặc tăng số khung hình đầu ra tùy mục tiêu.</p>
+<pre><code>Khung có sẵn A  --&gt; [khung trung gian] --&gt;  Khung có sẵn B</code></pre>
+<p>Prompt: “Tạo thêm khung hình trung gian giữa các khung đã cung cấp để chuyển động mượt, giữ đối tượng và hướng di chuyển. Không tự thêm cảnh mới.” Công cụ nội suy có thể không nhận prompt văn bản mà dùng thiết lập kỹ thuật. Hình ảnh trung gian là ước lượng, không phải bằng chứng sự kiện thực.</p>
+<h3 id="tô-màu-video-đen-trắng-colorization">6.3. Tô màu video đen trắng (colorization)</h3>
+<p>Yêu cầu: “Tô màu cho video minh họa đen trắng, ưu tiên màu tự nhiên, giữ chi tiết và độ nhất quán giữa khung hình. Nếu không có thông tin màu gốc, ghi rõ màu chỉ là ước đoán.”</p>
+<p>Màu được sinh không nhất thiết là màu thật trong quá khứ. Đặc biệt với tư liệu lịch sử, ghi rõ đã phục chế/chỉnh màu bằng AI khi sử dụng.</p>
+<h3 id="avatar-đọc-kịch-bản-avatar-video">6.4. Avatar đọc kịch bản (avatar video)</h3>
+<p>Yêu cầu: “Dùng nhân vật hư cấu được cấp quyền, đọc kịch bản 45 từ về môi trường bằng tiếng Việt, giọng trung tính, thêm phụ đề kiểm tra được.” Không dùng ảnh/giọng người thật mà chưa có quyền; không giả danh.</p>
+<p>Kiểm tra phát âm, đồng bộ lời/hình, tên riêng, phụ đề và nội dung.</p>
+<h3 id="thêm-hoặc-loại-bỏ-đối-tượng-object-additionremoval">6.5. Thêm hoặc loại bỏ đối tượng (object addition/removal)</h3>
+<p>Yêu cầu: “Trong video hoạt hình gốc được phép chỉnh sửa, loại bỏ một hộp giấy giả lập xuất hiện ở góc phải, điền nền hợp lý; giữ những đối tượng còn lại.” Kiểm tra chuyển động, bóng đổ, nền giữa các khung. Không chỉnh để xuyên tạc chứng cứ hoặc đánh lừa người xem.</p>
+<h3 id="phụ-đề-tự-động-automated-subtitling">6.6. Phụ đề tự động (automated subtitling)</h3>
+<p>Yêu cầu: “Chép lời từ bản ghi thuyết minh được phép, chia phụ đề ngắn và đồng bộ thời gian; đánh dấu câu không nghe rõ. Không tự sửa số liệu hoặc thêm nội dung nghe không được.”</p>
+<p>Nhận dạng lời nói, phân đoạn và đồng bộ phụ đề có thể sử dụng nhiều kỹ thuật, không nhất thiết tất cả là GenAI. Kiểm tra chính tả, tên riêng, thời gian, tiếng ồn, đoạn chưa rõ.</p>
+<h3 id="bảng-nhận-diện-tác-vụ-video">6.7. Bảng nhận diện tác vụ video</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Thuật ngữ</th>
+<th>Thao tác chính</th>
+<th>Rủi ro/kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Animation</td>
+<td>Thêm chuyển động cho ảnh</td>
+<td>Biến dạng, chuyển động</td>
+</tr>
+<tr class="even">
+<td>Interpolation</td>
+<td>Sinh khung trung gian</td>
+<td>Vật thể/hướng, vệt lỗi</td>
+</tr>
+<tr class="odd">
+<td>Colorization</td>
+<td>Ước lượng màu cho hình đen trắng</td>
+<td>Không xem màu sinh là bằng chứng</td>
+</tr>
+<tr class="even">
+<td>Avatar</td>
+<td>Nhân vật đọc kịch bản</td>
+<td>Quyền dùng ảnh/giọng, nội dung, đồng bộ</td>
+</tr>
+<tr class="odd">
+<td>Object removal/addition</td>
+<td>Chỉnh thành phần trong video</td>
+<td>Tính nhất quán, không xuyên tạc</td>
+</tr>
+<tr class="even">
+<td>Subtitling</td>
+<td>Chép lời và đồng bộ phụ đề</td>
+<td>Nghe nhầm, tên riêng, thời gian</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hoạt-động-tự-học">7. Hoạt động tự học</h2>
+<p><strong>Hoạt động 1.</strong> Từ bảng 2–5–3 kg ở mục 4.3, viết:</p>
+<ul>
+<li>Một prompt tóm tắt số liệu.</li>
+<li>Một prompt yêu cầu biểu đồ.</li>
+<li>Một câu kiểm chứng để xem kết quả có giữ đơn vị và số liệu không.</li>
+</ul>
+<p><strong>Hoạt động 2.</strong> Một CLB muốn làm video giới thiệu dài 30 giây về phân loại rác. Viết hai prompt: (a) bản kịch bản; (b) yêu cầu hình/video cho cảnh mở đầu. Nêu đầu vào và đầu ra, phân biệt bản thảo văn bản với video hoàn chỉnh. Sử dụng nhân vật và số liệu giả định hoặc được phép.</p>
+<p><strong>Hoạt động 3.</strong> So sánh một prompt mơ hồ và một prompt cụ thể theo 6 thành phần ở mục 2.1. Đặt hai tiêu chí kiểm tra đầu ra, ghi nhận điều gì còn chưa xác minh.</p>
+<h2 id="từ-vựng-song-ngữ">8. Từ vựng song ngữ</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>English</th>
+<th>Tiếng Việt</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Prompt / Prompt engineering</td>
+<td>Lời nhắc / kỹ thuật thiết kế prompt</td>
+<td>Yêu cầu cho AI; xây dựng, đánh giá, cải tiến</td>
+</tr>
+<tr class="even">
+<td>Task / Constraints</td>
+<td>Nhiệm vụ / ràng buộc</td>
+<td>Công việc và giới hạn</td>
+</tr>
+<tr class="odd">
+<td>Summarization</td>
+<td>Tóm tắt</td>
+<td>Giữ ý chính, giảm độ dài</td>
+</tr>
+<tr class="even">
+<td>Ideation</td>
+<td>Phát triển ý tưởng</td>
+<td>Đề xuất phương án</td>
+</tr>
+<tr class="odd">
+<td>Reformatting</td>
+<td>Tái định dạng</td>
+<td>Đổi cấu trúc trình bày</td>
+</tr>
+<tr class="even">
+<td>Proofreading / Editing</td>
+<td>Hiệu đính / biên tập</td>
+<td>Sửa lỗi và cách diễn đạt</td>
+</tr>
+<tr class="odd">
+<td>Visualization</td>
+<td>Trực quan hóa</td>
+<td>Biểu diễn thông tin bằng hình/bảng/biểu đồ</td>
+</tr>
+<tr class="even">
+<td>Translation / Adaptation</td>
+<td>Dịch / điều chỉnh</td>
+<td>Chuyển ngôn ngữ hoặc cách trình bày</td>
+</tr>
+<tr class="odd">
+<td>Aspect ratio</td>
+<td>Tỷ lệ khung hình</td>
+<td>Quan hệ chiều rộng và chiều cao</td>
+</tr>
+<tr class="even">
+<td>Image editing</td>
+<td>Chỉnh ảnh</td>
+<td>Thay đổi ảnh được cung cấp</td>
+</tr>
+<tr class="odd">
+<td>Image animation</td>
+<td>Tạo chuyển động từ ảnh</td>
+<td>Tạo chuỗi hình/video</td>
+</tr>
+<tr class="even">
+<td>Frame interpolation</td>
+<td>Nội suy khung hình</td>
+<td>Ước lượng khung giữa các khung có sẵn</td>
+</tr>
+<tr class="odd">
+<td>Colorization</td>
+<td>Tô màu</td>
+<td>Tạo/ước lượng màu cho tư liệu đen trắng</td>
+</tr>
+<tr class="even">
+<td>Avatar</td>
+<td>Nhân vật đại diện số</td>
+<td>Có thể đọc kịch bản nếu công cụ hỗ trợ</td>
+</tr>
+<tr class="odd">
+<td>Object removal</td>
+<td>Xóa đối tượng</td>
+<td>Chỉnh vùng/đối tượng trong ảnh hoặc video</td>
+</tr>
+<tr class="even">
+<td>Automated subtitling</td>
+<td>Tạo phụ đề tự động</td>
+<td>Chép lời và gắn thời điểm</td>
+</tr>
+</tbody>
+</table>
+<h2 id="luyện-tập-bài-04-20-câu-đáp-án-tách-riêng">9. Luyện tập Bài 04 (20 câu, đáp án tách riêng)</h2>
+<p><strong>Một đáp án đúng (01–10)</strong></p>
+<p class="question"><strong>GAI-B04-01 [NB, 2.1].</strong> Prompt là gì trong tương tác GenAI?</p>
+<ul>
+<li>A. Bộ xử lý đồ họa.</li>
+<li>B. Một chứng chỉ quốc tế.</li>
+<li>C. Chỉ dẫn hoặc đầu vào thể hiện nhiệm vụ cần công cụ thực hiện.</li>
+<li>D. Tên tệp kết quả luôn cố định.</li>
+</ul>
+<p class="question"><strong>GAI-B04-02 [TH, 2.1].</strong> Prompt nào phù hợp nhất để tóm tắt bài viết môi trường có số liệu?</p>
+<ul>
+<li>A. “Tóm tắt thành 3 ý, giữ nguyên số và đơn vị, không thêm dữ kiện.”</li>
+<li>B. “Viết lại, thêm số liệu cho hấp dẫn bất kể nguồn.”</li>
+<li>C. “Làm gì đó hay hơn.”</li>
+<li>D. “Xóa hết số liệu rồi tự đoán.”</li>
+</ul>
+<p class="question"><strong>GAI-B04-03 [VD, 2.1].</strong> Em cần tìm hiểu quy định mới nhất nhưng công cụ chỉ có khả năng sinh văn bản, không truy xuất web. Cách làm đúng nhất?</p>
+<ul>
+<li>A. Yêu cầu bịa đường dẫn để tham khảo.</li>
+<li>B. Dùng bản nháp như văn bản chính thức.</li>
+<li>C. Tăng độ dài câu trả lời để đảm bảo đúng.</li>
+<li>D. Yêu cầu gợi ý câu hỏi/loại nguồn cần tra, sau đó tự tìm và kiểm chứng nguồn hiện hành.</li>
+</ul>
+<p class="question"><strong>GAI-B04-04 [TH, 2.2].</strong> Prompt nào có mục đích tái định dạng?</p>
+<ul>
+<li>A. “Sáng tác truyện mới.”</li>
+<li>B. “Chuyển danh sách này thành bảng hai cột, giữ nguyên nội dung.”</li>
+<li>C. “Tìm ảnh trang web.”</li>
+<li>D. “Tạo video từ ảnh.”</li>
+</ul>
+<p class="question"><strong>GAI-B04-05 [TH, 2.2].</strong> Khi yêu cầu AI dịch văn bản chuyên môn, chỉ dẫn nào thích hợp nhất?</p>
+<ul>
+<li>A. “Dịch sang tiếng Việt, giữ thuật ngữ gốc trong ngoặc, không đổi số liệu.”</li>
+<li>B. “Đổi thuật ngữ theo ý thích, không cần bám nghĩa.”</li>
+<li>C. “Bỏ mọi tên riêng.”</li>
+<li>D. “Tự thêm dẫn chứng.”</li>
+</ul>
+<p class="question"><strong>GAI-B04-06 [VD, 2.2].</strong> Với dữ liệu 2, 5, 3 kg theo ba ngày, prompt trực quan hóa tốt nhất là:</p>
+<ul>
+<li>A. “Vẽ biểu đồ cột ghi ngày và đơn vị kg, theo thứ tự giá trị 2, 3, 5.”</li>
+<li>B. “Vẽ biểu đồ đường ghi kg nhưng bỏ nhãn ngày.”</li>
+<li>C. “Vẽ biểu đồ cột theo ngày, nhãn đơn vị kg, giữ đúng 2, 5, 3.”</li>
+<li>D. “Vẽ biểu đồ cột theo ngày, dùng đơn vị phần trăm nhưng giữ nguyên các số 2, 5, 3.”</li>
+</ul>
+<p class="question"><strong>GAI-B04-07 [TH, 2.3].</strong> Em muốn tạo ảnh minh họa mới cho poster có chỗ đặt tiêu đề. Prompt thích hợp nhất:</p>
+<ul>
+<li>A. “Tìm một ảnh bất kỳ và ghi là ảnh của em.”</li>
+<li>B. “Tạo ảnh sân trường giả định với hai thùng phân loại rác, bố cục chừa khoảng trống tiêu đề.”</li>
+<li>C. “Đọc bản ghi âm.”</li>
+<li>D. “Tạo hình giống nguyên logo của người khác để tránh phải xin phép.”</li>
+</ul>
+<p class="question"><strong>GAI-B04-08 [VD, 2.3].</strong> Khi chỉnh nền ảnh được phép sử dụng và muốn giữ nguyên chủ thể, nên:</p>
+<ul>
+<li>A. Chỉ viết “làm đẹp”, không nêu phần giữ lại.</li>
+<li>B. Yêu cầu thay tất cả phần ảnh.</li>
+<li>C. Tin rằng công cụ không bao giờ thay đổi chủ thể.</li>
+<li>D. Chỉ rõ phần thay đổi và phần giữ, rồi đối chiếu trước/sau.</li>
+</ul>
+<p class="question"><strong>GAI-B04-09 [TH, 2.4].</strong> Tạo khung hình trung gian để chuyển động mượt hơn là:</p>
+<ul>
+<li>A. Frame interpolation.</li>
+<li>B. Text proofreading.</li>
+<li>C. Image description.</li>
+<li>D. Translation.</li>
+</ul>
+<p class="question"><strong>GAI-B04-10 [TH, 2.4].</strong> Khi tô màu tư liệu đen trắng bằng mô hình AI, nhận định nào đúng nhất?</p>
+<ul>
+<li>A. Màu mới chắc chắn là màu gốc lịch sử.</li>
+<li>B. Tô màu không làm thay đổi thông tin nhìn thấy.</li>
+<li>C. Màu có thể là ước lượng; cần ghi rõ việc chỉnh màu nếu sử dụng làm tư liệu.</li>
+<li>D. Không cần kiểm tra sự nhất quán qua khung hình.</li>
+</ul>
+<p><strong>Nhiều đáp án (11–14)</strong></p>
+<p class="question"><strong>GAI-B04-11 [NB, 2.1].</strong> Prompt có thể dùng để:</p>
+<ul>
+<li>A. Đề xuất ý tưởng.</li>
+<li>B. Bảo đảm mọi thông tin AI đưa ra luôn đúng.</li>
+<li>C. Tóm tắt đoạn văn.</li>
+<li>D. Soạn bản nháp.</li>
+</ul>
+<p class="question"><strong>GAI-B04-12 [TH, 2.2].</strong> Những hành động nào phù hợp với tác vụ chuyển đổi nội dung?</p>
+<ul>
+<li>A. Đổi đoạn văn thành dàn ý slide.</li>
+<li>B. Dịch sang ngôn ngữ được yêu cầu.</li>
+<li>C. Thay số liệu nguồn bằng số khác không thông báo.</li>
+<li>D. Khi dịch văn bản, được tự đổi số và đơn vị để câu trôi chảy hơn.</li>
+</ul>
+<p class="question"><strong>GAI-B04-13 [TH, 2.3].</strong> Khi viết prompt chỉnh ảnh và chuẩn bị kiểm tra kết quả, những yếu tố nào phù hợp?</p>
+<ul>
+<li>A. Cho rằng ảnh có người thật được phép dùng trong mọi hoàn cảnh.</li>
+<li>B. Chỉ định bối cảnh hoặc bố cục phù hợp và kiểm tra ảnh kết quả.</li>
+<li>C. Nêu vùng hoặc chi tiết cần chỉnh.</li>
+<li>D. Nêu phần cần giữ.</li>
+</ul>
+<p class="question"><strong>GAI-B04-14 [TH, 2.4].</strong> Khi yêu cầu tạo phụ đề tự động, tiêu chí nào cần kiểm tra?</p>
+<ul>
+<li>A. Nội dung có khớp bản ghi được phép sử dụng không.</li>
+<li>B. Bắt buộc thêm lời thoại không nghe được.</li>
+<li>C. Chính tả, tên riêng.</li>
+<li>D. Có thể bỏ kiểm tra mốc bắt đầu và kết thúc nếu lời chép đúng.</li>
+</ul>
+<p><strong>Đúng/Sai (15–16)</strong></p>
+<p class="question"><strong>GAI-B04-15 [TH, 2.2].</strong> “Một bản tóm tắt ngắn hơn nhưng làm sai ý nghĩa hoặc số liệu gốc không đạt yêu cầu.” Chọn Đúng hoặc Sai.</p>
+<p class="question"><strong>GAI-B04-16 [TH, 2.4].</strong> “Chatbot chỉ tạo văn bản vẫn chắc chắn xuất được tệp video hoàn chỉnh nếu prompt có yêu cầu tạo video.” Chọn Đúng hoặc Sai.</p>
+<p><strong>Sắp xếp (17)</strong></p>
+<p class="question"><strong>GAI-B04-17 [VD, 2.1].</strong> Sắp xếp quy trình soạn bản tóm tắt bằng AI:</p>
+<ul>
+<li>A. Kiểm tra đối chiếu bản tóm tắt với văn bản gốc.</li>
+<li>B. Xác định mục đích, người đọc, độ dài và phạm vi.</li>
+<li>C. Cung cấp văn bản được phép và prompt cụ thể.</li>
+<li>D. Nhận bản tóm tắt đầu ra.</li>
+</ul>
+<p><strong>Ghép cặp (18–19)</strong></p>
+<p class="question"><strong>GAI-B04-18 [TH, 2.2].</strong> Ghép loại chuyển đổi với yêu cầu.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Loại</th>
+<th>Yêu cầu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Tái định dạng</td>
+<td>A. Đổi sang tiếng Việt, giữ thuật ngữ</td>
+</tr>
+<tr class="even">
+<td>2. Hiệu đính</td>
+<td>B. Chuyển đoạn văn thành bảng</td>
+</tr>
+<tr class="odd">
+<td>3. Trực quan hóa</td>
+<td>C. Sửa dấu câu mà không đổi nghĩa</td>
+</tr>
+<tr class="even">
+<td>4. Dịch</td>
+<td>D. Biểu diễn số liệu qua biểu đồ</td>
+</tr>
+</tbody>
+</table>
+<p class="question"><strong>GAI-B04-19 [TH, 2.4].</strong> Ghép tác vụ video với mô tả.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tác vụ</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Animation</td>
+<td>A. Chép và đồng bộ lời thoại</td>
+</tr>
+<tr class="even">
+<td>2. Interpolation</td>
+<td>B. Thêm chuyển động cho ảnh</td>
+</tr>
+<tr class="odd">
+<td>3. Colorization</td>
+<td>C. Ước lượng màu cho đoạn đen trắng</td>
+</tr>
+<tr class="even">
+<td>4. Subtitling</td>
+<td>D. Sinh khung hình trung gian</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Chọn sơ đồ (20)</strong></p>
+<p class="question"><strong>GAI-B04-20 [VD, 2.4].</strong> Chọn sơ đồ minh họa đúng nhất quá trình tạo video avatar đọc một kịch bản được phép.</p>
+<pre><code>A. Bảng điểm cá nhân -&gt; tự đăng công khai -&gt; phụ đề
+B. Ảnh đen trắng -&gt; tăng độ phân giải -&gt; màu lịch sử luôn đúng
+C. Kịch bản + avatar hư cấu được phép -&gt; công cụ thích hợp -&gt; video -&gt; rà soát lời và hình
+D. Văn bản -&gt; đếm ký tự -&gt; tệp video chắc chắn hoàn chỉnh</code></pre>
+<h2 id="tự-đánh-giá">10. Tự đánh giá</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Em phân biệt prompt tìm hiểu, tóm tắt và sáng tạo.</label></li>
+<li><label><input type="checkbox" />Em viết được prompt thay đổi định dạng, biên tập, dịch, tạo biểu đồ mà bảo toàn dữ kiện.</label></li>
+<li><label><input type="checkbox" />Em viết được prompt tạo/chỉnh ảnh và kiểm tra điều cần giữ.</label></li>
+<li><label><input type="checkbox" />Em nhận diện 6 tác vụ video cơ bản; không nhầm bản kịch bản với video.</label></li>
+<li><label><input type="checkbox" />Em kiểm tra đầu ra, quyền sử dụng và không cung cấp dữ liệu cá nhân chưa được phép.</label></li>
+</ul>
+<p><strong>Nguồn:</strong> <a href="https://www.pearson.com/content/dam/pearson-sites/shared/documents/pdf/certiport/certiport-ccs-gen-ai-foundations-exam-objectives.pdf">A04 – Exam Objectives, mục 2.1–2.4, tr.2–3</a>; <a href="https://aiorbehind.vn/">A03 – nguồn hội thảo BTC</a>; <a href="https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/vi/README.md">B01 – Microsoft: GenAI for Beginners, bản Việt</a>; <a href="https://www.promptingguide.ai/techniques">B13 – Prompting Techniques</a>; <a href="https://web.dev/learn/ai/prompt-engineering">B16 – Google web.dev: Prompt engineering</a>; <a href="https://learn.microsoft.com/vi-vn/training/modules/responsible-ai/">B17 – Microsoft Learn: AI có trách nhiệm</a>.</p>
+<hr />
+<h2 id="ghi-chú-phạm-vi">Ghi chú phạm vi</h2>
+<p>Tập 2 bao phủ các mục tiêu 1.3–1.6 và 2.1–2.4, bổ sung kiến thức giới hạn đã làm quen ở Tập 1. Ví dụ, sơ đồ và câu hỏi được tự biên soạn, không sao chép đề thi. Các yêu cầu hình/video chỉ minh họa cách giao nhiệm vụ, không khẳng định công cụ cụ thể luôn hỗ trợ chức năng. Bài 05 sẽ tiếp tục các nội dung 3.1–3.4 (cải tiến prompt, kỹ thuật nâng cao); Bài 06–08 bổ sung xác minh thông tin, đạo đức và tổng ôn. Đề luyện tập chưa được thử nghiệm với học sinh. Không suy ra số câu, thời lượng, điểm chấm của GMetrix từ học liệu này.</p>
+<div class="pager"><a href="bai-03.html">Bài 03</a><a href="bai-05.html">Bài 05</a></div></article></div></main><footer>Học liệu tham khảo tự biên soạn · Không phải tài liệu hoặc đề thi chính thức của ban tổ chức.</footer></body></html>
