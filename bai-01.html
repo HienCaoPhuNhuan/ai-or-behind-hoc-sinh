@@ -1,0 +1,510 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143847"><title>AI, ML, DL và GenAI | AI or BEHIND</title><link rel="stylesheet" href="style.css"></head><body><header><div class="bar"><a class="brand" href="index.html"><span class="brandmark">AI</span><span>AI or BEHIND<span class="small">THPT PHÚ NHUẬN · 2026–2027</span></span></a><a class="nav" href="index.html">8 bài học</a></div></header><main class="lesson"><div class="crumb"><a href="index.html">Trang chủ</a> / Bài 01</div><div class="lesson-intro"><div class="kicker">Nền tảng · 20 câu luyện</div><h1>Bài 01. AI, ML, DL và GenAI</h1><p>Phân biệt AI tạo sinh, AI dự báo và các tác vụ AI cơ bản.</p><button onclick="window.print()">In / lưu PDF</button></div><div class="lesson-grid"><aside><h2>Nội dung bài</h2><a href="#mục-tiêu-cần-đạt">1. Mục tiêu cần đạt</a><a href="#trí-tuệ-nhân-tạo-artificial-intelligence-ai">2. Trí tuệ nhân tạo (Artificial Intelligence — AI)</a><a href="#các-chức-năng-ai-khác-nhau">3. Các chức năng AI khác nhau</a><a href="#vì-sao-ai-tạo-sinh-có-thể-mắc-lỗi">4. Vì sao AI tạo sinh có thể mắc lỗi?</a><a href="#hoạt-động-tự-học-không-cần-tài-khoản">5. Hoạt động tự học không cần tài khoản</a><a href="#từ-vựng-song-ngữ">6. Từ vựng song ngữ</a><a href="#luyện-tập-bài-01-20-câu-không-kèm-đáp-án">7. Luyện tập Bài 01 (20 câu — không kèm đáp án)</a><a href="#tự-đánh-giá">8. Tự đánh giá</a></aside><article class="prose"><h1 id="bài-01.-ai-machine-learning-deep-learning-và-generative-ai">BÀI 01. AI, MACHINE LEARNING, DEEP LEARNING VÀ GENERATIVE AI</h1>
+<h2 id="mục-tiêu-cần-đạt">1. Mục tiêu cần đạt</h2>
+<p>Sau bài học, em có thể:</p>
+<ul>
+<li>Phân biệt AI, Machine Learning (ML), Deep Learning (DL) và Generative AI (GenAI).</li>
+<li>Phân biệt tác vụ tạo nội dung, dự báo, phân loại, phân tích, thống kê và tìm kiếm.</li>
+<li>Giải thích tại sao AI tạo sinh có thể hữu ích nhưng cũng có thể đưa ra thông tin sai.</li>
+<li>Chọn cách tiếp cận phù hợp cho một tình huống quen thuộc ở trường học.</li>
+</ul>
+<h2 id="trí-tuệ-nhân-tạo-artificial-intelligence-ai">2. Trí tuệ nhân tạo (Artificial Intelligence — AI)</h2>
+<p>AI là lĩnh vực xây dựng hệ thống có thể thực hiện những nhiệm vụ thường đòi hỏi năng lực nhận biết, suy luận, học hỏi hoặc giải quyết vấn đề. Hệ thống có thể sử dụng quy tắc do con người thiết lập, phương pháp học từ dữ liệu hoặc sự kết hợp nhiều phương pháp.</p>
+<p>Ví dụ:</p>
+<ul>
+<li>Hệ thống nhận diện vật thể trong ảnh.</li>
+<li>Công cụ gợi ý sách dựa trên sở thích.</li>
+<li>Hệ thống tìm đường đi phù hợp với tình trạng giao thông.</li>
+<li>Trợ lý tạo bản nháp bài thuyết trình từ yêu cầu.</li>
+</ul>
+<p>Không phải mọi phần mềm tự động đều là AI. Một bảng tính cộng điểm theo công thức cố định có thể hoạt động tự động mà không cần mô hình học máy. Một thuật toán sắp xếp tên học sinh theo bảng chữ cái cũng không tự trở thành AI chỉ vì xử lý nhanh.</p>
+<h3 id="học-máy-machine-learning-ml">2.1. Học máy (Machine Learning — ML)</h3>
+<p>Thay vì viết thủ công mọi quy tắc, học máy sử dụng dữ liệu để xây dựng mô hình. Trong quá trình huấn luyện, hệ thống điều chỉnh các tham số hoặc thiết lập một phương thức dự đoán phù hợp với dữ liệu và mục tiêu. Sau đó mô hình được dùng cho dữ liệu mới.</p>
+<p><strong>Ví dụ phân loại rác:</strong></p>
+<ul>
+<li>Dữ liệu đầu vào: ảnh chai nhựa, giấy, lon, rác hữu cơ; trong bài tập phân loại có giám sát, mỗi ảnh có nhãn đúng.</li>
+<li>Mục tiêu: nhận biết nhóm vật liệu.</li>
+<li>Kết quả: mô hình đưa ra dự đoán về nhóm của một ảnh mới.</li>
+<li>Đánh giá: dùng dữ liệu kiểm tra chưa tham gia huấn luyện, xem các ảnh bị phân loại nhầm.</li>
+</ul>
+<p>Không thể kết luận một mô hình tốt chỉ vì nó làm đúng các ví dụ đã gặp khi học. Khả năng áp dụng cho trường hợp mới được gọi là <strong>khả năng khái quát hóa (generalization)</strong>.</p>
+<h3 id="học-sâu-deep-learning-dl">2.2. Học sâu (Deep Learning — DL)</h3>
+<p>DL là một nhánh của ML sử dụng mạng nơ-ron có nhiều tầng xử lý. Các tầng có thể học những biểu diễn hữu ích từ dữ liệu. Ví dụ, mạng nhận diện ảnh có thể học những đặc trưng liên quan đến đường biên, hình dạng hoặc kết cấu; các biểu diễn này không nhất thiết được thiết kế thủ công từng đặc trưng.</p>
+<p>Mạng nơ-ron nhân tạo được lấy cảm hứng ở mức khái quát từ hệ thần kinh, nhưng không phải bản sao não người. Một mô hình có thể thực hiện tốt một nhiệm vụ mà không có hiểu biết giống con người.</p>
+<h3 id="ai-tạo-sinh-generative-ai-genai">2.3. AI tạo sinh (Generative AI — GenAI)</h3>
+<p>AI tạo sinh là loại hệ thống AI hướng tới sinh nội dung mới dựa trên những cấu trúc, quy luật hoặc phân bố đã học và yêu cầu đầu vào. Nội dung có thể là văn bản, hình ảnh, âm thanh, video hay mã chương trình.</p>
+<p>Ví dụ sinh một đoạn giới thiệu về dự án phân loại rác; tạo ảnh minh họa giả định; đề xuất dàn ý poster; viết một bài tập C++ mới. Đầu ra được sinh theo mô hình chứ không nhất thiết là một bản sao hay một câu trả lời đã được lưu sẵn. Tuy vậy, mô hình vẫn có thể lặp lại hoặc tạo nội dung tương tự dữ liệu đã học.</p>
+<h3 id="mối-quan-hệ-giữa-các-khái-niệm">2.4. Mối quan hệ giữa các khái niệm</h3>
+<pre><code>AI  — lĩnh vực rộng, gồm ML và các phương pháp khác
+│
+└── ML — phương pháp học từ dữ liệu
+    │
+    └── DL — học sâu với mạng nơ-ron nhiều tầng
+          ├── Các ứng dụng phân loại/dự đoán
+          └── Nhiều mô hình GenAI hiện đại (LLM, mô hình ảnh...)</code></pre>
+<p><strong>Lưu ý:</strong> Đây là sơ đồ về các lĩnh vực và phương pháp, không phải khẳng định mọi mô hình tạo sinh đều là DL. GenAI mô tả chức năng/mục tiêu tạo nội dung, còn DL mô tả một họ phương pháp xây dựng mô hình. Các phương pháp sinh đơn giản cũng tồn tại ngoài học sâu.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Thuật ngữ</th>
+<th>Câu hỏi nhận diện</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AI</td>
+<td>Hệ thống thực hiện nhiệm vụ thông minh nào?</td>
+<td>Hệ thống hỗ trợ nhận diện vật thể</td>
+</tr>
+<tr class="even">
+<td>ML</td>
+<td>Hệ thống học mẫu từ dữ liệu hay không?</td>
+<td>Dự đoán nhóm rác từ ảnh đã gắn nhãn</td>
+</tr>
+<tr class="odd">
+<td>DL</td>
+<td>Sử dụng mạng nơ-ron nhiều tầng hay không?</td>
+<td>Mạng học sâu nhận biết vật thể</td>
+</tr>
+<tr class="even">
+<td>GenAI</td>
+<td>Hệ thống có sinh nội dung mới hay không?</td>
+<td>Tạo một bản nháp poster mới</td>
+</tr>
+</tbody>
+</table>
+<p>Một công cụ có thể đồng thời kết hợp nhiều kỹ thuật: ứng dụng nhận diện ảnh bằng mô hình học sâu có thể dùng GenAI để giải thích kết quả bằng văn bản. Hãy xem xét <strong>tác vụ đang được thực hiện</strong> trước khi gọi tên loại AI.</p>
+<h2 id="các-chức-năng-ai-khác-nhau">3. Các chức năng AI khác nhau</h2>
+<p>Certiport yêu cầu biết sự khác biệt giữa các nhóm chức năng, không chỉ biết ChatGPT hay các ứng dụng trò chuyện.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Nhóm</th>
+<th>Mục đích</th>
+<th>Ví dụ gần gũi</th>
+<th>Đầu ra thường gặp</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AI tạo sinh (generative)</td>
+<td>Tạo nội dung chưa được cung cấp như nguyên văn</td>
+<td>Viết lời giới thiệu cho CLB khoa học</td>
+<td>Văn bản, ảnh, âm thanh, video</td>
+</tr>
+<tr class="even">
+<td>AI dự báo (predictive)</td>
+<td>Ước tính một kết quả từ dữ liệu hiện có</td>
+<td>Dự báo số chai nhựa thu gom tuần tới</td>
+<td>Số lượng, xác suất, xu hướng</td>
+</tr>
+<tr class="odd">
+<td>AI phân biệt (discriminative)</td>
+<td>Phân biệt hoặc dự đoán nhãn từ đặc trưng đầu vào</td>
+<td>Chọn nhãn giấy/nhựa/kim loại cho ảnh rác</td>
+<td>Nhãn, xác suất thuộc lớp</td>
+</tr>
+<tr class="even">
+<td>AI phân tích (analytical)</td>
+<td>Hỗ trợ phát hiện mẫu, mối liên hệ hoặc giải thích dữ liệu</td>
+<td>Tìm nhóm lớp có xu hướng giảm rác qua dữ liệu tổng hợp</td>
+<td>Thông tin, mô hình, nhóm, kết luận</td>
+</tr>
+<tr class="odd">
+<td>AI thống kê (statistical)</td>
+<td>Dùng phương pháp xác suất và thống kê để mô hình hóa bất định</td>
+<td>Ước tính khoảng biến động của lượng rác hằng tuần</td>
+<td>Ước lượng, phân bố, độ bất định</td>
+</tr>
+</tbody>
+</table>
+<p>Các tên gọi này có thể chồng lấn. Chẳng hạn, một mô hình phân loại cũng là mô hình dự đoán nhãn và có thể dùng thống kê. Một LLM tạo văn bản thường thực hiện dự đoán token ở cấp độ kỹ thuật nhưng tác vụ tổng thể vẫn là tạo sinh. Không nên coi bảng trên là năm nhóm loại trừ tuyệt đối nhau.</p>
+<h3 id="tình-huống-trường-học-xanh">3.1. Tình huống “Trường học xanh”</h3>
+<p>Tổ môi trường muốn theo dõi lượng giấy và nhựa thu được:</p>
+<ol type="1">
+<li><strong>Phân loại:</strong> nhận diện giấy, nhựa, kim loại từ ảnh.</li>
+<li><strong>Phân tích:</strong> tìm nguyên nhân hoặc mối liên hệ từ bảng số liệu đã thu thập; mối liên hệ không tự chứng minh nguyên nhân.</li>
+<li><strong>Dự báo:</strong> ước lượng lượng rác tuần sau với mô hình được kiểm tra.</li>
+<li><strong>Tạo sinh:</strong> sinh nội dung tuyên truyền và gợi ý hoạt động phù hợp.</li>
+<li><strong>Tìm kiếm:</strong> truy cập nguồn chính thức để tìm thông tin về phân loại và xử lý rác.</li>
+</ol>
+<p>Số liệu tự bịa trong bản nháp GenAI không được xem là số liệu khảo sát thật. Mỗi nhiệm vụ cần đúng công cụ và dữ liệu.</p>
+<h3 id="tạo-sinh-không-giống-công-cụ-tìm-kiếm">3.2. Tạo sinh không giống công cụ tìm kiếm</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Đặc điểm</th>
+<th>Công cụ tìm kiếm</th>
+<th>Mô hình tạo sinh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nhiệm vụ cốt lõi</td>
+<td>Tìm và xếp hạng tài liệu phù hợp</td>
+<td>Sinh đầu ra phù hợp yêu cầu</td>
+</tr>
+<tr class="even">
+<td>Ví dụ hỏi</td>
+<td>Tìm văn bản hướng dẫn phân loại rác</td>
+<td>Tạo dàn ý bài trình bày về phân loại rác</td>
+</tr>
+<tr class="odd">
+<td>Kết quả</td>
+<td>Liên kết, trang nguồn và đoạn trích; có thể có tính năng tổng hợp</td>
+<td>Văn bản mới, ảnh hoặc nội dung khác; có thể gắn nguồn nếu công cụ hỗ trợ</td>
+</tr>
+<tr class="even">
+<td>Cách xác minh</td>
+<td>Mở tài liệu gốc, kiểm tra ngày và tác giả</td>
+<td>Đối chiếu đầu ra với nguồn gốc; kiểm tra nguồn được AI đưa ra</td>
+</tr>
+</tbody>
+</table>
+<p>Nhiều sản phẩm ngày nay kết hợp cả tìm kiếm và AI tạo sinh. Một trợ lý có thể truy xuất nguồn trước, sau đó tóm tắt bằng GenAI. Điều quan trọng là phân biệt <strong>truy xuất bằng chứng</strong> và <strong>sinh nội dung</strong>.</p>
+<p>Ví dụ: Nếu cần biết hạn nộp danh sách cuộc thi, hãy kiểm tra trực tiếp thông báo hoặc thể lệ mới nhất. Nếu cần một mẫu kế hoạch tự học, công cụ tạo sinh có thể hỗ trợ soạn. Một câu trả lời nghe tự tin không thay thế văn bản chính thức.</p>
+<h2 id="vì-sao-ai-tạo-sinh-có-thể-mắc-lỗi">4. Vì sao AI tạo sinh có thể mắc lỗi?</h2>
+<p>Mô hình học từ dữ liệu và tạo kết quả dựa trên mẫu đã học, không tự đảm bảo mọi phát biểu là sự thật.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Hạn chế</th>
+<th>Biểu hiện</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ảo giác (hallucination)</td>
+<td>Tạo thông tin, trích dẫn hoặc con số có vẻ hợp lý nhưng không có căn cứ</td>
+<td>Mở nguồn gốc, đối chiếu với tài liệu độc lập</td>
+</tr>
+<tr class="even">
+<td>Thiên kiến (bias)</td>
+<td>Lặp lại định kiến hoặc thiếu đại diện của dữ liệu</td>
+<td>Kiểm tra góc nhìn, mức độ đại diện, ví dụ phản chứng</td>
+</tr>
+<tr class="odd">
+<td>Thiếu cập nhật</td>
+<td>Có thể không biết thay đổi gần đây, tùy dữ liệu và khả năng truy xuất</td>
+<td>Tìm nguồn hiện hành, kiểm tra ngày</td>
+</tr>
+<tr class="even">
+<td>Bất nhất</td>
+<td>Cùng yêu cầu nhưng kết quả có thể thay đổi</td>
+<td>So sánh nhiều kết quả, dùng tiêu chí kiểm chứng</td>
+</tr>
+<tr class="odd">
+<td>Sai bối cảnh</td>
+<td>Hiểu nhầm yêu cầu, đối tượng hoặc dữ liệu</td>
+<td>Làm rõ ngữ cảnh, đầu ra và giới hạn</td>
+</tr>
+<tr class="even">
+<td>Rủi ro dữ liệu</td>
+<td>Có thể làm lộ thông tin nếu cung cấp dữ liệu nhạy cảm</td>
+<td>Dùng dữ liệu giả lập hoặc đã được phép; xem điều khoản công cụ</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ví dụ minh họa giả định:</strong> AI tạo một poster tuyên truyền và nói “THPT Phú Nhuận đã thu gom 350 kg rác tuần trước” dù em chưa cung cấp số liệu. Đó là một tuyên bố chưa được chứng minh, không được đưa vào sản phẩm. Hãy bỏ con số hoặc thay bằng dữ liệu thật sau xác minh.</p>
+<h2 id="hoạt-động-tự-học-không-cần-tài-khoản">5. Hoạt động tự học không cần tài khoản</h2>
+<h3 id="hoạt-động-1-chọn-công-cụ-đúng">Hoạt động 1 — Chọn công cụ đúng</h3>
+<p>Cho mỗi yêu cầu dưới đây, ghi loại tác vụ phù hợp nhất và giải thích một câu:</p>
+<ol type="1">
+<li>Nhận biết ảnh một vỏ lon thuộc nhóm nào.</li>
+<li>Dự đoán lượng giấy thu được tháng tới.</li>
+<li>Xác định văn bản chính thức mới nhất về cuộc thi.</li>
+<li>Sinh ba ý tưởng cho chiến dịch tái chế.</li>
+<li>So sánh lượng rác qua các tháng và tìm mẫu bất thường.</li>
+</ol>
+<h3 id="hoạt-động-2-kiểm-tra-một-câu-trả-lời-ai">Hoạt động 2 — Kiểm tra một câu trả lời AI</h3>
+<p>Câu trả lời giả lập: “Tất cả các loại túi ghi phân hủy sinh học đều có thể ủ tại nhà và không cần phân loại.” Hãy viết:</p>
+<ul>
+<li>Một dấu hiệu khiến em cần kiểm chứng phát biểu.</li>
+<li>Hai thông tin cần tìm để kiểm tra.</li>
+<li>Một phiên bản phát biểu thận trọng khi chưa có bằng chứng đầy đủ.</li>
+</ul>
+<p>Đừng dựa vào việc AI đồng ý với chính lời giải để thay thế việc đối chiếu nguồn.</p>
+<h2 id="từ-vựng-song-ngữ">6. Từ vựng song ngữ</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>English</th>
+<th>Tiếng Việt</th>
+<th>Ý nghĩa ngắn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Artificial Intelligence (AI)</td>
+<td>Trí tuệ nhân tạo</td>
+<td>Lĩnh vực xây dựng hệ thống thực hiện tác vụ thông minh</td>
+</tr>
+<tr class="even">
+<td>Machine Learning (ML)</td>
+<td>Học máy</td>
+<td>Học mẫu từ dữ liệu phục vụ nhiệm vụ</td>
+</tr>
+<tr class="odd">
+<td>Deep Learning (DL)</td>
+<td>Học sâu</td>
+<td>ML sử dụng mạng nơ-ron nhiều tầng</td>
+</tr>
+<tr class="even">
+<td>Generative AI (GenAI)</td>
+<td>AI tạo sinh</td>
+<td>Sinh nội dung mới từ mẫu đã học và đầu vào</td>
+</tr>
+<tr class="odd">
+<td>Predictive AI</td>
+<td>AI dự báo/dự đoán</td>
+<td>Ước tính kết quả theo dữ liệu</td>
+</tr>
+<tr class="even">
+<td>Discriminative model</td>
+<td>Mô hình phân biệt</td>
+<td>Học mối quan hệ giữa đầu vào và nhãn/kết quả</td>
+</tr>
+<tr class="odd">
+<td>Analytical AI</td>
+<td>AI phân tích</td>
+<td>Hỗ trợ phát hiện mẫu, mối liên hệ, thông tin từ dữ liệu</td>
+</tr>
+<tr class="even">
+<td>Statistical AI</td>
+<td>AI thống kê</td>
+<td>Dùng xác suất/thống kê để mô hình hóa</td>
+</tr>
+<tr class="odd">
+<td>Search engine</td>
+<td>Công cụ tìm kiếm</td>
+<td>Truy xuất tài liệu liên quan</td>
+</tr>
+<tr class="even">
+<td>Generalization</td>
+<td>Khái quát hóa</td>
+<td>Áp dụng kiến thức đã học vào dữ liệu mới</td>
+</tr>
+<tr class="odd">
+<td>Hallucination</td>
+<td>Ảo giác AI</td>
+<td>Nội dung không có căn cứ hoặc sai được tạo ra</td>
+</tr>
+<tr class="even">
+<td>Bias</td>
+<td>Thiên kiến</td>
+<td>Xu hướng sai lệch có thể xuất phát từ dữ liệu và nhiều yếu tố khác</td>
+</tr>
+</tbody>
+</table>
+<h2 id="luyện-tập-bài-01-20-câu-không-kèm-đáp-án">7. Luyện tập Bài 01 (20 câu — không kèm đáp án)</h2>
+<p><strong>Trắc nghiệm một đáp án đúng (01–10)</strong></p>
+<p class="question"><strong>GAI-B01-01 [NB, 1.1].</strong> Phát biểu nào giải thích đúng nhất về học máy?</p>
+<ul>
+<li>A. Mọi bộ tính toán công thức đều là học máy.</li>
+<li>B. Hệ thống học mẫu từ dữ liệu để thực hiện một nhiệm vụ.</li>
+<li>C. Hệ thống chỉ sao chép dữ liệu đầu vào.</li>
+<li>D. Hệ thống chỉ dùng phần cứng, không sử dụng mô hình.</li>
+</ul>
+<p class="question"><strong>GAI-B01-02 [NB, 1.1].</strong> Hoạt động nào nổi bật là tác vụ AI tạo sinh?</p>
+<ul>
+<li>A. Sắp danh sách tên theo thứ tự chữ cái.</li>
+<li>B. Đếm số lượt đăng ký.</li>
+<li>C. Gán nhãn “giấy” cho một ảnh.</li>
+<li>D. Tạo lời giới thiệu mới từ chủ đề được giao.</li>
+</ul>
+<p class="question"><strong>GAI-B01-03 [TH, 1.1].</strong> Một hệ thống được huấn luyện để nhận biết ảnh là chai nhựa hay lon kim loại. Tác vụ cốt lõi là gì?</p>
+<ul>
+<li>A. Phân loại.</li>
+<li>B. Tạo sinh hình ảnh.</li>
+<li>C. Tìm kiếm văn bản.</li>
+<li>D. Nén tệp không mất dữ liệu.</li>
+</ul>
+<p class="question"><strong>GAI-B01-04 [TH, 1.1].</strong> Để ước lượng lượng giấy tái chế thu được tháng sau dựa trên dữ liệu các tháng trước, loại tác vụ phù hợp nhất là:</p>
+<ul>
+<li>A. Tạo ảnh minh họa.</li>
+<li>B. Tìm kiếm từ khóa.</li>
+<li>C. Dự báo.</li>
+<li>D. Dịch văn bản.</li>
+</ul>
+<p class="question"><strong>GAI-B01-05 [NB, 1.1].</strong> Phát biểu nào mô tả đúng mối quan hệ ML và DL?</p>
+<ul>
+<li>A. DL bao gồm tất cả AI.</li>
+<li>B. DL là một nhánh của ML thường dùng mạng nơ-ron nhiều tầng.</li>
+<li>C. ML và DL không liên quan.</li>
+<li>D. Mọi hệ thống ML đều là DL.</li>
+</ul>
+<p class="question"><strong>GAI-B01-06 [TH, 1.1].</strong> Một học sinh cần tìm công văn mới nhất về sân chơi AI. Bước đầu nào phù hợp nhất?</p>
+<ul>
+<li>A. Mở nguồn chính thức và kiểm tra ngày/phiên bản văn bản.</li>
+<li>B. Yêu cầu chatbot bịa một ví dụ công văn cho dễ hiểu.</li>
+<li>C. Tạo hình ảnh công văn bằng AI.</li>
+<li>D. Tin vào câu trả lời bất kỳ không có nguồn.</li>
+</ul>
+<p class="question"><strong>GAI-B01-07 [VD, 1.6].</strong> AI soạn bài giới thiệu, trong đó dẫn một nghiên cứu có tên nghe có vẻ khoa học. Em nên làm gì?</p>
+<ul>
+<li>A. Giữ nguyên vì thông tin được viết trôi chảy.</li>
+<li>B. Hỏi lại AI xem có chắc không, rồi chấp nhận nếu nó nói có.</li>
+<li>C. Chỉ sửa chính tả của trích dẫn.</li>
+<li>D. Tìm nghiên cứu gốc và kiểm tra xem nó có tồn tại, hỗ trợ luận điểm hay không.</li>
+</ul>
+<p class="question"><strong>GAI-B01-08 [TH, 1.1].</strong> Nhận xét nào hợp lý về AI dự báo và mô hình phân biệt?</p>
+<ul>
+<li>A. Hai nhóm luôn loại trừ nhau về mặt kỹ thuật.</li>
+<li>B. Cả hai chỉ tạo video.</li>
+<li>C. Phân loại có thể được xem là dự đoán một nhãn; cách gọi phụ thuộc nhiệm vụ.</li>
+<li>D. Chúng chỉ hoạt động khi có công cụ tìm kiếm.</li>
+</ul>
+<p class="question"><strong>GAI-B01-09 [TH, 1.6].</strong> Cùng một yêu cầu, AI tạo hai bản tóm tắt khác nhau. Kết luận nào phù hợp?</p>
+<ul>
+<li>A. Đầu ra có thể khác nhau; cần kiểm tra theo mục tiêu và dữ liệu gốc.</li>
+<li>B. Chắc chắn cả hai đều đúng.</li>
+<li>C. Hai kết quả khác nhau chứng minh AI không sử dụng dữ liệu.</li>
+<li>D. Mọi AI đều có lỗi phần cứng khi kết quả khác nhau.</li>
+</ul>
+<p class="question"><strong>GAI-B01-10 [VD, 1.1].</strong> Một ứng dụng tìm các bài báo phù hợp, rồi viết đoạn tổng hợp mới dựa trên chúng. Nhận xét nào đúng nhất?</p>
+<ul>
+<li>A. Chỉ có tính năng tìm kiếm, không có quá trình tạo đầu ra mới.</li>
+<li>B. Chỉ có tạo sinh, không có truy xuất thông tin.</li>
+<li>C. Mọi đoạn tổng hợp chắc chắn trung thực vì có bài báo.</li>
+<li>D. Ứng dụng kết hợp truy xuất và tạo sinh; vẫn cần kiểm tra nội dung và trích dẫn.</li>
+</ul>
+<p><strong>Chọn tất cả đáp án đúng (11–14)</strong></p>
+<p class="question"><strong>GAI-B01-11 [NB, 1.1].</strong> Những đầu ra nào có thể là sản phẩm GenAI?</p>
+<ul>
+<li>A. Bản thảo email mới từ một đề bài.</li>
+<li>B. Hình minh họa mới theo mô tả.</li>
+<li>C. Giá trị tổng hai số tính bằng công thức cộng cố định, không dùng mô hình.</li>
+<li>D. Bản xếp hạng điểm được sắp xếp bằng quy tắc cố định, không dùng mô hình.</li>
+</ul>
+<p class="question"><strong>GAI-B01-12 [TH, 1.6].</strong> Khi AI cung cấp một con số không có nguồn, hành động nào phù hợp?</p>
+<ul>
+<li>A. Đánh dấu chưa xác minh hoặc loại khỏi bản công bố nếu thiếu bằng chứng.</li>
+<li>B. Kiểm tra thời điểm và đơn vị.</li>
+<li>C. Đối chiếu nguồn gốc đáng tin.</li>
+<li>D. Giữ nguyên vì AI không thể sai số liệu.</li>
+</ul>
+<p class="question"><strong>GAI-B01-13 [TH, 1.1].</strong> Phát biểu nào đúng?</p>
+<ul>
+<li>A. DL là một họ phương pháp ML.</li>
+<li>B. Mọi mô hình dự đoán nhãn đều phải sinh nội dung mới.</li>
+<li>C. Một công cụ có thể phối hợp nhiều chức năng AI.</li>
+<li>D. Mọi phần mềm tự động đều là GenAI.</li>
+</ul>
+<p class="question"><strong>GAI-B01-14 [VD, 1.6].</strong> Khi dùng AI để chuẩn bị bài học, lựa chọn nào giúp giảm rủi ro?</p>
+<ul>
+<li>A. Kiểm tra các tuyên bố trước khi nộp.</li>
+<li>B. Dùng dữ liệu giả lập nếu không cần dữ liệu thật.</li>
+<li>C. Cung cấp thông tin cá nhân của bạn bè cho tiện.</li>
+<li>D. Làm rõ yêu cầu và đối tượng đọc.</li>
+</ul>
+<p><strong>Đúng/Sai (15–16)</strong></p>
+<p class="question"><strong>GAI-B01-15 [TH, 1.1].</strong> “Hệ thống AI phân loại ảnh không nhất thiết phải tạo ra ảnh mới.” Chọn Đúng hoặc Sai.</p>
+<p class="question"><strong>GAI-B01-16 [TH, 1.6].</strong> “Một trích dẫn do AI tạo ra luôn có thật nếu được trình bày đúng định dạng tài liệu tham khảo.” Chọn Đúng hoặc Sai.</p>
+<p><strong>Sắp xếp (17)</strong></p>
+<p class="question"><strong>GAI-B01-17 [VD, 1.6].</strong> Sắp xếp các bước thành quy trình kiểm chứng hợp lý cho một số liệu do AI đưa ra:</p>
+<ul>
+<li>A. Chỉnh sửa hoặc loại bỏ số liệu nếu không xác minh được.</li>
+<li>B. Xác định chính xác số liệu, đơn vị, thời điểm được nêu.</li>
+<li>C. Đối chiếu số liệu với nguồn tìm được.</li>
+<li>D. Tìm tài liệu gốc hoặc nguồn đáng tin cho số liệu.</li>
+</ul>
+<p><strong>Ghép cặp/kéo thả dạng văn bản (18–19)</strong></p>
+<p class="question"><strong>GAI-B01-18 [TH, 1.1].</strong> Ghép nhóm tác vụ (1–4) với ví dụ (A–D).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Nhóm</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Tạo sinh</td>
+<td>A. Tìm văn bản quy định mới nhất</td>
+</tr>
+<tr class="even">
+<td>2. Dự báo</td>
+<td>B. Sáng tác lời giới thiệu cho câu lạc bộ</td>
+</tr>
+<tr class="odd">
+<td>3. Phân loại</td>
+<td>C. Ước lượng lượng giấy tuần sau</td>
+</tr>
+<tr class="even">
+<td>4. Tìm kiếm</td>
+<td>D. Nhận diện một ảnh là chai nhựa hay lon</td>
+</tr>
+</tbody>
+</table>
+<p class="question"><strong>GAI-B01-19 [TH, 1.6].</strong> Ghép hạn chế với dấu hiệu phù hợp.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Hạn chế</th>
+<th>Dấu hiệu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Thiên kiến</td>
+<td>A. AI đưa tên một tài liệu không tồn tại</td>
+</tr>
+<tr class="even">
+<td>2. Ảo giác</td>
+<td>B. Cùng câu hỏi, AI có hai kết quả không giống nhau</td>
+</tr>
+<tr class="odd">
+<td>3. Bất nhất</td>
+<td>C. Dữ liệu chỉ đại diện một nhóm nên kết quả có xu hướng bỏ qua nhóm khác</td>
+</tr>
+<tr class="even">
+<td>4. Thiếu cập nhật</td>
+<td>D. AI dùng lịch thi đã bị thay đổi</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Chọn sơ đồ (20)</strong></p>
+<p class="question"><strong>GAI-B01-20 [TH, 1.1].</strong> Chọn sơ đồ mô tả đúng quan hệ bao hàm giữa ba lĩnh vực. Ký hiệu “⊃” nghĩa là chứa.</p>
+<pre><code>A. ML ⊃ AI ⊃ DL       B. AI ⊃ DL ⊃ ML
+C. AI ⊃ ML ⊃ DL       D. DL ⊃ ML ⊃ AI</code></pre>
+<h2 id="tự-đánh-giá">8. Tự đánh giá</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Em giải thích được AI, ML, DL, GenAI bằng một ví dụ riêng.</label></li>
+<li><label><input type="checkbox" />Em phân biệt được bài toán phân loại, dự báo, tìm kiếm, tạo sinh.</label></li>
+<li><label><input type="checkbox" />Em biết cách kiểm chứng đầu ra AI trước khi sử dụng.</label></li>
+<li><label><input type="checkbox" />Em hiểu vì sao không nên nói mọi hệ thống AI đều là chatbot.</label></li>
+</ul>
+<p><strong>Đọc thêm:</strong> <a href="https://www.pearson.com/content/dam/pearson-sites/shared/documents/pdf/certiport/certiport-ccs-gen-ai-foundations-exam-objectives.pdf">A04 – Exam Objectives, trang 1–2</a>; <a href="https://www.ibm.com/think/topics/ai-model">IBM: AI model</a>; <a href="https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/vi/README.md">Microsoft: GenAI for Beginners tiếng Việt</a>; <a href="https://code.org/en-US/curriculum/how-artificial-intelligence-works">Code.org: How AI Works</a>.</p>
+<hr />
+<div class="pager"><a href="index.html">Trang chủ</a><a href="bai-02.html">Bài 02</a></div></article></div></main><footer>Học liệu tham khảo tự biên soạn · Không phải tài liệu hoặc đề thi chính thức của ban tổ chức.</footer></body></html>
