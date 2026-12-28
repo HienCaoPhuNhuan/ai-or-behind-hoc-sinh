@@ -9,3 +9,5 @@
 - Học liệu Markdown: `hoc-lieu/`.
 
 GitHub Pages xuất bản từ nhánh `main`, thư mục gốc. Không đưa bất kỳ tệp đáp án, hồ sơ thẩm định hoặc học liệu riêng dành cho giáo viên vào repository công khai này.
+
+- [Mã QR học sinh trên GitHub Pages](QR-hoc-sinh.svg).
