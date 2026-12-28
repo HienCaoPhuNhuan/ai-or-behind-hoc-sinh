@@ -1,0 +1,589 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143847"><title>Công cụ và AI đa phương thức | AI or BEHIND</title><link rel="stylesheet" href="style.css"></head><body><header><div class="bar"><a class="brand" href="index.html"><span class="brandmark">AI</span><span>AI or BEHIND<span class="small">THPT PHÚ NHUẬN · 2026–2027</span></span></a><a class="nav" href="index.html">8 bài học</a></div></header><main class="lesson"><div class="crumb"><a href="index.html">Trang chủ</a> / Bài 03</div><div class="lesson-intro"><div class="kicker">Nền tảng · 20 câu luyện</div><h1>Bài 03. Công cụ và AI đa phương thức</h1><p>Chọn, tùy chỉnh công cụ theo đầu vào, đầu ra và giới hạn.</p><button onclick="window.print()">In / lưu PDF</button></div><div class="lesson-grid"><aside><h2>Nội dung bài</h2><a href="#mục-tiêu-cần-đạt">1. Mục tiêu cần đạt</a><a href="#đầu-vào-đầu-ra-và-đa-phương-thức-multimodality">2. Đầu vào, đầu ra và đa phương thức (Multimodality)</a><a href="#mô-hình-công-cụ-và-trợ-lý-tùy-chỉnh">3. Mô hình, công cụ và trợ lý tùy chỉnh</a><a href="#lựa-chọn-công-cụ-đúng-nhiệm-vụ">4. Lựa chọn công cụ đúng nhiệm vụ</a><a href="#hạn-chế-của-genai-và-nguyên-tắc-kiểm-tra">5. Hạn chế của GenAI và nguyên tắc kiểm tra</a><a href="#hoạt-động-tự-học-không-cần-tài-khoản">6. Hoạt động tự học không cần tài khoản</a><a href="#từ-vựng-song-ngữ">7. Từ vựng song ngữ</a><a href="#luyện-tập-bài-03-20-câu-đáp-án-tách-riêng">8. Luyện tập Bài 03 (20 câu, đáp án tách riêng)</a><a href="#tự-đánh-giá">9. Tự đánh giá</a></aside><article class="prose"><h1 id="bài-03.-đa-phương-thức-tùy-chỉnh-lựa-chọn-và-giới-hạn-công-cụ-ai">BÀI 03. ĐA PHƯƠNG THỨC, TÙY CHỈNH, LỰA CHỌN VÀ GIỚI HẠN CÔNG CỤ AI</h1>
+<h2 id="mục-tiêu-cần-đạt">1. Mục tiêu cần đạt</h2>
+<ul>
+<li>Nhận diện phương thức đầu vào (input) và đầu ra (output) của công cụ GenAI.</li>
+<li>Phân biệt mô hình, ứng dụng, trợ lý AI tùy chỉnh và huấn luyện mô hình.</li>
+<li>Chọn công cụ phù hợp với nhiệm vụ, dữ liệu, chi phí, khả năng truy cập và chất lượng mong muốn.</li>
+<li>Nhận ra giới hạn, rủi ro thông tin sai, bất nhất, thiên kiến, quyền riêng tư và cách ứng xử phù hợp.</li>
+</ul>
+<h2 id="đầu-vào-đầu-ra-và-đa-phương-thức-multimodality">2. Đầu vào, đầu ra và đa phương thức (Multimodality)</h2>
+<h3 id="phương-thức-dữ-liệu">2.1. Phương thức dữ liệu</h3>
+<p>Phương thức (modality) là loại biểu diễn thông tin được hệ thống xử lý, ví dụ văn bản, hình ảnh, âm thanh, video. Một công cụ có thể nhận một loại hoặc nhiều loại dữ liệu rồi tạo đầu ra ở một hoặc nhiều phương thức. Không thể suy ra khả năng đó chỉ từ chữ “AI” hoặc từ tên thương hiệu.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phương thức</th>
+<th>Ví dụ đầu vào</th>
+<th>Ví dụ đầu ra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Văn bản (text)</td>
+<td>Câu hỏi, đoạn văn, tài liệu đã trích xuất thành chữ</td>
+<td>Dàn ý, tóm tắt, bản dịch, mã chương trình</td>
+</tr>
+<tr class="even">
+<td>Hình ảnh (image)</td>
+<td>Ảnh một vật thể, bản phác thảo hoặc ảnh chụp biểu đồ</td>
+<td>Mô tả bằng văn bản, ảnh mới hoặc ảnh đã chỉnh sửa tùy nhiệm vụ</td>
+</tr>
+<tr class="odd">
+<td>Âm thanh (audio)</td>
+<td>Bản ghi âm, lời nói</td>
+<td>Bản chép lời, tổng hợp nội dung hoặc âm thanh được tạo mới</td>
+</tr>
+<tr class="even">
+<td>Video</td>
+<td>Đoạn video, khung hình</td>
+<td>Mô tả cảnh, phụ đề, video mới/chỉnh sửa nếu hệ thống hỗ trợ</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Đầu vào/đầu ra là hai câu hỏi khác nhau.</strong> Một công cụ đọc ảnh và trả văn bản không nhất thiết có khả năng tạo ảnh. Một công cụ soạn kịch bản video bằng văn bản không đồng nghĩa có khả năng xuất video.</p>
+<h3 id="các-chuyển-đổi-hay-gặp">2.2. Các chuyển đổi hay gặp</h3>
+<pre><code>Văn bản ──────────&gt; Văn bản       (tóm tắt, dịch, viết mới)
+Văn bản ──────────&gt; Hình ảnh      (mô tả thành ảnh)
+Hình ảnh ─────────&gt; Văn bản       (mô tả ảnh, đọc biểu đồ)
+Hình ảnh + văn bản -&gt; Hình ảnh    (chỉnh ảnh theo yêu cầu)
+Âm thanh ─────────&gt; Văn bản       (nhận dạng lời nói)
+Văn bản ──────────&gt; Âm thanh      (tổng hợp giọng nói)
+Video + văn bản ──&gt; Video         (chỉnh sửa video, nếu hỗ trợ)</code></pre>
+<p>Một số chuyển đổi không nhất thiết là tạo sinh: nhận dạng chữ/ký tự trên ảnh (OCR), chép lời nói (speech-to-text) hoặc chuyển định dạng file có thể là tác vụ nhận dạng/chuyển đổi dùng các kỹ thuật khác. Khi hệ thống dùng thêm GenAI để giải thích, tóm tắt, mở rộng nội dung, hãy phân biệt các giai đoạn.</p>
+<p><strong>Ví dụ:</strong> Em có ảnh một biểu đồ tổng hợp bằng dữ liệu giả định. Một ứng dụng đa phương thức có thể nhận ảnh và câu hỏi rồi giải thích xu hướng bằng văn bản. Nhưng việc đọc nhầm nhãn trục, đơn vị, số nhỏ vẫn có thể xảy ra. Cách kiểm tra là đối chiếu bảng dữ liệu và biểu đồ gốc trước khi đưa ra kết luận.</p>
+<h3 id="ứng-dụng-và-giới-hạn-thực-tế">2.3. Ứng dụng và giới hạn thực tế</h3>
+<ul>
+<li>Một công cụ có thể nhận tệp PDF nhưng chỉ đọc được văn bản có thể trích xuất; bản scan có thể đòi hỏi OCR, bảng biểu/hình ảnh có thể bị hiểu sai.</li>
+<li>Một công cụ đọc ảnh chưa chắc nhận video theo dòng thời gian hoặc âm thanh trong video.</li>
+<li>Các phương thức đầu vào (ví dụ văn bản, ảnh) và phương thức đầu ra (ví dụ văn bản, âm thanh) có thể khác nhau.</li>
+<li>Khả năng, giới hạn kích thước tệp, độ dài, độ phân giải, chính sách và chi phí tùy công cụ, gói sử dụng và phiên bản. Kiểm tra thông tin hiện hành; không học thuộc giới hạn của một ứng dụng như quy tắc cho mọi mô hình.</li>
+</ul>
+<h2 id="mô-hình-công-cụ-và-trợ-lý-tùy-chỉnh">3. Mô hình, công cụ và trợ lý tùy chỉnh</h2>
+<h3 id="mô-hình-khác-ứng-dụng-như-thế-nào">3.1. Mô hình khác ứng dụng như thế nào?</h3>
+<p>Tập 1 đã giới thiệu kiến trúc và mô hình (Transformer, LLM, Diffusion…). Trong thực tế, người dùng thường làm việc với ứng dụng sử dụng mô hình.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Khái niệm</th>
+<th>Nghĩa</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kiến trúc (architecture)</td>
+<td>Cách tổ chức thành phần tính toán của mô hình</td>
+<td>Transformer</td>
+</tr>
+<tr class="even">
+<td>Mô hình (model)</td>
+<td>Hệ thống đã được xây dựng/huấn luyện cho nhiệm vụ</td>
+<td>Mô hình ngôn ngữ hoặc mô hình tạo ảnh</td>
+</tr>
+<tr class="odd">
+<td>Công cụ/ứng dụng (tool/application)</td>
+<td>Giao diện hoặc dịch vụ tích hợp mô hình và tính năng</td>
+<td>Chatbot, ứng dụng tạo/chỉnh ảnh, trợ lý văn phòng</td>
+</tr>
+<tr class="even">
+<td>Trợ lý tùy chỉnh (custom assistant)</td>
+<td>Ứng dụng được thiết lập cho vai trò/quy trình riêng</td>
+<td>Trợ lý hướng dẫn ôn một bài theo tài liệu được cung cấp</td>
+</tr>
+</tbody>
+</table>
+<p>Một ứng dụng có thể dùng nhiều mô hình hoặc chức năng như tìm kiếm, thực thi phép tính, truy xuất tài liệu. Tên sản phẩm đôi khi giống tên mô hình; cần nhìn vào nhiệm vụ và mô tả chức năng.</p>
+<h3 id="tùy-chỉnh-trợ-lý-ai-customizing-an-ai-assistant">3.2. Tùy chỉnh trợ lý AI (customizing an AI assistant)</h3>
+<p>Tùy chỉnh có thể giúp công cụ phù hợp với một công việc cụ thể bằng cách:</p>
+<ul>
+<li><strong>Chỉ dẫn (instructions):</strong> đặt vai trò, mục tiêu, giọng văn, tiêu chí.</li>
+<li><strong>Nguồn tham khảo (reference materials):</strong> cung cấp học liệu hoặc từ điển thuật ngữ được phép sử dụng.</li>
+<li><strong>Cấu hình đầu ra:</strong> yêu cầu bảng, dàn ý, văn bản ngắn, mức độ phù hợp người đọc.</li>
+<li><strong>Công cụ và quyền hạn:</strong> nếu nền tảng hỗ trợ, bật tính năng cần thiết và giới hạn những gì trợ lý được phép truy cập.</li>
+<li><strong>Kiểm tra và cải tiến:</strong> thử nhiều tình huống, nhận diện lỗi, điều chỉnh hướng dẫn.</li>
+</ul>
+<p>Một số nền tảng có tính năng trợ lý tùy chỉnh (ví dụ Custom GPT, Gems, Copilots). Tên được nêu để nhận diện khái niệm, không khẳng định tính năng miễn phí, có sẵn hoặc giống nhau cho mọi tài khoản.</p>
+<p><strong>Ví dụ giả định: Trợ lý ôn AI cho THPT</strong></p>
+<pre><code>Vai trò: Giải thích khái niệm khoa học máy tính cho HS THPT.
+Nguồn: Dùng hai đoạn học liệu mẫu được cấp trong bài tập.
+Quy tắc: Diễn giải bằng tiếng Việt; giữ thuật ngữ Anh trong ngoặc.
+Đầu ra: 3 ý cốt lõi + 1 ví dụ + 1 câu tự kiểm tra.
+Giới hạn: Nếu tài liệu không đủ để trả lời, ghi rằng chưa đủ căn cứ.</code></pre>
+<p>Trợ lý được cấu hình như vậy có thể dùng mô hình đã huấn luyện mà không thay đổi trọng số của nó. Nếu muốn mô hình bảo đảm chỉ dựa vào tài liệu, cần công cụ và cơ chế kiểm soát phù hợp; chỉ dẫn bằng văn bản không phải đảm bảo tuyệt đối.</p>
+<h3 id="không-đánh-đồng-các-cách-tùy-chỉnh">3.3. Không đánh đồng các cách tùy chỉnh</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cách làm</th>
+<th>Có nhất thiết đổi trọng số mô hình?</th>
+<th>Đặc điểm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Viết prompt hoặc đặt chỉ dẫn cố định</td>
+<td>Không</td>
+<td>Hướng dẫn cách trả lời trong ngữ cảnh</td>
+</tr>
+<tr class="even">
+<td>Đưa tài liệu nguồn cho lần xử lý</td>
+<td>Không</td>
+<td>Thêm ngữ cảnh; cần kiểm tra mô hình đã sử dụng đúng</td>
+</tr>
+<tr class="odd">
+<td>Thiết lập trợ lý với kho tài liệu/công cụ</td>
+<td>Không nhất thiết</td>
+<td>Tùy vào hệ thống; có thể kết hợp truy xuất tài liệu</td>
+</tr>
+<tr class="even">
+<td>Fine-tuning (tinh chỉnh mô hình)</td>
+<td>Thường có điều chỉnh tham số của mô hình hoặc thành phần bổ sung được huấn luyện</td>
+<td>Làm mô hình phù hợp hơn với dữ liệu và mục tiêu cụ thể</td>
+</tr>
+<tr class="odd">
+<td>Huấn luyện mô hình từ đầu</td>
+<td>Có</td>
+<td>Xây dựng và học tham số từ dữ liệu; thường tốn nhiều tài nguyên, tùy quy mô</td>
+</tr>
+</tbody>
+</table>
+<p>HS không cần tinh chỉnh mô hình bằng mã hoặc huấn luyện LLM để dự thi vòng cơ sở. Điều quan trọng là nhận biết cách tùy chỉnh phù hợp với nhiệm vụ.</p>
+<h2 id="lựa-chọn-công-cụ-đúng-nhiệm-vụ">4. Lựa chọn công cụ đúng nhiệm vụ</h2>
+<h3 id="quy-trình-chọn-công-cụ">4.1. Quy trình chọn công cụ</h3>
+<pre><code>1. XÁC ĐỊNH VẤN ĐỀ
+   Cần đầu ra gì? Dữ liệu gì? Ai sẽ dùng?
+       ↓
+2. XÁC ĐỊNH GIỚI HẠN
+   Độ tuổi/quyền truy cập, dữ liệu nhạy cảm, chi phí,
+   định dạng, khả năng kiểm chứng, thời gian
+       ↓
+3. SO SÁNH CÔNG CỤ
+   Chức năng, phương thức, độ tin cậy, quyền riêng tư
+       ↓
+4. THỬ TRÊN MẪU AN TOÀN
+   Dùng dữ liệu giả định hoặc được phép
+       ↓
+5. KIỂM TRA ĐẦU RA
+   Sửa, đối chiếu nguồn, đổi công cụ nếu cần</code></pre>
+<p>Việc xác định bài toán trước khi chọn công cụ giúp tránh chọn theo quảng cáo. Công cụ nổi tiếng nhất chưa chắc phù hợp với định dạng và điều kiện của nhiệm vụ.</p>
+<p><strong>Tên công cụ trong đề cương A04 (2024):</strong> ChatGPT, Microsoft Copilot, Google Gemini và Claude là những ví dụ công cụ trợ lý; Adobe Express và Canva hỗ trợ quy trình sáng tạo; Stable Diffusion thuộc nhóm công nghệ tạo ảnh; Azure AI Studio và MetaGPT cũng được nêu trong danh sách nhận diện. Tên, khả năng, chi phí, độ tuổi, quyền sử dụng và phiên bản có thể thay đổi; không coi danh sách này là yêu cầu đăng ký hay khẳng định mọi công cụ hỗ trợ cùng chức năng. So sánh chức năng thực tế trước khi dùng.</p>
+<h3 id="bảng-tiêu-chí">4.2. Bảng tiêu chí</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tiêu chí</th>
+<th>Câu hỏi cần đặt ra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mục đích &amp; chức năng (purpose/functionality)</td>
+<td>Công cụ hỗ trợ tác vụ nào? Có đọc ảnh/tạo video/xử lý văn bản không?</td>
+</tr>
+<tr class="even">
+<td>Dễ sử dụng (ease of use)</td>
+<td>Người dùng có hiểu giao diện, ngôn ngữ và cách kiểm tra?</td>
+</tr>
+<tr class="odd">
+<td>Chi phí (cost)</td>
+<td>Có phí thuê bao, giới hạn miễn phí hoặc phí phát sinh không?</td>
+</tr>
+<tr class="even">
+<td>Cập nhật &amp; hỗ trợ (updates/support)</td>
+<td>Thông tin, hướng dẫn và hỗ trợ có còn hiện hành?</td>
+</tr>
+<tr class="odd">
+<td>Quyền riêng tư &amp; bảo mật (privacy/security)</td>
+<td>Dữ liệu nào được gửi đi? Quyền truy cập, lưu trữ, xử lý thế nào?</td>
+</tr>
+<tr class="even">
+<td>Chất lượng (quality)</td>
+<td>Có đáp ứng tiêu chí chính xác, rõ ràng, phù hợp người đọc?</td>
+</tr>
+<tr class="odd">
+<td>Khả năng tùy chỉnh (customizability)</td>
+<td>Có đặt nguồn, định dạng, giọng văn, vai trò không?</td>
+</tr>
+<tr class="even">
+<td>Điều khiển đầu ra</td>
+<td>Có kiểm soát độ dài, bố cục, tham số tạo đầu ra được hỗ trợ không?</td>
+</tr>
+</tbody>
+</table>
+<p>Không phải công cụ nào cũng hiển thị các thông số như temperature. Một cấu hình có khả năng tùy chỉnh nhiều chưa chắc là lựa chọn tốt nếu làm người dùng khó sử dụng hoặc kết quả không được kiểm chứng.</p>
+<h3 id="tình-huống-chọn-công-cụ">4.3. Tình huống chọn công cụ</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Yêu cầu</th>
+<th>Cách chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tóm tắt bài viết công khai</td>
+<td>Công cụ xử lý văn bản; cung cấp nguyên văn; kiểm tra ý chính</td>
+</tr>
+<tr class="even">
+<td>Tạo minh họa cho poster môi trường</td>
+<td>Công cụ sinh hoặc chỉnh ảnh, có khả năng kiểm soát bố cục; kiểm tra quyền sử dụng</td>
+</tr>
+<tr class="odd">
+<td>Đọc số liệu từ ảnh biểu đồ</td>
+<td>Công cụ có đầu vào ảnh, đầu ra văn bản; đối chiếu số liệu gốc</td>
+</tr>
+<tr class="even">
+<td>Tra cứu hạn thi</td>
+<td>Trang chính thức, công cụ tìm kiếm; nếu dùng GenAI, mở liên kết nguồn thực</td>
+</tr>
+<tr class="odd">
+<td>Xử lý danh sách điểm có thông tin định danh</td>
+<td>Không đưa dữ liệu lên công cụ công cộng tùy tiện. Chọn phương án nội bộ được phép hoặc dùng dữ liệu giả lập</td>
+</tr>
+<tr class="even">
+<td>Tạo phụ đề video</td>
+<td>Công cụ hỗ trợ nhận dạng lời nói/video và xuất phụ đề nếu cần; kiểm tra thời điểm, chính tả và quyền riêng tư</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hạn-chế-của-genai-và-nguyên-tắc-kiểm-tra">5. Hạn chế của GenAI và nguyên tắc kiểm tra</h2>
+<p>GenAI thường tạo nội dung có xác suất/phù hợp ngữ cảnh, không tự bảo đảm tính đúng. Tập 1 đã giới thiệu ảo giác và thiên kiến; ở bài này cần vận dụng vào lựa chọn công cụ và xử lý thông tin.</p>
+<h3 id="các-giới-hạn-thường-gặp">5.1. Các giới hạn thường gặp</h3>
+<ul>
+<li><strong>Độ chính xác:</strong> mô hình có thể bịa sự kiện, nguồn, dữ kiện hoặc số liệu; mạch lạc không đồng nghĩa đúng.</li>
+<li><strong>Thiên kiến:</strong> kết quả có thể phản ánh dữ liệu thiếu đại diện, định kiến có sẵn, cách hỏi hoặc các yếu tố thiết kế.</li>
+<li><strong>Tính nhất quán:</strong> đầu ra có thể thay đổi theo cơ chế lấy mẫu hoặc ngữ cảnh.</li>
+<li><strong>Dữ liệu/khả năng truy xuất:</strong> có thể thiếu dữ kiện mới; tính năng tìm kiếm hoặc truy xuất có giới hạn.</li>
+<li><strong>Tài nguyên và truy cập:</strong> một số nhiệm vụ cần hạ tầng, kết nối, phần mềm, thời gian; công cụ chạy cục bộ và trực tuyến có thể khác nhau.</li>
+<li><strong>Thay đổi nhanh:</strong> khả năng, chính sách, giá và phiên bản có thể thay đổi. Không có một bộ quy tắc duy nhất áp dụng nguyên xi cho mọi công cụ.</li>
+<li><strong>Quyền riêng tư:</strong> dữ liệu gửi vào dịch vụ có thể được xử lý, lưu, chia sẻ hoặc sử dụng theo chính sách cụ thể; không mặc định mọi dịch vụ học từ hội thoại hay mọi dịch vụ bảo đảm không lưu.</li>
+</ul>
+<h3 id="quy-trình-kiểm-chứng">5.2. Quy trình kiểm chứng</h3>
+<ol type="1">
+<li>Tách phát biểu nào cần kiểm tra: tên, thời gian, số lượng, đơn vị, nguồn, quan hệ nhân quả.</li>
+<li>Tìm bằng chứng thích hợp: văn bản chính thức, bảng số liệu, tài liệu gốc.</li>
+<li>Đối chiếu nội dung chứ không chỉ nhìn tên nguồn; kiểm tra ngày và đơn vị.</li>
+<li>Sửa hoặc bỏ dữ kiện không xác minh được.</li>
+<li>Nếu dùng sản phẩm AI, minh bạch về phần AI hỗ trợ và trách nhiệm của người sử dụng.</li>
+</ol>
+<p><strong>Đặc biệt với học sinh:</strong> không nhập CCCD, số điện thoại, mật khẩu, dữ liệu điểm, danh sách lớp, hình ảnh nhận diện của bạn vào công cụ AI không được phép. Xử lý thông tin tổng hợp hoặc dữ liệu giả định để tự học.</p>
+<h2 id="hoạt-động-tự-học-không-cần-tài-khoản">6. Hoạt động tự học không cần tài khoản</h2>
+<p><strong>Hoạt động 1 – Ma trận lựa chọn công cụ.</strong> Chọn một nhiệm vụ: giải thích ảnh biểu đồ môi trường; viết nội dung truyền thông; tạo phụ đề bản ghi giả định. Điền bảng:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Mục</th>
+<th>Câu trả lời của em</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nhiệm vụ và người sử dụng</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Dạng đầu vào/đầu ra</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Đặc điểm công cụ cần có</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Dữ liệu không được chia sẻ</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Cách kiểm tra đầu ra</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hoạt động 2 – Trợ lý tùy chỉnh.</strong> Viết cấu hình gồm vai trò, 2 chỉ dẫn, nguồn được phép dùng, định dạng trả lời, cách báo “chưa đủ căn cứ”. Hãy tự đưa ra 3 tình huống thử trợ lý: câu hỏi đúng phạm vi, câu ngoài phạm vi và yêu cầu nhập thông tin nhạy cảm.</p>
+<h2 id="từ-vựng-song-ngữ">7. Từ vựng song ngữ</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>English</th>
+<th>Tiếng Việt</th>
+<th>Nhận diện</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Input / Output</td>
+<td>Đầu vào / đầu ra</td>
+<td>Dữ liệu gửi và kết quả nhận được</td>
+</tr>
+<tr class="even">
+<td>Modality / Multimodal</td>
+<td>Phương thức / đa phương thức</td>
+<td>Một hoặc nhiều dạng biểu diễn thông tin</td>
+</tr>
+<tr class="odd">
+<td>Text-to-image</td>
+<td>Văn bản thành ảnh</td>
+<td>Tạo ảnh theo mô tả</td>
+</tr>
+<tr class="even">
+<td>Image-to-text</td>
+<td>Ảnh thành văn bản</td>
+<td>Mô tả hoặc nhận dạng thông tin từ ảnh</td>
+</tr>
+<tr class="odd">
+<td>Speech-to-text</td>
+<td>Lời nói thành văn bản</td>
+<td>Chép lời</td>
+</tr>
+<tr class="even">
+<td>Custom assistant</td>
+<td>Trợ lý tùy chỉnh</td>
+<td>Công cụ được cấu hình theo nhiệm vụ</td>
+</tr>
+<tr class="odd">
+<td>Instructions</td>
+<td>Chỉ dẫn</td>
+<td>Điều kiện, vai trò, mục tiêu cho trợ lý</td>
+</tr>
+<tr class="even">
+<td>Fine-tuning</td>
+<td>Tinh chỉnh mô hình</td>
+<td>Huấn luyện bổ sung có điều chỉnh tham số/thành phần</td>
+</tr>
+<tr class="odd">
+<td>Privacy / Security</td>
+<td>Quyền riêng tư / bảo mật</td>
+<td>Bảo vệ dữ liệu và quyền truy cập</td>
+</tr>
+<tr class="even">
+<td>PII</td>
+<td>Thông tin định danh cá nhân</td>
+<td>Thông tin có khả năng nhận diện một người</td>
+</tr>
+<tr class="odd">
+<td>Hallucination / Bias</td>
+<td>Ảo giác / thiên kiến</td>
+<td>Nội dung sai/không căn cứ; xu hướng sai lệch</td>
+</tr>
+<tr class="even">
+<td>Consistency</td>
+<td>Tính nhất quán</td>
+<td>Mức ổn định của kết quả theo tiêu chí</td>
+</tr>
+</tbody>
+</table>
+<h2 id="luyện-tập-bài-03-20-câu-đáp-án-tách-riêng">8. Luyện tập Bài 03 (20 câu, đáp án tách riêng)</h2>
+<p><strong>Một đáp án đúng (01–10)</strong></p>
+<p class="question"><strong>GAI-B03-01 [NB, 1.3].</strong> Một công cụ nhận ảnh biểu đồ và tạo bản mô tả bằng chữ. Đầu vào chính và đầu ra chính lần lượt là:</p>
+<ul>
+<li>A. Văn bản → video.</li>
+<li>B. Hình ảnh → văn bản.</li>
+<li>C. Âm thanh → hình ảnh.</li>
+<li>D. Hình ảnh → âm thanh.</li>
+</ul>
+<p class="question"><strong>GAI-B03-02 [TH, 1.3].</strong> Một công cụ đọc ảnh được. Kết luận nào chính xác nhất?</p>
+<ul>
+<li>A. Công cụ chắc chắn tạo được video.</li>
+<li>B. Công cụ chắc chắn phát được âm thanh.</li>
+<li>C. Công cụ luôn hỗ trợ mọi định dạng tệp.</li>
+<li>D. Cần kiểm tra riêng khả năng tạo ảnh hoặc các đầu ra khác.</li>
+</ul>
+<p class="question"><strong>GAI-B03-03 [NB, 1.4].</strong> Thao tác nào là tùy chỉnh trợ lý bằng chỉ dẫn?</p>
+<ul>
+<li>A. Đặt vai trò “trợ lý giải thích cho HS lớp 10” và mẫu đầu ra.</li>
+<li>B. Tự huấn luyện mạng lớn từ đầu.</li>
+<li>C. Thay GPU của máy chủ.</li>
+<li>D. Đổi tên tệp ảnh mà không đổi chỉ dẫn.</li>
+</ul>
+<p class="question"><strong>GAI-B03-04 [TH, 1.4].</strong> Việc đưa một tài liệu tham khảo vào ngữ cảnh của trợ lý đã huấn luyện có nghĩa là:</p>
+<ul>
+<li>A. Mô hình chắc chắn được huấn luyện lại từ đầu.</li>
+<li>B. Mô hình chỉ có thể trả lời bằng âm thanh.</li>
+<li>C. Có thể bổ sung nguồn cho lần xử lý mà không nhất thiết đổi trọng số.</li>
+<li>D. Mọi phát biểu từ trợ lý chắc chắn đúng.</li>
+</ul>
+<p class="question"><strong>GAI-B03-05 [TH, 1.5].</strong> Học sinh muốn tạo phụ đề từ bản ghi giả định được phép sử dụng. Tiêu chí chức năng quan trọng nhất là:</p>
+<ul>
+<li>A. Nhận văn bản và tổng hợp giọng nói nhưng không chép lời từ bản ghi.</li>
+<li>B. Nhận ghi âm/video, chép lời và xuất phụ đề có thời gian.</li>
+<li>C. Chép lời thành văn bản thuần nhưng không hỗ trợ mốc thời gian phụ đề.</li>
+<li>D. Tạo video từ ảnh, không nhận bản ghi có lời thoại.</li>
+</ul>
+<p class="question"><strong>GAI-B03-06 [VD, 1.5].</strong> Để chọn công cụ phân tích một bảng dữ liệu nhạy cảm, nên ưu tiên:</p>
+<ul>
+<li>A. Phương án được cấp quyền, có bảo mật phù hợp; dùng dữ liệu giả lập nếu không cần dữ liệu thật.</li>
+<li>B. Công cụ miễn phí bất kỳ.</li>
+<li>C. Công cụ yêu cầu tải bảng lên công khai.</li>
+<li>D. Công cụ nổi tiếng nhất, không cần xem điều khoản.</li>
+</ul>
+<p class="question"><strong>GAI-B03-07 [TH, 1.6].</strong> AI trả lời rằng hạn đăng ký là ngày X, nhưng không dẫn nguồn. Cách làm đúng nhất:</p>
+<ul>
+<li>A. Tin nếu câu trả lời trình bày đẹp.</li>
+<li>B. Chuyển tiếp ngay cho lớp.</li>
+<li>C. Tìm văn bản/thông báo hiện hành để xác minh ngày.</li>
+<li>D. Chỉ yêu cầu AI nhắc lại câu tương tự.</li>
+</ul>
+<p class="question"><strong>GAI-B03-08 [TH, 1.6].</strong> Hai lần dùng cùng yêu cầu, công cụ tạo hai bản thiết kế khác nhau. Nhận xét phù hợp nhất:</p>
+<ul>
+<li>A. Chắc chắn cả hai đều đúng.</li>
+<li>B. Chắc chắn mô hình không được huấn luyện.</li>
+<li>C. Có thể do cơ chế sinh/ngữ cảnh; đánh giá từng đầu ra theo tiêu chí.</li>
+<li>D. Chỉ cần chọn bản nhiều chữ hơn.</li>
+</ul>
+<p class="question"><strong>GAI-B03-09 [VD, 1.5].</strong> Em cần tra văn bản chính thức về cuộc thi, sau đó viết một bản tóm tắt cho bạn bè. Cách làm tốt nhất:</p>
+<ul>
+<li>A. Chỉ yêu cầu AI tạo một văn bản tương tự.</li>
+<li>B. Tìm văn bản gốc, cung cấp nội dung phù hợp cho công cụ tóm tắt và rà soát lại.</li>
+<li>C. Chỉ dùng công cụ tạo ảnh.</li>
+<li>D. Chọn một tin nhắn chuyển tiếp không rõ nguồn.</li>
+</ul>
+<p class="question"><strong>GAI-B03-10 [TH, 1.6].</strong> Quyền riêng tư khi dùng AI phụ thuộc vào:</p>
+<ul>
+<li>A. Màu giao diện.</li>
+<li>B. Độ dài tên ứng dụng.</li>
+<li>C. Số lượng ảnh đầu ra.</li>
+<li>D. Chính sách, quyền truy cập, cài đặt và cách xử lý dữ liệu của dịch vụ.</li>
+</ul>
+<p><strong>Nhiều đáp án (11–14)</strong></p>
+<p class="question"><strong>GAI-B03-11 [NB, 1.3].</strong> Những nhận định nào đúng về phương thức đầu vào và đầu ra của GenAI?</p>
+<ul>
+<li>A. Mọi công cụ nhận ảnh đều có khả năng tạo video.</li>
+<li>B. Công cụ tổng hợp giọng nói có thể nhận văn bản và xuất âm thanh.</li>
+<li>C. Âm thanh chỉ có thể là đầu ra, không thể là đầu vào.</li>
+<li>D. Công cụ mô tả ảnh có thể nhận ảnh kèm câu hỏi văn bản.</li>
+</ul>
+<p class="question"><strong>GAI-B03-12 [TH, 1.4].</strong> Cách nào có thể tùy chỉnh hành vi trợ lý mà không nhất thiết huấn luyện lại mô hình từ đầu?</p>
+<ul>
+<li>A. Đặt hướng dẫn cho vai trò.</li>
+<li>B. Chỉ định định dạng đầu ra.</li>
+<li>C. Thêm tài liệu tham chiếu được phép.</li>
+<li>D. Bắt buộc thiết kế mạng nơ-ron mới.</li>
+</ul>
+<p class="question"><strong>GAI-B03-13 [VD, 1.5].</strong> Khi chọn công cụ tạo ảnh giáo dục, những tiêu chí nào phù hợp?</p>
+<ul>
+<li>A. Chi phí và quyền sử dụng.</li>
+<li>B. Khả năng tạo/chỉnh ảnh phù hợp nhiệm vụ.</li>
+<li>C. Chỉ dựa vào quảng cáo “tốt nhất” không có kiểm tra.</li>
+<li>D. Kiểm tra quyền riêng tư, chất lượng đầu ra.</li>
+</ul>
+<p class="question"><strong>GAI-B03-14 [TH, 1.6].</strong> Hạn chế nào có thể gặp khi sử dụng GenAI?</p>
+<ul>
+<li>A. Kết quả luôn đúng độc lập dữ liệu.</li>
+<li>B. Cùng một dữ kiện đầu vào, mọi cách triển khai đều cho đáp án giống hệt nhau.</li>
+<li>C. Thiên kiến.</li>
+<li>D. Thông tin sai hoặc cũ.</li>
+</ul>
+<p><strong>Đúng/Sai (15–16)</strong></p>
+<p class="question"><strong>GAI-B03-15 [TH, 1.4].</strong> “Tùy chỉnh trợ lý bằng chỉ dẫn không nhất thiết làm thay đổi trọng số mô hình.” Chọn Đúng hoặc Sai.</p>
+<p class="question"><strong>GAI-B03-16 [TH, 1.6].</strong> “Mọi dịch vụ AI đều có chính sách dữ liệu và cách lưu hội thoại giống nhau.” Chọn Đúng hoặc Sai.</p>
+<p><strong>Sắp xếp (17)</strong></p>
+<p class="question"><strong>GAI-B03-17 [VD, 1.5].</strong> Sắp xếp quy trình lựa chọn công cụ:</p>
+<ul>
+<li>A. Thử trên mẫu an toàn và kiểm tra kết quả.</li>
+<li>B. Xác định mục đích và đầu ra.</li>
+<li>C. So sánh chức năng, chi phí và bảo mật.</li>
+<li>D. Xác định dạng dữ liệu và các giới hạn của nhiệm vụ.</li>
+</ul>
+<p><strong>Ghép cặp (18–19)</strong></p>
+<p class="question"><strong>GAI-B03-18 [TH, 1.3].</strong> Ghép nhiệm vụ (1–4) với chuyển đổi (A–D).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Nhiệm vụ</th>
+<th>Chuyển đổi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Sinh ảnh từ đoạn mô tả</td>
+<td>A. Ảnh → văn bản</td>
+</tr>
+<tr class="even">
+<td>2. Chép lời bản ghi âm</td>
+<td>B. Văn bản → ảnh</td>
+</tr>
+<tr class="odd">
+<td>3. Mô tả biểu đồ trong ảnh</td>
+<td>C. Văn bản → văn bản</td>
+</tr>
+<tr class="even">
+<td>4. Tóm tắt đoạn văn</td>
+<td>D. Âm thanh → văn bản</td>
+</tr>
+</tbody>
+</table>
+<p class="question"><strong>GAI-B03-19 [TH, 1.5].</strong> Ghép tiêu chí với câu hỏi.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tiêu chí</th>
+<th>Câu hỏi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Chức năng</td>
+<td>A. Có nhập thông tin cá nhân vào dịch vụ được không?</td>
+</tr>
+<tr class="even">
+<td>2. Chi phí</td>
+<td>B. Có xuất đúng dạng ảnh/phụ đề cần thiết không?</td>
+</tr>
+<tr class="odd">
+<td>3. Bảo mật</td>
+<td>C. Có phí thuê bao, giới hạn miễn phí hoặc phí phát sinh không?</td>
+</tr>
+<tr class="even">
+<td>4. Chất lượng</td>
+<td>D. Kết quả có đáp ứng tiêu chí chính xác và rõ ràng không?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Chọn sơ đồ (20)</strong></p>
+<p class="question"><strong>GAI-B03-20 [VD, 1.4].</strong> Chọn sơ đồ mô tả việc tạo trợ lý tùy chỉnh dựa trên mô hình đã huấn luyện, không nhất thiết học lại trọng số.</p>
+<pre><code>A. Dữ liệu -&gt; huấn luyện bắt buộc từ đầu mỗi câu hỏi
+B. Mô hình có sẵn + chỉ dẫn + nguồn được cấp -&gt; trợ lý theo nhiệm vụ
+C. Mã hóa ảnh -&gt; bắt buộc xuất ảnh, không có chỉ dẫn
+D. Tải mọi dữ liệu riêng tư -&gt; trợ lý luôn đúng</code></pre>
+<h2 id="tự-đánh-giá">9. Tự đánh giá</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Em phân biệt đầu vào và đầu ra, không giả định mọi công cụ có mọi tính năng.</label></li>
+<li><label><input type="checkbox" />Em hiểu tùy chỉnh trợ lý khác với huấn luyện/tinh chỉnh mô hình.</label></li>
+<li><label><input type="checkbox" />Em biết chọn công cụ theo nhiệm vụ, khả năng, chi phí, quyền riêng tư và chất lượng.</label></li>
+<li><label><input type="checkbox" />Em kiểm chứng được dữ kiện AI quan trọng, biết tránh chia sẻ dữ liệu không được phép.</label></li>
+</ul>
+<p><strong>Nguồn:</strong> <a href="https://www.pearson.com/content/dam/pearson-sites/shared/documents/pdf/certiport/certiport-ccs-gen-ai-foundations-exam-objectives.pdf">A04 – Exam Objectives, mục 1.3–1.6, tr.2</a>; <a href="https://aiorbehind.vn/">A03 – Website cuộc thi</a>; <a href="https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/vi/README.md">B01 – Microsoft GenAI for Beginners bản Việt</a>; <a href="https://code.org/en-US/curriculum/how-artificial-intelligence-works">B03 – Code.org How AI Works</a>; <a href="https://learn.microsoft.com/vi-vn/training/modules/responsible-ai/">B17 – Microsoft Learn: AI có trách nhiệm</a>.</p>
+<hr />
+<div class="pager"><a href="bai-02.html">Bài 02</a><a href="bai-04.html">Bài 04</a></div></article></div></main><footer>Học liệu tham khảo tự biên soạn · Không phải tài liệu hoặc đề thi chính thức của ban tổ chức.</footer></body></html>
