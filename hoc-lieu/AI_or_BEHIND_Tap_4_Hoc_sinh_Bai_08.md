@@ -9,65 +9,67 @@ Bộ 8 bài tập trung vào Generative AI Foundations cho vòng cơ sở (GMetr
 
 # PHẦN A. HỆ THỐNG KIẾN THỨC
 
+Ôn lại 20 mục tiêu qua 50 câu. Khi làm xong, hãy tìm chỗ em hay nhầm và đọc lại bài tương ứng.
+
 ## 1. Bản đồ 20 mục tiêu
 
-| Mã | Kiến thức cần tự giải thích | Đọc lại |
+| Mã | Câu hỏi tự ôn | Đọc lại |
 |---|---|---|
-| 1.1 | GenAI khác dự báo/phân loại/phân tích/tìm kiếm; 4 mô hình Transformer, Diffusion, GAN, VAE | Bài 01–02 |
-| 1.2 | Dataset, token, trọng số, siêu tham số, huấn luyện vs suy luận, GPU, mô hình khác nhau | Bài 02 |
-| 1.3 | Phương thức input/output và đa phương thức | Bài 03 |
-| 1.4 | Tùy chỉnh trợ lý qua ngữ cảnh/chỉ dẫn/nguồn, khác thay tham số | Bài 03 |
-| 1.5 | Chọn công cụ theo chức năng, giá, dễ dùng, quyền/bảo mật, chất lượng, kiểm soát | Bài 03 |
-| 1.6 | Giới hạn sai, thiên kiến, bất nhất, cập nhật và quyền dữ liệu | Bài 03 |
-| 2.1 | Prompt truy xuất/tóm tắt/tạo ý tưởng, nội dung | Bài 04 |
-| 2.2 | Prompt chuyển đổi, hiệu đính, trực quan hóa, dịch, thích ứng | Bài 04 |
-| 2.3 | Tạo/chỉnh/mô tả hình, bố cục, mục đích và quyền | Bài 04 |
-| 2.4 | Tạo/chỉnh video, nội suy, chuyển động, tô màu, avatar, phụ đề, đối tượng | Bài 04 |
-| 3.1 | Đánh giá và tinh chỉnh nội dung, phong cách, persona, context | Bài 05 |
-| 3.2 | Ví dụ, glossary, template, tài liệu tham chiếu, hội thoại | Bài 05 |
-| 3.3 | Zero-shot, few-shot, CoT, self-consistency, generated knowledge, chaining | Bài 05 |
-| 3.4 | Reverse prompting theo tình huống, từ mục tiêu, mẫu hoặc câu hỏi làm rõ | Bài 05 |
-| 3.5 | Kiểm chứng dữ kiện lịch sử, hiện hành, số liệu | Bài 06 |
-| 4.1 | Nguồn thiên kiến, công bằng, giới hạn bảo vệ và prompt | Bài 07 |
-| 4.2 | IP, giấy phép, ghi công, minh bạch, trung thực | Bài 07 |
-| 4.3 | Dữ liệu cá nhân, quyền riêng tư, tối thiểu, chính sách | Bài 07 |
-| 4.4 | Tin sai, giả mạo, lừa đảo, gian lận, giám sát con người | Bài 07 |
-| 4.5 | Lợi ích/rủi ro xã hội, học tập, việc làm và tiếp cận | Bài 07 |
+| 1.1 | Khi nào AI tạo nội dung mới? Em nhận ra Transformer, Diffusion, GAN và VAE bằng dấu hiệu nào? | Bài 01–02 |
+| 1.2 | Máy học từ dữ liệu ra sao? Khi viết tiếp một câu, máy chọn token tiếp theo thế nào? | Bài 02 |
+| 1.3 | Công cụ nhận được những dạng thông tin nào? Nó tạo được sản phẩm gì? | Bài 03 |
+| 1.4 | Làm sao để trợ lý viết theo mẫu của lớp mà không cần huấn luyện lại? | Bài 03 |
+| 1.5 | Công cụ nào làm được việc em cần, vừa túi tiền, dễ dùng và bảo vệ dữ liệu? | Bài 03 |
+| 1.6 | Điều gì có thể khiến AI trả lời sai, thiếu công bằng hoặc dùng thông tin cũ? | Bài 03 |
+| 2.1 | Em sẽ đặt câu hỏi thế nào để tìm ý, tóm tắt hoặc viết bản nháp? | Bài 04 |
+| 2.2 | Khi dịch, sửa bài hay chuyển bảng thành biểu đồ, em cần giữ nguyên điều gì? | Bài 04 |
+| 2.3 | Em sẽ tả chủ thể, bố cục và phần cần sửa trong ảnh như thế nào? | Bài 04 |
+| 2.4 | Khi nào nên thêm chuyển động, tạo khung hình giữa hai ảnh, tô màu hoặc làm phụ đề? | Bài 04 |
+| 3.1 | Nếu bản nháp sai giọng văn hoặc quá khó hiểu, em sẽ đổi lời dặn nào? | Bài 05 |
+| 3.2 | Khi nào em cần thêm ví dụ, bảng thuật ngữ, biểu mẫu hoặc tài liệu gốc? | Bài 05 |
+| 3.3 | Em phân biệt việc đưa ví dụ, giải từng bước, so nhiều cách giải, tạo kiến thức nền và nối các yêu cầu thế nào? | Bài 05 |
+| 3.4 | Từ một sản phẩm mẫu, em có thể viết yêu cầu để tạo sản phẩm tương tự ra sao? Khi nào nên nhờ AI hỏi lại? | Bài 05 |
+| 3.5 | Em kiểm tra ngày xảy ra sự kiện, thông báo mới và số liệu bằng cách nào? | Bài 06 |
+| 4.1 | Dữ liệu, cách hỏi và bộ lọc có thể khiến kết quả thiên lệch như thế nào? | Bài 07 |
+| 4.2 | Trước khi đăng sản phẩm, em cần kiểm tra quyền sử dụng, ghi nguồn và nêu phần AI hỗ trợ ra sao? | Bài 07 |
+| 4.3 | Để làm bài, em thật sự cần những dữ liệu nào? Thông tin nào cần giữ riêng? | Bài 07 |
+| 4.4 | Nếu gặp tin giả hoặc nội dung mạo danh, em sẽ dừng việc gì và báo cho ai? | Bài 07 |
+| 4.5 | AI giúp ích gì cho việc học và công việc? Ai có thể gặp khó khăn khi tiếp cận AI? | Bài 07 |
 
 ## 2. Những cặp dễ nhầm
 
 | Phân biệt | Ghi nhớ |
 |---|---|
-| GenAI vs tìm kiếm | Sinh nội dung mới khác truy xuất nguồn; một hệ thống có thể kết hợp |
-| Huấn luyện vs inference | Huấn luyện học tham số; inference sử dụng mô hình để tạo output |
-| Weight vs hyperparameter | Tham số học được vs thiết lập quy trình/mô hình (vd. learning rate) |
-| GAN vs Diffusion | Hai mạng đối kháng vs quá trình khử nhiễu; VAE dùng không gian tiềm ẩn, Transformer dùng attention |
-| Công cụ vs mô hình | Ứng dụng có giao diện/chức năng/quyền; mô hình là một thành phần |
-| Đa phương thức vs xuất mọi loại | Nhận ảnh không đảm bảo tạo ảnh hay video |
-| Tùy chỉnh trợ lý vs fine-tuning | Chỉ dẫn/tài liệu/ngữ cảnh có thể không đổi trọng số |
-| Zero-shot vs few-shot | Không mẫu giải sẵn vs vài mẫu giải sẵn trong prompt |
-| CoT vs chaining | Hướng suy luận theo bước một tác vụ vs phân rã chuỗi nhiệm vụ |
-| Self-consistency vs verification | Nhiều đường giải/đáp án đồng thuận khác chứng cứ độc lập |
-| Generated knowledge vs nguồn thật | Khái niệm AI sinh cần kiểm; tài liệu thật phải đối chiếu |
-| Reverse prompting vs sửa prompt | Thiết kế ngược bắt đầu từ mục tiêu, mẫu hoặc câu hỏi làm rõ. Tinh chỉnh thường bắt đầu từ một đầu ra chưa đạt. |
-| Tăng tương đối vs điểm phần trăm | 40%→50%: tăng tương đối 25%; tăng 10 điểm phần trăm |
-| Trung bình tỷ lệ vs tỷ lệ gộp | Với các nhóm không trùng nhau và cùng tiêu chí, cộng số đạt rồi chia cho tổng số người. Nếu lấy trung bình cộng các tỉ lệ, mỗi nhóm có trọng số như nhau dù sĩ số khác nhau. |
-| Ghi nguồn vs quyền sử dụng | Ghi công không thay giấy phép/quyền |
-| Thay định danh bằng mã và ẩn danh | Mã thay tên vẫn có thể liên kết với danh tính. Khi ẩn danh, cần đánh giá liệu còn cách hợp lý nào để nhận diện lại cá nhân hay không. |
-| AI detector vs chứng cứ | Điểm phát hiện AI hay watermark chỉ là tín hiệu |
-| Có AI hỗ trợ vs làm thay | Phải tuân thủ phạm vi cho phép, tự kiểm, tự hiểu, khai báo phù hợp |
+| Tạo sinh và tìm kiếm | AI tạo sinh viết nội dung mới. Công cụ tìm kiếm giúp tìm lại tài liệu đã có. Một ứng dụng có thể làm cả hai việc. |
+| Huấn luyện và suy luận | Khi huấn luyện, máy học từ ví dụ. Khi suy luận, máy dùng điều đã học để xử lý yêu cầu mới. |
+| Trọng số và siêu tham số | Máy học các trọng số từ dữ liệu. Người huấn luyện có thể đặt trước các siêu tham số như tốc độ học. |
+| GAN và Diffusion | GAN có bộ sinh và bộ phân biệt cùng học. Diffusion có thể tạo ảnh bằng cách khử nhiễu dần. |
+| Công cụ và mô hình | Em thao tác trên công cụ. Bên trong, một hoặc nhiều mô hình xử lý yêu cầu của em. |
+| Nhận ảnh và tạo ảnh | Một công cụ có thể đọc chữ từ ảnh nhưng chưa chắc vẽ được ảnh mới. |
+| Tùy chỉnh trợ lý và huấn luyện thêm | Em có thể đổi lời dặn cho trợ lý. Khi huấn luyện thêm, các tham số của mô hình cũng được điều chỉnh. |
+| Zero-shot và few-shot | Zero-shot không có ví dụ đã giải. Few-shot thường có vài ví dụ để AI làm theo. |
+| Giải theo bước và nối yêu cầu | Cách thứ nhất trình bày từng bước trong một lời giải. Cách thứ hai dùng kết quả của yêu cầu trước cho yêu cầu sau. |
+| So đáp án và kiểm chứng | Nhiều lần trả lời giống nhau chưa đủ để kết luận đúng. Em cần tra nguồn hoặc tính lại. |
+| Ý do AI gợi ra và bằng chứng | AI có thể gợi ý điều cần tìm. Hãy mở tài liệu gốc để xem tài liệu có thật sự ủng hộ ý đó không. |
+| Thiết kế ngược và sửa yêu cầu | Khi thiết kế ngược, em bắt đầu từ một mẫu hoặc mục tiêu. Khi sửa yêu cầu, em xem bản nháp chưa đạt ở đâu. |
+| Mức tăng tương đối và điểm phần trăm | Từ 40% lên 50% là tăng 10 điểm phần trăm. So với mức ban đầu, mức tăng là 10 chia cho 40, tức 25%. |
+| Trung bình các tỉ lệ và tỉ lệ gộp | Nếu mỗi lớp được tính ngang nhau, lấy trung bình các tỉ lệ của từng lớp. Nếu tính cho toàn bộ học sinh, cộng số bạn đạt rồi chia cho tổng số bạn được xét, mỗi bạn chỉ tính một lần. |
+| Ghi nguồn và quyền sử dụng | Biết tên tác giả chưa đủ để đăng lại tác phẩm. Em cần kiểm tra xem mình có quyền đăng không. |
+| Thay tên bằng mã và ẩn danh | Nếu có thể dùng bảng mã để tìm lại tên một bạn thì dữ liệu vẫn chưa ẩn danh. |
+| Dấu hiệu và bằng chứng | Điểm do công cụ phát hiện AI đưa ra chỉ là một dấu hiệu. Đừng dùng riêng điểm đó để kết luận một bạn gian lận. |
+| AI hỗ trợ và AI làm thay | Nếu giáo viên chỉ cho phép AI góp ý dàn bài, em phải tự viết bài. Khi nộp, hãy nêu rõ AI đã giúp gì. |
 
 ## 3. Chiến thuật làm đề luyện
 
 - Với 50 câu dưới đây, em có thể dành **50 phút tự luyện**. Có thể tự bấm giờ, không tra tài liệu ở lượt đầu. Nếu không cần bấm giờ, làm theo nhóm câu để học kỹ.
-- Câu một đáp án: xác định nhiệm vụ và ràng buộc. Câu nhiều đáp án: kiểm từng lựa chọn, không giả định một số đáp án cố định. Câu đúng/sai: lưu ý các khẳng định tuyệt đối như “luôn đúng”, nhưng đừng chọn chỉ theo mẹo từ ngữ.
-- Câu sắp xếp: xác định trước/sau theo mục đích đề bài; câu ghép: mỗi cặp có một nhóm tương ứng nhất trong ví dụ; câu sơ đồ: theo dõi đầu vào, bước xử lý, kết quả.
-- Trước khi nộp, xem các câu chưa chắc; không dùng AI trong khi làm đề tự kiểm. Chỉ xem lời giải GV sau lượt đầu. Không coi số điểm đề luyện là điểm Certiport/GMetrix.
-- Khi sai, xác định loại lỗi (thiếu khái niệm, nhầm nhiệm vụ, tính sai, đọc sai ràng buộc, sai quyền/nguồn), đọc lại bài tương ứng, làm một tình huống khác rồi thử lại.
+- Đọc kỹ đề để biết cần chọn một hay nhiều đáp án. Với câu đúng hoặc sai, hãy xét từng ý. Gặp từ “luôn luôn”, em thử nghĩ xem có trường hợp ngoại lệ nào không.
+- Với câu sắp xếp, tìm việc phải làm trước để có dữ liệu cho bước sau. Với câu ghép, đọc cả hai cột rồi tìm từng cặp phù hợp. Với sơ đồ, đi theo mũi tên từ lúc bắt đầu đến khi có kết quả.
+- Trước khi nộp, xem lại các câu còn phân vân. Hãy tự làm lượt đầu, sau đó mới cùng giáo viên chữa bài. Không dùng điểm tự luyện để suy ra điểm thi chính thức.
+- Với mỗi câu sai, ghi ngắn gọn lý do. Em nhầm khái niệm, đọc sót điều kiện, tính sai hay chọn nhầm nguồn? Đọc lại đúng phần đó rồi thử một ví dụ khác.
 
 # PHẦN B. ĐỀ LUYỆN TẬP 01 — 50 CÂU
 
-Mọi câu đều tự biên soạn. Mã câu không kèm mục tiêu/mức độ trong đề HS để tránh gợi ý; ma trận ở bản GV. Tình huống, bảng số trong đề là giả lập. Không yêu cầu đăng nhập công cụ AI.
+Các câu dưới đây do nhóm biên soạn tự viết. Số liệu và tình huống đều là ví dụ để luyện tập. Em có thể làm trên giấy mà không cần tài khoản AI.
 
 ## I. Một đáp án đúng (01–20)
 
@@ -422,3 +424,29 @@ Ghi chữ cái đã chọn với câu trắc nghiệm, ghi thứ tự với câu
 | | | | | |
 
 **Nguồn phạm vi:** [Certiport Generative AI Foundations Exam Objectives (A04)](https://www.pearson.com/content/dam/pearson-sites/shared/documents/pdf/certiport/certiport-ccs-gen-ai-foundations-exam-objectives.pdf); [AI or BEHIND](https://aiorbehind.vn/); các tài liệu tham khảo tại Bài 01–07. Mục 3.4 đã đối chiếu với tài liệu giải thích của hai vòng đầu trên IIG LMS. Các tình huống ở đây do nhóm biên soạn xây dựng.
+
+## Giải nghĩa nhanh
+
+**Tìm kiếm và tạo sinh**  
+Tìm kiếm giúp em tìm tài liệu đã có. Tạo sinh giúp em viết nội dung mới. Một ứng dụng có thể làm cả hai việc.
+
+**Huấn luyện và suy luận**  
+Khi huấn luyện, mô hình học từ ví dụ. Khi suy luận, mô hình dùng điều đã học để xử lý dữ liệu mới.
+
+**Sửa prompt và huấn luyện thêm**  
+Sửa prompt là đổi cách giao việc. Huấn luyện thêm là dùng dữ liệu để điều chỉnh mô hình.
+
+**Ví dụ và biểu mẫu**  
+Ví dụ cho thấy một bài đã làm. Biểu mẫu cho biết những mục cần điền và thứ tự của chúng.
+
+**Nhất quán và chính xác**  
+Một câu trả lời lặp lại nhiều lần có thể vẫn sai. Muốn kiểm tra độ chính xác, hãy tra nguồn hoặc tính lại.
+
+**Dữ liệu thiếu và số 0**  
+Ô trống có thể do chưa ghi nhận. Số 0 cho biết đã kiểm tra và không có lượt nào, nếu bảng quy định như vậy.
+
+**Ghi nguồn và quyền sử dụng**  
+Ghi nguồn cho biết tư liệu từ đâu. Quyền sử dụng cho biết em được phép làm gì với tư liệu đó.
+
+**Minh bạch và tự làm**  
+Nói rõ AI đã giúp phần nào là minh bạch. Em vẫn phải tự làm những phần mà giáo viên yêu cầu.

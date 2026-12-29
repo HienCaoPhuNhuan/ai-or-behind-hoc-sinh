@@ -7,6 +7,8 @@
 
 # BÀI 06. KIỂM CHỨNG THÔNG TIN (VERIFYING AI OUTPUT)
 
+AI đưa ra một con số rất thuyết phục. Em kiểm tra con số đó bằng cách nào?
+
 ## 1. Mục tiêu cần đạt
 
 - Nhận biết thông tin có thể kiểm chứng, ý kiến, dự đoán và thông tin chưa đủ căn cứ.
@@ -19,7 +21,7 @@
 
 ### 2.1. Đầu ra trôi chảy không phải bằng chứng
 
-Mô hình tạo văn bản học cách sinh nội dung phù hợp ngữ cảnh. Nó có thể tạo ra câu nghe hợp lý nhưng chưa được chứng minh hoặc sai. Một số công cụ có tìm kiếm/truy xuất tài liệu, công cụ tính toán hoặc dẫn nguồn; các chức năng này có thể giúp, nhưng không đảm bảo câu trả lời cuối chính xác.
+AI có thể viết rất trôi chảy ngay cả khi nhầm ngày, sai số liệu hoặc dẫn nhầm nguồn. Nếu câu trả lời có đường dẫn, hãy mở trang đó và tìm đúng đoạn nói về điều em cần kiểm tra.
 
 **Ví dụ mô phỏng:** AI tạo thông báo “Ngày hội sách sẽ tổ chức lúc 7 giờ ngày 12/01/2027 tại sân trường”. Trong đoạn thông báo gốc chỉ có “sẽ tổ chức vào tháng 1/2027, địa điểm công bố sau”. Ngày cụ thể, giờ và địa điểm chưa có căn cứ. Không vì AI viết mạch lạc mà gửi thông tin đó cho lớp.
 
@@ -31,7 +33,7 @@ Mô hình tạo văn bản học cách sinh nội dung phù hợp ngữ cảnh. 
 | Bias (thiên kiến) | Kết luận lệch do dữ liệu/ngữ cảnh/giả định, bỏ sót nhóm hoặc góc nhìn | Kiểm tra tính đại diện, dùng nguồn và tiêu chí phù hợp |
 | Numerical error (lỗi số liệu) | Nhầm đơn vị, mẫu số, phép tính, quy tắc làm tròn | Tính độc lập và đối chiếu bảng gốc |
 
-Disinformation thường được dùng để chỉ thông tin sai được tạo hoặc lan truyền có chủ ý nhằm đánh lừa. Không kết luận động cơ của người đăng chỉ dựa vào một bài viết sai. Thiên kiến và tác hại được học sâu ở Bài 07.
+Khi một người cố ý đưa tin sai để đánh lừa người khác, ta gọi đó là disinformation. Chỉ biết một bài viết có lỗi thì chưa đủ để kết luận người đăng cố tình làm sai.
 
 ### 2.2. Phân biệt thông tin, ý kiến, dự đoán
 
@@ -77,7 +79,7 @@ Ví dụ: “Cuộc thi tổ chức ở trường vào ngày X và tất cả h�
 | Độc lập | Các trang có chỉ sao chép một thông tin từ cùng nguồn không? |
 | Khớp nhận định | Nguồn thực sự chứng minh nhận định hay chỉ đề cập chủ đề liên quan? |
 
-Một website có giao diện đẹp hoặc tên miền trông chuyên nghiệp không đủ đảm bảo chính xác. Nguồn chính thức cũng cần đọc đúng phạm vi, câu chữ, ngày và phiên bản. Nguồn thứ cấp chất lượng cao có thể giải thích hữu ích; hãy truy về tài liệu gốc nếu câu hỏi yêu cầu văn bản/số liệu chính thức.
+Một trang web trông chuyên nghiệp vẫn có thể đăng tin sai. Hãy tìm người viết, cơ quan chịu trách nhiệm, ngày đăng và tài liệu họ dựa vào. So với một nguồn độc lập nếu cần.
 
 **Đọc ngang (lateral reading):** Khi gặp một trang chưa rõ uy tín, không chỉ đọc lời tự giới thiệu của nó. Mở nguồn khác để tìm hiểu ai đứng sau trang, xem các tổ chức đáng tin nói gì, truy lại dữ kiện gốc. Nhiều bài đăng cùng sao chép một thông cáo vẫn chỉ là một nguồn gốc.
 
@@ -134,14 +136,14 @@ Khi AI trả lời về hiện tại, em hỏi: **“Đúng vào ngày nào?”*
 - Nhận định B giả lập: “Luật có hiệu lực ngay ngày ban hành 10/12/2025.” → không phù hợp ngày hiệu lực ghi ở nguồn.
 - Nếu cần tư vấn việc một hành vi cụ thể có hợp pháp không, chỉ kiểm tra ngày hiệu lực là chưa đủ; cần đọc điều khoản, văn bản hướng dẫn và hỏi người có trách nhiệm/chuyên môn. Bài này chỉ luyện kiểm chứng dữ kiện, không tư vấn pháp lý.
 
-Ví dụ gần trường: Nếu chatbot đưa hạn đăng ký cuộc thi, tìm thông báo mới nhất của trường/BTC. Thời hạn nội bộ, thời hạn gửi danh sách và ngày kết thúc vòng thi là ba loại mốc có thể khác nhau. Không đăng thông báo lên nhóm lớp nếu chưa chắc chắn nguồn hoặc phiên bản.
+Nếu chatbot cho em biết hạn đăng ký thi, hãy mở thông báo mới nhất của trường và của ban tổ chức. Tìm đúng hạn dành cho học sinh. Ngày trường gửi danh sách và ngày kết thúc vòng thi có thể khác ngày em phải đăng ký. Chỉ báo tin cho lớp khi đã kiểm tra đúng mốc.
 
 ### 5.3. Ví dụ giả lập có phiên bản
 
 Thông báo A (giả lập, bản ngày 02/01): Hoạt động K diễn ra sáng thứ Hai ở phòng 1.  
 Thông báo B (giả lập, bản đính chính ngày 04/01, do cùng đơn vị phát hành): chuyển sang chiều thứ Ba tại phòng 2.
 
-Nếu nguồn B thật sự là bản đính chính áp dụng cho cùng hoạt động và được xác thực, phải dùng thời điểm và địa điểm từ B. Nếu A và B là hai hoạt động khác nhau, không tự kết luận B thay thế A. Kiểm tra tên hoạt động, đơn vị, mốc và nội dung trước khi ghép.
+Trước hết, hãy xem A và B có cùng nói về một hoạt động của cùng đơn vị hay không. Nếu B là thông báo chính thức sửa lại A, hãy dùng giờ và địa điểm đã sửa trong B. Nếu hai thông báo nói về hai hoạt động khác nhau, hãy ghi riêng từng hoạt động.
 
 ## 6. Kiểm chứng dữ liệu số (numerical data)
 
@@ -169,7 +171,7 @@ Tổng = 5 + 8 + 7 = 20 kg. Trung bình mỗi tuần = 20/3 ≈ 6,67 kg. Tuần 
 
 Nếu tỷ lệ tham gia tăng từ 40% lên 50%, mức tăng **10 điểm phần trăm** (percentage points) và mức tăng tương đối (50 − 40)/40 × 100% = 25%. Không nói tăng 10% nếu muốn mô tả mức tăng tương đối.
 
-Xét hai nhóm không trùng thành viên, cùng tiêu chí hoàn thành. Nếu nhóm 1 có 10/20 bạn hoàn thành (50%), nhóm 2 có 30/40 bạn (75%), tỷ lệ gộp là (10 + 30)/(20 + 40) = 40/60 ≈ 66,67%, không phải trung bình đơn giản (50% + 75%)/2 = 62,5%, vì số người hai nhóm khác nhau.
+Hai nhóm làm cùng một nhiệm vụ và mỗi bạn chỉ thuộc một nhóm. Nhóm 1 có 10 trong 20 bạn hoàn thành (50%). Nhóm 2 có 30 trong 40 bạn hoàn thành (75%). Tính chung, có 10 + 30 = 40 bạn hoàn thành trong số 20 + 40 = 60 bạn. Tỉ lệ gộp là 40/60 ≈ 66,67%. Nếu lấy (50% + 75%)/2 = 62,5%, em đã tính hai nhóm ngang nhau dù nhóm 2 đông gấp đôi.
 
 ### 6.3. Dữ liệu thiếu, dữ liệu trùng và phạm vi
 
@@ -182,11 +184,11 @@ Xét hai nhóm không trùng thành viên, cùng tiêu chí hoàn thành. Nếu 
 | Biểu đồ thiếu trục hoặc bắt đầu ở giá trị cao | Kiểm tra giá trị và nhãn trục; tránh nhận xét chỉ dựa vào chiều cao thị giác |
 | Số đã làm tròn | Không giả tạo độ chính xác; nêu cách làm tròn và sai khác nhỏ do làm tròn |
 
-Một khảo sát 20 bạn tự nguyện không đại diện mặc nhiên cho toàn trường. Một tỷ lệ cao trong mẫu nhỏ có thể ít thông tin hơn mẫu phù hợp lớn. Nếu AI kết luận rằng “80% học sinh toàn trường thích công cụ X” từ 16/20 bạn của nhóm thử, hãy giới hạn kết luận: “Trong nhóm khảo sát 20 bạn này, 16 bạn (80%) trả lời thích X”; muốn suy rộng cần thiết kế lấy mẫu và cơ sở phù hợp.
+Nếu 16 trong 20 bạn tình nguyện trả lời rằng các bạn thích công cụ X, em có thể nói “80% số bạn tham gia khảo sát thích X”. Muốn nói về cả trường, em còn phải xem 20 bạn đó được chọn thế nào và có đại diện cho toàn trường không.
 
 ### 6.4. Tương quan không phải nhân quả
 
-Ví dụ giả lập: sau khi trường dùng một công cụ hỗ trợ đọc sách, số lượt mượn tăng. Có thể nhiều nguyên nhân khác: hoạt động truyền thông, mùa kiểm tra, sách mới, cách đếm khác. Không khẳng định việc dùng AI là nguyên nhân duy nhất chỉ dựa vào hai số liệu trước–sau. Nên nói “số lượt tăng trong giai đoạn quan sát; chưa xác định nguyên nhân”. Để kết luận nhân quả cần thiết kế đánh giá có khả năng loại trừ giải thích khác.
+Sau khi trường dùng công cụ hỗ trợ đọc sách, số lượt mượn tăng. Có thể thư viện vừa nhập thêm sách hay sắp đến kỳ kiểm tra. Chỉ từ hai con số trước và sau, em chưa biết nguyên nhân. Cách viết thận trọng là “Số lượt mượn tăng trong thời gian theo dõi. Chưa rõ vì sao”.
 
 ## 7. Kiểm chứng hình ảnh, video, âm thanh (mở rộng liên hệ 4.4)
 
@@ -194,7 +196,7 @@ AI có thể tạo hoặc sửa hình ảnh, giọng nói, video khiến nội d
 
 - Kiểm tra nơi đăng đầu tiên, ngày, chú thích, bối cảnh, người/cơ quan xác nhận; tìm các nguồn khác có bản gốc.
 - Dùng tìm kiếm ảnh ngược nếu thích hợp và có quyền sử dụng hình ảnh; không tải ảnh nhận diện HS lên dịch vụ công cộng để thử.
-- Công cụ phát hiện AI, dấu hiệu hình ảnh kỳ lạ, watermark hoặc metadata chỉ là tín hiệu. Có hoặc không có dấu hiệu không tự chứng minh nguồn thật/giả.
+- Một chi tiết lạ trong ảnh, dấu nhận diện trên ảnh (watermark), thông tin kèm tệp (metadata) hay kết quả từ công cụ phát hiện AI chỉ là manh mối. Em cần kiểm tra thêm trước khi kết luận ảnh thật hay giả.
 - Khi là tin nghiêm trọng hoặc liên quan một người thật, không chia sẻ lại; chuyển tới người phụ trách/nguồn chính thức để xác minh. Không tạo thêm bản giả mạo để chứng minh.
 
 ## 8. Mẫu nhật ký xác minh
@@ -210,9 +212,9 @@ Trạng thái nên phân biệt: **phù hợp với chứng cứ**, **không ph�
 
 ### Lọc đúng, nhóm đúng rồi mới tính
 
-Để so sánh số lượt mượn trung bình mỗi buổi theo khối sau ngày 1/10 trong cùng năm, lập bảng có một dòng cho mỗi cặp buổi và khối. Ghi ngày, khối và số lượt mượn. Lọc ngày trước, nhóm theo khối rồi tính tổng chia số buổi. Kiểm tra riêng buổi không có dữ liệu và buổi có 0 lượt.
+Giả sử em muốn biết sau ngày 1/10, mỗi khối mượn trung bình bao nhiêu lượt sách một buổi. Trong cùng một năm, ghi mỗi khối ở mỗi buổi trên một dòng, gồm ngày, khối và số lượt mượn. Giữ những dòng sau ngày 1/10. Với từng khối, cộng số lượt rồi chia cho số buổi có số liệu. Buổi ghi 0 lượt vẫn được tính. Nếu ô trống, hãy tìm lý do trước khi tính.
 
-Nếu muốn xem liên hệ giữa số phút đọc và số trang, đặt mỗi cặp số lên biểu đồ phân tán (scatter plot). Đường xu hướng mô tả liên hệ. Muốn kết luận nguyên nhân cần thêm bằng chứng. Dự báo càng xa khoảng quan sát càng cần nêu rõ giả định.
+Muốn xem đọc lâu hơn có đi kèm với đọc được nhiều trang hơn không, em có thể vẽ biểu đồ phân tán. Mỗi buổi là một điểm. Trục ngang ghi số phút, trục dọc ghi số trang. Nhìn vào hình, em có thể thấy xu hướng nhưng chưa biết nguyên nhân.
 
 ## 9. Hoạt động tự học
 
@@ -401,3 +403,29 @@ Sáu dạng luyện giống các bài trước. Mỗi câu có thể làm trên 
 - Em sẵn sàng ghi “chưa xác nhận” khi chưa đủ chứng cứ.
 
 **Nguồn:** [A04 – Certiport Exam Objectives](https://www.pearson.com/content/dam/pearson-sites/shared/documents/pdf/certiport/certiport-ccs-gen-ai-foundations-exam-objectives.pdf), mục 3.5, trang 4. [NASA – Apollo 11 Mission Overview](https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/) và [NASA NSSDC](https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo11info.html), đối chiếu mốc lịch sử ngày 29/12/2026. [Cổng Văn bản Chính phủ – 134/2025/QH15](https://vanban.chinhphu.vn/?classid=1&docid=216334&pageid=27160), đối chiếu metadata ban hành/hiệu lực ngày 29/12/2026. [B17 – Microsoft Learn: AI có trách nhiệm](https://learn.microsoft.com/vi-vn/training/modules/responsible-ai/) và [C01 – UNESCO AI competency framework for students](https://www.unesco.org/en/articles/ai-competency-framework-students) làm nguồn bổ trợ từ hồ sơ trước. Các bảng số, thông báo khác và câu hỏi trên là tự tạo, không phải thông tin chính thức của trường. Chưa thử nghiệm với HS và chưa xác minh cách chấm GMetrix.
+
+## Giải nghĩa nhanh
+
+**Nguồn gốc**  
+Nơi công bố thông tin ban đầu. Với lịch thi, hãy tìm thông báo của đơn vị tổ chức.
+
+**Nguồn độc lập**  
+Nguồn có căn cứ riêng. Hai trang cùng chép một thông báo vẫn chỉ dựa trên một nguồn.
+
+**Ngày có hiệu lực**  
+Ngày một quy định bắt đầu được áp dụng. Ngày này có thể khác ngày văn bản được ký.
+
+**Mẫu số**  
+Số ở dưới gạch phân số. Khi tính tỉ lệ học sinh tham gia, cần xác định đang xét cả lớp hay chỉ các bạn được hỏi.
+
+**Điểm phần trăm**  
+Mức chênh giữa hai tỉ lệ. Từ 20% lên 30% là tăng 10 điểm phần trăm.
+
+**Mức tăng tương đối**  
+So phần tăng với mức ban đầu. Từ 20% lên 30%, phần tăng là 10 chia cho 20, tức tăng 50% so với ban đầu.
+
+**Tỉ lệ gộp**  
+Nếu các nhóm không trùng người và dùng cùng tiêu chí, cộng số người đạt của các nhóm rồi chia cho tổng số người.
+
+**Tương quan và nguyên nhân**  
+Hai việc cùng thay đổi chưa đủ để kết luận việc này gây ra việc kia. Trời nóng có thể khiến cả lượng kem bán ra và số người đi bơi cùng tăng.

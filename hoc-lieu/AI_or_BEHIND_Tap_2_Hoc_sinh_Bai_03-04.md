@@ -16,6 +16,8 @@
 
 # BÀI 03. ĐA PHƯƠNG THỨC, TÙY CHỈNH, LỰA CHỌN VÀ GIỚI HẠN CÔNG CỤ AI
 
+Em có một đoạn ghi âm và cần phụ đề. Làm sao biết công cụ nào phù hợp?
+
 ## 1. Mục tiêu cần đạt
 
 - Nhận diện phương thức đầu vào (input) và đầu ra (output) của công cụ GenAI.
@@ -27,7 +29,7 @@
 
 ### 2.1. Phương thức dữ liệu
 
-Phương thức (modality) là loại biểu diễn thông tin được hệ thống xử lý, ví dụ văn bản, hình ảnh, âm thanh, video. Một công cụ có thể nhận một loại hoặc nhiều loại dữ liệu rồi tạo đầu ra ở một hoặc nhiều phương thức. Không thể suy ra khả năng đó chỉ từ chữ “AI” hoặc từ tên thương hiệu.
+Văn bản, ảnh, âm thanh và video là những dạng thông tin khác nhau. Mỗi dạng được gọi là một phương thức. Khi chọn công cụ, em cần kiểm tra hai điều. Công cụ đọc được dạng nào? Nó tạo được dạng nào?
 
 | Phương thức | Ví dụ đầu vào | Ví dụ đầu ra |
 |---|---|---|
@@ -50,7 +52,7 @@ Văn bản ──────────> Âm thanh      (tổng hợp giọng 
 Video + văn bản ──> Video         (chỉnh sửa video, nếu hỗ trợ)
 ```
 
-Một số chuyển đổi không nhất thiết là tạo sinh: nhận dạng chữ/ký tự trên ảnh (OCR), chép lời nói (speech-to-text) hoặc chuyển định dạng file có thể là tác vụ nhận dạng/chuyển đổi dùng các kỹ thuật khác. Khi hệ thống dùng thêm GenAI để giải thích, tóm tắt, mở rộng nội dung, hãy phân biệt các giai đoạn.
+Ví dụ, em chụp một trang sách. Công cụ nhận dạng chữ (OCR) có thể chép lại chữ trong ảnh. Nếu sau đó em nhờ AI viết một đoạn giải thích bằng lời mới, bước viết lời giải thích mới là phần tạo sinh.
 
 **Ví dụ:** Em có ảnh một biểu đồ tổng hợp bằng dữ liệu giả định. Một ứng dụng đa phương thức có thể nhận ảnh và câu hỏi rồi giải thích xu hướng bằng văn bản. Nhưng việc đọc nhầm nhãn trục, đơn vị, số nhỏ vẫn có thể xảy ra. Cách kiểm tra là đối chiếu bảng dữ liệu và biểu đồ gốc trước khi đưa ra kết luận.
 
@@ -58,8 +60,8 @@ Một số chuyển đổi không nhất thiết là tạo sinh: nhận dạng c
 
 - Một công cụ có thể nhận tệp PDF nhưng chỉ đọc được văn bản có thể trích xuất; bản scan có thể đòi hỏi OCR, bảng biểu/hình ảnh có thể bị hiểu sai.
 - Một công cụ đọc ảnh chưa chắc nhận video theo dòng thời gian hoặc âm thanh trong video.
-- Các phương thức đầu vào (ví dụ văn bản, ảnh) và phương thức đầu ra (ví dụ văn bản, âm thanh) có thể khác nhau.
-- Khả năng, giới hạn kích thước tệp, độ dài, độ phân giải, chính sách và chi phí tùy công cụ, gói sử dụng và phiên bản. Kiểm tra thông tin hiện hành; không học thuộc giới hạn của một ứng dụng như quy tắc cho mọi mô hình.
+- Em có thể gửi ảnh một bài thơ và nhận lại tệp đọc thơ nếu công cụ hỗ trợ. Trong ví dụ này, đầu vào là ảnh, đầu ra là âm thanh.
+- Trước khi dùng, hãy kiểm tra công cụ có nhận tệp của em không, cho phép tạo sản phẩm dài bao nhiêu và có tính phí không. Các giới hạn có thể thay đổi theo phiên bản và loại tài khoản.
 
 ## 3. Mô hình, công cụ và trợ lý tùy chỉnh
 
@@ -98,7 +100,7 @@ Quy tắc: Diễn giải bằng tiếng Việt; giữ thuật ngữ Anh trong ng
 Giới hạn: Nếu tài liệu không đủ để trả lời, ghi rằng chưa đủ căn cứ.
 ```
 
-Trợ lý được cấu hình như vậy có thể dùng mô hình đã huấn luyện mà không thay đổi trọng số của nó. Nếu muốn mô hình bảo đảm chỉ dựa vào tài liệu, cần công cụ và cơ chế kiểm soát phù hợp; chỉ dẫn bằng văn bản không phải đảm bảo tuyệt đối.
+Em có thể thay lời dặn và tài liệu tham khảo mà vẫn dùng mô hình cũ. Dù đã dặn “chỉ dùng tài liệu này”, em vẫn cần so câu trả lời với bản gốc. Nếu bắt buộc giới hạn nguồn, hãy chọn công cụ có chức năng kiểm soát nguồn phù hợp.
 
 ### 3.3. Không đánh đồng các cách tùy chỉnh
 
@@ -134,7 +136,7 @@ HS không cần tinh chỉnh mô hình bằng mã hoặc huấn luyện LLM đ�
    Sửa, đối chiếu nguồn, đổi công cụ nếu cần
 ```
 
-Việc xác định bài toán trước khi chọn công cụ giúp tránh chọn theo quảng cáo. Công cụ nổi tiếng nhất chưa chắc phù hợp với định dạng và điều kiện của nhiệm vụ.
+Hãy nêu rõ việc cần làm trước khi chọn công cụ. Nếu cần phụ đề, em phải kiểm tra công cụ có thể ghi đúng lời nói và thời điểm từng câu xuất hiện hay không.
 
 **Tên công cụ trong đề cương A04 (2024):** ChatGPT, Microsoft Copilot, Google Gemini và Claude là những ví dụ công cụ trợ lý; Adobe Express và Canva hỗ trợ quy trình sáng tạo; Stable Diffusion thuộc nhóm công nghệ tạo ảnh; Azure AI Studio và MetaGPT cũng được nêu trong danh sách nhận diện. Tên, khả năng, chi phí, độ tuổi, quyền sử dụng và phiên bản có thể thay đổi; không coi danh sách này là yêu cầu đăng ký hay khẳng định mọi công cụ hỗ trợ cùng chức năng. So sánh chức năng thực tế trước khi dùng.
 
@@ -192,9 +194,9 @@ GenAI có thể tạo nội dung phù hợp với ngữ cảnh nhưng sai sự t
 
 Nhận dạng chữ trên áp phích (OCR) cho ra văn bản. Tổng hợp giọng nói (text-to-speech, chẳng hạn ElevenLabs) biến kịch bản thành âm thanh. Ghép giọng với nhân vật có khẩu hình đồng bộ tạo ra video. Nếu cần sửa cảnh quay, hãy chọn công cụ biên tập video như Runway.
 
-So sánh chi phí cho một bản tin, mức dễ sử dụng, khả năng tùy chỉnh giọng và quyền sử dụng đầu ra. Thử cùng một đoạn tiếng Việt có tên riêng trước khi chọn.
+Thử cho các công cụ đọc cùng một đoạn tiếng Việt có tên riêng. Sau đó, so sánh cách phát âm, chi phí, độ dễ dùng, khả năng chỉnh giọng và quyền sử dụng bản thu.
 
-Trợ lý tùy chỉnh dùng lại quy tắc biên tập và tài liệu đã duyệt. Một quy trình tự động có thể nhận ý tưởng từ biểu mẫu, gọi dịch vụ AI qua giao diện lập trình (API), chuyển bản nháp cho biên tập viên duyệt rồi mới phát hành. Nếu dùng nhiều tác nhân AI, hãy giao riêng việc soạn tin, đối chiếu nguồn và báo lỗi.
+Khi làm bản tin hằng tuần, em có thể lưu quy tắc biên tập và tài liệu đã duyệt trong một trợ lý tùy chỉnh. Một quy trình tự động có thể lấy ý tưởng từ biểu mẫu, gọi AI viết bản nháp qua API rồi chuyển cho người biên tập duyệt trước khi đăng. Nếu dùng nhiều trợ lý, hãy chia việc rõ ràng. Một trợ lý viết, một trợ lý so với nguồn và báo chỗ sai.
 
 ## 6. Hoạt động tự học không cần tài khoản
 
@@ -371,23 +373,51 @@ D. Tải mọi dữ liệu riêng tư -> trợ lý luôn đúng
 
 **Nguồn:** [A04 – Exam Objectives, mục 1.3–1.6, tr.2](https://www.pearson.com/content/dam/pearson-sites/shared/documents/pdf/certiport/certiport-ccs-gen-ai-foundations-exam-objectives.pdf); [A03 – Website cuộc thi](https://aiorbehind.vn/); [B01 – Microsoft GenAI for Beginners bản Việt](https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/vi/README.md); [B03 – Code.org How AI Works](https://code.org/en-US/curriculum/how-artificial-intelligence-works); [B17 – Microsoft Learn: AI có trách nhiệm](https://learn.microsoft.com/vi-vn/training/modules/responsible-ai/).
 
+## Giải nghĩa nhanh
+
+**Đầu vào và đầu ra**  
+Em gửi bản ghi âm và nhận bản chép lời. Bản ghi là đầu vào, phần chữ nhận lại là đầu ra.
+
+**Đa phương thức**  
+Công cụ xử lý được nhiều dạng thông tin. Ví dụ, em gửi cả ảnh và câu hỏi để nhờ giải thích một biểu đồ.
+
+**Nhận dạng chữ · OCR**  
+Chuyển chữ trong ảnh thành văn bản em có thể tìm kiếm hoặc sửa.
+
+**Tổng hợp giọng nói**  
+Tạo lời đọc từ chữ. Ví dụ, phần mềm đọc thành tiếng bản tin em đã viết.
+
+**Trợ lý tùy chỉnh**  
+Trợ lý được đặt sẵn lời dặn hoặc tài liệu để làm một việc quen thuộc, như soạn tin theo mẫu của trường.
+
+**Huấn luyện thêm · Fine-tuning**  
+Dùng thêm ví dụ để điều chỉnh các tham số của mô hình đã học. Chỉ đính kèm một tệp vào câu hỏi thường không làm điều này.
+
+**Giao diện lập trình · API**  
+Cách hai chương trình trao đổi yêu cầu và kết quả. Ví dụ, phần mềm làm phụ đề gửi âm thanh đến dịch vụ chép lời rồi nhận lại chữ.
+
+**Thông tin nhận diện cá nhân · PII**  
+Thông tin có thể giúp nhận ra một người, khi đứng riêng hoặc ghép với thông tin khác.
+
 ---
 
 # BÀI 04. KỸ THUẬT PROMPT CƠ BẢN
 
+Muốn AI viết một thông báo, vẽ tranh hay làm video, em cần nói rõ điều gì?
+
 ## 1. Mục tiêu
 
-- Viết prompt phù hợp để thu thập/khai thác thông tin, tóm tắt, sáng tạo ý tưởng (2.1).
-- Tái định dạng, biên tập, trực quan hóa, chuyển loại nội dung, dịch, cá nhân hóa (2.2).
+- Viết yêu cầu để AI tìm ý, tóm tắt hoặc soạn văn bản (2.1).
+- Yêu cầu AI đổi cách trình bày, sửa lỗi, vẽ biểu đồ, dịch hoặc giải thích lại cho người đọc khác (2.2).
 - Viết prompt để tạo/chỉnh hình ảnh, mô tả ảnh và khám phá ý tưởng (2.3).
 - Nhận biết các yêu cầu khi tạo/chỉnh video: chuyển động, nội suy, tô màu, avatar, thêm/xóa đối tượng và phụ đề (2.4).
 - Kiểm tra đầu ra và hiểu giới hạn công cụ, quyền riêng tư và quyền sử dụng nội dung.
 
 ## 2. Prompt là gì?
 
-Prompt (lời nhắc/chỉ dẫn) là đầu vào dùng để giao nhiệm vụ, đặt câu hỏi hoặc mô tả kết quả người dùng muốn nhận. Prompt có thể gồm văn bản, tệp hoặc các phương thức khác nếu công cụ hỗ trợ.
+Prompt là điều em hỏi hoặc giao cho AI làm. Ví dụ, “Hãy tóm tắt đoạn văn này trong ba câu”. Nếu công cụ cho phép, em có thể gửi kèm ảnh, tệp hoặc bản ghi âm.
 
-Prompt engineering (kỹ thuật thiết kế lời nhắc) là việc xây dựng, đánh giá và cải thiện các yêu cầu nhằm hướng tới đầu ra hữu ích hơn. Một prompt hiệu quả có thể giảm hiểu nhầm, nhưng không bảo đảm sự thật hoặc thay thế việc kiểm tra.
+Thiết kế prompt (prompt engineering) gồm ba việc. Viết yêu cầu, đọc kết quả và sửa yêu cầu nếu kết quả chưa đạt. Dù đã viết rõ, em vẫn cần kiểm tra thông tin AI đưa ra.
 
 ### 2.1. Những thành phần thường hữu ích
 
@@ -400,7 +430,7 @@ Prompt engineering (kỹ thuật thiết kế lời nhắc) là việc xây dự
 | Định dạng đầu ra (output format) | Danh sách, bảng, dàn ý, ảnh hay video nào? |
 | Tiêu chí kiểm tra | Đầu ra nào được coi là đạt? Phần nào phải xác minh? |
 
-Không cần prompt nào cũng có đủ sáu thành phần. Câu hỏi đơn giản có thể ngắn. Nhiệm vụ phức tạp hoặc cần kiểm chứng nguồn thường đòi hỏi nhiều yêu cầu hơn. Đây là khung học tập gợi ý, không phải cấu trúc bắt buộc của đề thi.
+Em có thể chọn những thành phần cần cho bài của mình. Một câu hỏi đơn giản có thể chỉ cần một dòng. Khi làm báo cáo, em nên nói rõ nguồn dữ liệu, cách trình bày và những điều cần kiểm tra.
 
 ### 2.2. So sánh prompt mơ hồ và cụ thể
 
@@ -493,7 +523,7 @@ Dữ liệu giả định:
 
 Yêu cầu: “Đề xuất biểu đồ cột cho ba ngày, trục ngang là ngày, trục dọc là kg từ 0. Viết tiêu đề, nhãn trục và mô tả xu hướng. Không tự thêm ngày hoặc số liệu.”
 
-Kiểm tra: trục, đơn vị, thứ tự, điểm 2–5–3, tỷ lệ biểu diễn. Tạo biểu đồ bằng công cụ phù hợp nếu chatbot chỉ đưa mô tả hoặc mã. Không xem hình biểu đồ trông đẹp là bằng chứng số liệu đúng.
+Đọc từng cột và so với bảng gốc. Từ thứ Hai đến thứ Tư, các cột phải lần lượt là 2, 5 và 3 kg. Kiểm tra xem trục dọc có bắt đầu từ 0 và ghi đơn vị kg chưa. Nếu AI chỉ đưa lời hướng dẫn, em có thể dùng bảng tính để vẽ.
 
 ### 4.4. Chuyển phương tiện/trình bày (transformation)
 
@@ -594,7 +624,7 @@ Yêu cầu: “Trong video hoạt hình gốc được phép chỉnh sửa, lo�
 
 Yêu cầu: “Chép lời từ bản ghi thuyết minh được phép, chia phụ đề ngắn và đồng bộ thời gian; đánh dấu câu không nghe rõ. Không tự sửa số liệu hoặc thêm nội dung nghe không được.”
 
-Nhận dạng lời nói, phân đoạn và đồng bộ phụ đề có thể sử dụng nhiều kỹ thuật, không nhất thiết tất cả là GenAI. Kiểm tra chính tả, tên riêng, thời gian, tiếng ồn, đoạn chưa rõ.
+Bật video và đọc phụ đề cùng lúc. Kiểm tra tên riêng, chính tả và thời điểm hiện từng câu. Nghe lại chỗ có tiếng ồn. Nếu vẫn chưa nghe rõ, đánh dấu để kiểm tra sau.
 
 ### 6.7. Bảng nhận diện tác vụ video
 
@@ -609,9 +639,9 @@ Nhận dạng lời nói, phân đoạn và đồng bộ phụ đề có thể s
 
 ### Giữ điều gì khi chuyển đổi nội dung?
 
-Tóm tắt trích xuất (extractive) chọn nguyên câu trong nguồn. Tóm tắt diễn đạt lại (abstractive, còn gọi là tóm tắt trừu tượng) viết bằng lời mới. Với biên bản, cả hai cách đều phải giữ đúng quyết định, người phụ trách và thời hạn.
+Khi tóm tắt biên bản, em có thể giữ nguyên những câu quan trọng (trích xuất, extractive) hoặc viết lại ý chính bằng lời của mình (diễn đạt lại, abstractive, còn gọi là tóm tắt trừu tượng). Dù chọn cách nào, hãy kiểm tra xem ai phụ trách, phải làm gì và hạn chót là ngày nào.
 
-Với cảnh sân trường, hãy nói rõ cần lia máy trên một ảnh, nội suy chuyển động giữa hai khung hình của cùng một cảnh hay xóa vật thể. Khi xóa, yêu cầu tái tạo phần nền bị che (inpainting) theo các khung hình lân cận, giữ nguyên người và chuyển động khác.
+Với cảnh sân trường, em muốn máy quay lia từ trái sang phải trên một ảnh, thêm hình ở giữa hai khung của cùng một cảnh hay xóa một vật? Nếu xóa vật, hãy yêu cầu AI dựa vào các khung hình gần đó để vẽ lại phần nền bị che (inpainting). Kiểm tra xem người và các chuyển động khác có bị thay đổi không.
 
 Muốn người xem theo dõi khi tắt tiếng, hãy đồng bộ phụ đề với lời thoại, ghi âm thanh quan trọng bằng chữ và kiểm tra độ dễ đọc. Nếu chỉ sửa bài viết, chỉ rõ phạm vi như “Sửa chính tả, giữ lập luận và số liệu”.
 
@@ -797,3 +827,29 @@ D. Văn bản -> đếm ký tự -> tệp video chắc chắn hoàn chỉnh
 ## Ghi chú phạm vi
 
 Tập 2 bao phủ các mục tiêu 1.3–1.6 và 2.1–2.4, bổ sung kiến thức giới hạn đã làm quen ở Tập 1. Ví dụ, sơ đồ và câu hỏi được tự biên soạn, không sao chép đề thi. Các yêu cầu hình/video chỉ minh họa cách giao nhiệm vụ, không khẳng định công cụ cụ thể luôn hỗ trợ chức năng. Bài 05 sẽ tiếp tục các nội dung 3.1–3.4 (cải tiến prompt, kỹ thuật nâng cao); Bài 06–08 bổ sung xác minh thông tin, đạo đức và tổng ôn. Đề luyện tập chưa được thử nghiệm với học sinh. Không suy ra số câu, thời lượng, điểm chấm của GMetrix từ học liệu này.
+
+## Giải nghĩa nhanh
+
+**Lời yêu cầu · Prompt**  
+Điều em muốn AI làm. Ví dụ, “Hãy viết lời giới thiệu câu lạc bộ cho học sinh lớp 10”.
+
+**Ràng buộc**  
+Điều kết quả phải tuân theo, chẳng hạn dài tối đa 80 từ hoặc giữ nguyên các con số.
+
+**Định dạng**  
+Cách trình bày kết quả, như bảng hai cột, danh sách hoặc đoạn văn.
+
+**Tóm tắt trích xuất**  
+Chọn nguyên những câu quan trọng trong bài gốc.
+
+**Tóm tắt bằng lời mới**  
+Viết lại ý chính bằng cách diễn đạt khác, vẫn giữ đúng nội dung gốc.
+
+**Khung hình**  
+Một ảnh tĩnh trong video. Nhiều khung hình được chiếu liên tiếp tạo cảm giác chuyển động.
+
+**Nội suy khung hình**  
+Ước tính hình ở giữa hai khung đã có. Ví dụ, tạo thêm vị trí của quả bóng giữa lúc rời tay và lúc chạm đất.
+
+**Tái tạo vùng ảnh · Inpainting**  
+Điền lại phần hình bị che hoặc bị xóa dựa vào vùng xung quanh. Phần được điền là ước đoán của mô hình.

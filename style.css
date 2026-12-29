@@ -46,3 +46,11 @@ aside a:hover{background:#f1f6f5;text-decoration:none}aside a[aria-current="loca
 
 /* Lesson visualization counts; keep the action readable at narrow widths. */
 .card-bottom{flex-wrap:wrap;row-gap:4px}
+
+.lesson-intro .jump-help{display:inline-block;font-weight:650;color:#c9f9ec;text-decoration:underline;text-underline-offset:4px;margin:6px 18px 6px 0;line-height:1.7}
+.prose .word-help{margin:0 0 32px;font-size:1rem;line-height:1.65}
+.word-help>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;padding:15px 0;border-bottom:1px solid #d8e5e5;break-inside:avoid}
+.word-help dt{color:#14585a;font-weight:700;overflow-wrap:anywhere}
+.word-help dd{margin:0;color:#223f49;overflow-wrap:anywhere}
+@media(max-width:700px){.word-help>div{display:block}.word-help dt{margin-bottom:4px}}
+@media print{.jump-help{display:none!important}.word-help>div{padding:6px 0}.word-help dt,.word-help dd{color:black}}

@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143847"><title>AI tạo sinh hoạt động thế nào? | AI or BEHIND</title><link rel="stylesheet" href="style.css?v=3"><script defer src="motion.js?v=2"></script><link rel="stylesheet" href="visuals.css?v=3"><script defer src="visuals.js?v=5"></script></head><body><a class="skip-link" href="#main-content">Bỏ qua điều hướng</a><header><div class="bar"><a class="brand" href="index.html"><span class="brandmark">AI</span><span>AI or BEHIND<span class="small">THPT PHÚ NHUẬN · 2026–2027</span></span></a><a class="nav" href="index.html">8 bài học</a></div></header><main id="main-content" class="lesson foundation" data-lesson="02"><div class="crumb"><a href="index.html">Trang chủ</a> / Bài 02</div><div class="lesson-intro"><div class="kicker">Nền tảng · 20 câu luyện</div><h1>Bài 02. AI tạo sinh hoạt động thế nào?</h1><p>Dữ liệu, huấn luyện, token, Transformer, Diffusion, GAN và VAE.</p><button onclick="window.print()">In / lưu PDF</button></div><div class="lesson-grid"><aside><h2>Nội dung bài</h2><a href="#mục-tiêu-cần-đạt">1. Mục tiêu cần đạt</a><a href="#dữ-liệu-mạng-nơ-ron-và-quá-trình-học">2. Dữ liệu, mạng nơ-ron và quá trình học</a><a href="#huấn-luyện-và-suy-luận-training-vs-inference">3. Huấn luyện và suy luận (training vs inference)</a><a href="#mô-hình-ngôn-ngữ-lớn-large-language-model-llm">4. Mô hình ngôn ngữ lớn (Large Language Model — LLM)</a><a href="#bốn-kiến-trúcmô-hình-tạo-sinh-cần-phân-biệt">5. Bốn kiến trúc/mô hình tạo sinh cần phân biệt</a><a href="#hoạt-động-mô-phỏng">6. Hoạt động mô phỏng</a><a href="#từ-vựng-song-ngữ">7. Từ vựng song ngữ</a><a href="#luyện-tập-bài-02-20-câu-không-kèm-đáp-án">8. Luyện tập Bài 02 (20 câu — không kèm đáp án)</a><a href="#tự-đánh-giá">9. Tự đánh giá</a><a href="#phạm-vi-và-sử-dụng-học-liệu">Phạm vi và sử dụng học liệu</a></aside><article class="prose"><h1 id="bài-02.-ai-tạo-sinh-hoạt-động-như-thế-nào">BÀI 02. AI TẠO SINH HOẠT ĐỘNG NHƯ THẾ NÀO?</h1>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143847"><title>AI tạo sinh hoạt động thế nào? | AI or BEHIND</title><link rel="stylesheet" href="style.css?v=6"><script defer src="motion.js?v=2"></script><link rel="stylesheet" href="visuals.css?v=3"><script defer src="visuals.js?v=5"></script></head><body><a class="skip-link" href="#main-content">Bỏ qua điều hướng</a><header><div class="bar"><a class="brand" href="index.html"><span class="brandmark">AI</span><span>AI or BEHIND<span class="small">THPT PHÚ NHUẬN · 2026–2027</span></span></a><a class="nav" href="index.html">8 bài học</a></div></header><main id="main-content" class="lesson foundation" data-lesson="02"><div class="crumb"><a href="index.html">Trang chủ</a> / Bài 02</div><div class="lesson-intro"><div class="kicker">Nền tảng · 20 câu luyện</div><h1>Bài 02. AI tạo sinh hoạt động thế nào?</h1><p>Vì sao AI có thể viết tiếp một câu hoặc tạo ảnh từ vài dòng mô tả?</p><a class="jump-help" href="#giai-nghia-nhanh">Giải nghĩa nhanh ↓</a><button onclick="window.print()">In / lưu PDF</button></div><div class="lesson-grid"><aside><h2>Nội dung bài</h2><a href="#mục-tiêu-cần-đạt">1. Mục tiêu cần đạt</a><a href="#dữ-liệu-mạng-nơ-ron-và-quá-trình-học">2. Dữ liệu, mạng nơ-ron và quá trình học</a><a href="#huấn-luyện-và-suy-luận-training-vs-inference">3. Huấn luyện và suy luận (training vs inference)</a><a href="#mô-hình-ngôn-ngữ-lớn-large-language-model-llm">4. Mô hình ngôn ngữ lớn (Large Language Model — LLM)</a><a href="#bốn-kiến-trúcmô-hình-tạo-sinh-cần-phân-biệt">5. Bốn kiến trúc/mô hình tạo sinh cần phân biệt</a><a href="#hoạt-động-mô-phỏng">6. Hoạt động mô phỏng</a><a href="#từ-vựng-song-ngữ">7. Từ vựng song ngữ</a><a href="#luyện-tập-bài-02-20-câu-không-kèm-đáp-án">8. Luyện tập Bài 02 (20 câu — không kèm đáp án)</a><a href="#tự-đánh-giá">9. Tự đánh giá</a><a href="#phạm-vi-và-sử-dụng-học-liệu">Phạm vi và sử dụng học liệu</a><a href="#giai-nghia-nhanh">Giải nghĩa nhanh</a></aside><article class="prose"><h1 id="bài-02.-ai-tạo-sinh-hoạt-động-như-thế-nào">BÀI 02. AI TẠO SINH HOẠT ĐỘNG NHƯ THẾ NÀO?</h1>
 <h2 id="mục-tiêu-cần-đạt">1. Mục tiêu cần đạt</h2>
 <ul>
 <li>Phân biệt dữ liệu huấn luyện, tham số, siêu tham số và quá trình suy luận.</li>
@@ -8,20 +8,20 @@
 </ul>
 <h2 id="dữ-liệu-mạng-nơ-ron-và-quá-trình-học">2. Dữ liệu, mạng nơ-ron và quá trình học</h2>
 <h3 id="bộ-dữ-liệu-dataset">2.1. Bộ dữ liệu (dataset)</h3>
-<p>Dataset là tập hợp các ví dụ được dùng trong một nhiệm vụ học máy. Nguồn có thể là văn bản, ảnh, âm thanh, video hoặc dữ liệu dạng bảng.</p>
-<p>Chất lượng và mức độ đại diện của dữ liệu ảnh hưởng đến việc mô hình học được gì: dữ liệu không đa dạng hoặc gắn nhãn sai có thể dẫn đến kết quả thiên lệch hoặc kém chính xác. Dữ liệu hợp pháp, phù hợp mục tiêu, được xử lý cẩn thận quan trọng hơn việc chỉ tăng số lượng.</p>
-<p>Ví dụ: Nếu mô hình nhận diện chai nhựa chỉ thấy ảnh trên nền trắng, nó có thể gặp khó khăn khi gặp chai nhựa trên sân trường có bóng đổ. Không nên dùng lại ảnh huấn luyện làm bằng chứng duy nhất về năng lực mô hình. Trong một bài toán có giám sát, tách dữ liệu huấn luyện và kiểm tra để đánh giá khách quan hơn.</p>
-<p>Các mô hình tạo sinh khác nhau có mục tiêu học khác nhau. LLM thường học từ lượng lớn chuỗi văn bản với mục tiêu phù hợp, như dự đoán token tiếp theo; mô hình tạo ảnh có thể học quan hệ giữa ảnh và mô tả, hoặc học cấu trúc của dữ liệu ảnh. Không phải mọi dữ liệu AI đều do con người gắn nhãn thủ công, và không phải mọi mô hình ảnh đều dùng cùng phương pháp.</p>
+<p>Tập dữ liệu (dataset) là nhóm các ví dụ dùng để dạy hoặc kiểm tra máy. Ví dụ có thể là đoạn văn, ảnh, âm thanh, video hoặc các dòng trong một bảng.</p>
+<p>Máy học từ những ví dụ ta cung cấp. Nếu nhiều ảnh bị ghi sai tên hoặc một nhóm có quá ít ảnh, máy có thể hay nhầm khi gặp nhóm đó.</p>
+<p>Giả sử máy chỉ học từ ảnh chai nhựa trên nền trắng. Khi em chụp chai nhựa trên sân trường có bóng cây, máy có thể đoán sai. Muốn biết máy nhận ra chai nhựa tốt đến đâu, hãy để riêng một nhóm ảnh có đáp án để kiểm tra. Đừng cho máy học trước từ nhóm ảnh đó.</p>
+<p>Mỗi loại mô hình có cách học riêng. Mô hình viết văn bản thường tập đoán phần tiếp theo của câu. Mô hình tạo ảnh có thể học từ nhiều cặp ảnh và lời mô tả. Người hoặc phần mềm đều có thể tham gia tạo các mô tả này.</p>
 <p><strong>Nhận diện tên mô hình trong đề cương A04:</strong> GPT, Gemini, Claude và Llama là các ví dụ về họ mô hình xử lý ngôn ngữ; DALL-E và Adobe Firefly là các ví dụ về mô hình tạo ảnh được nêu trong khung 2024. Một số họ có khả năng đa phương thức; phân nhóm trên dùng để nhận biết, không giới hạn mọi phiên bản. Dữ liệu LLM có thể chứa các ý kiến và góc nhìn khác nhau; đa dạng không tự động bảo đảm công bằng hay độ đúng. Ảnh và mô tả có thể được ghép/gắn nhãn thủ công hoặc bằng các quy trình khác; cách huấn luyện và dữ liệu cụ thể phụ thuộc mô hình.</p>
 <h3 id="mạng-nơ-ron-nhân-tạo-neural-network">2.2. Mạng nơ-ron nhân tạo (neural network)</h3>
-<p>Một mạng nơ-ron gồm nhiều đơn vị tính toán được kết nối. Mỗi đơn vị thường kết hợp đầu vào với các trọng số, thêm độ lệch (bias) và dùng hàm kích hoạt. Mô hình học cách điều chỉnh tham số thông qua dữ liệu và mục tiêu huấn luyện.</p>
+<p>Mạng nơ-ron gồm nhiều đơn vị tính toán nối với nhau. Mỗi đơn vị nhân từng số đầu vào với trọng số tương ứng, cộng các tích rồi cộng thêm độ lệch. Sau đó, một hàm gọi là hàm kích hoạt sẽ tính kết quả đầu ra.</p>
 <pre><code>ĐẦU VÀO             TẦNG XỬ LÝ              ĐẦU RA
 đặc trưng x1 ──────┐
 đặc trưng x2 ──────┼──&gt; [kết hợp trọng số] ──&gt; kết quả
 đặc trưng x3 ──────┘    [hàm kích hoạt]</code></pre>
 <p><strong>Ví dụ số đơn giản:</strong> Một đơn vị giả lập có hai đặc trưng đầu vào x1 = 2 và x2 = 3, trọng số lần lượt w1 = 0,5 và w2 = 1, độ lệch b = -1.</p>
 <p>Giá trị trước hàm kích hoạt: z = 2 × 0,5 + 3 × 1 - 1 = 3. Nếu dùng hàm ReLU (trả về số lớn hơn giữa 0 và z), đầu ra là 3.</p>
-<p>Đây chỉ là một ví dụ minh họa một đơn vị mạng, không phải cách tính đầy đủ của LLM hay mọi loại mạng. Không nhầm độ lệch b của nơ-ron với thiên kiến xã hội (social bias).</p>
+<p>Ví dụ này chỉ mô tả một đơn vị trong mạng. Từ bias ở đây là số b được cộng thêm trong phép tính. Ở bài 7, bias lại có nghĩa là thiên kiến khi đánh giá con người.</p>
 <h3 id="tham-số-và-siêu-tham-số">2.3. Tham số và siêu tham số</h3>
 <table>
 <colgroup>
@@ -50,10 +50,10 @@
 </tbody>
 </table>
 <p><strong>Learning rate:</strong> quy định mức điều chỉnh tham số trong một bước cập nhật thông qua thuật toán tối ưu. Nếu quá lớn có thể học không ổn định, quá nhỏ có thể làm tiến độ chậm; giá trị phù hợp phụ thuộc tình huống.</p>
-<p>Trong một số công cụ còn có thông số điều khiển quá trình sinh như temperature (nhiệt độ lấy mẫu). Nó không phải là trọng số đang được huấn luyện chỉ vì người dùng thay đổi giá trị. Cách đặt tên và mức hỗ trợ tùy mô hình/công cụ.</p>
+<p>Một số công cụ cho phép em chỉnh “nhiệt độ” (temperature). Khi tăng giá trị này, cách chọn từ thường đa dạng hơn. Thao tác đó chỉ đổi cách tạo câu trả lời, còn các trọng số đã học vẫn giữ nguyên.</p>
 <h3 id="mạng-tích-chập-convolutional-neural-network-cnn">2.4. Mạng tích chập (Convolutional Neural Network — CNN)</h3>
-<p>CNN là một họ mạng nơ-ron dùng phép tích chập nhằm khai thác mẫu cục bộ, thường được dùng với ảnh. Hãy tưởng tượng một bộ lọc nhỏ di chuyển trên ảnh để phát hiện mẫu như cạnh/đường nét. Nhiều tầng có thể kết hợp mẫu thành đặc trưng phức tạp hơn.</p>
-<p>CNN phù hợp với nhiều nhiệm vụ thị giác máy tính, nhưng không phải mọi mô hình xử lý ảnh đều là CNN. Transformer cũng có thể dùng cho ảnh, và một hệ thống tạo ảnh có thể chứa nhiều thành phần khác nhau.</p>
+<p>Mạng tích chập (CNN) thường dùng để xử lý ảnh. Hãy hình dung một bộ lọc nhỏ lần lượt xem từng vùng ảnh để tìm đường nét. Các tầng sau kết hợp những nét này để nhận ra hình dạng phức tạp hơn.</p>
+<p>CNN thường được dùng để xử lý ảnh. Transformer cũng có thể xử lý ảnh. Một ứng dụng tạo ảnh có thể kết hợp nhiều loại mạng.</p>
 <h2 id="huấn-luyện-và-suy-luận-training-vs-inference">3. Huấn luyện và suy luận (training vs inference)</h2>
 <pre><code>TRAINING (huấn luyện)
 Dữ liệu + mục tiêu ──&gt; mô hình đưa ra dự đoán
@@ -65,32 +65,32 @@ Dữ liệu + mục tiêu ──&gt; mô hình đưa ra dự đoán
 INFERENCE (suy luận / chạy mô hình)
 Đầu vào mới ──&gt; mô hình đã huấn luyện ──&gt; đầu ra
           (không nhất thiết cập nhật trọng số)</code></pre>
-<p>Quá trình huấn luyện thường cần nhiều phép tính, phụ thuộc lượng dữ liệu, kích thước mô hình và phương pháp. GPU (Graphics Processing Unit) hỗ trợ thực hiện nhiều phép tính song song, hữu ích cho huấn luyện và suy luận mô hình lớn. GPU không phải điều kiện duy nhất của mọi AI: một số mô hình nhỏ có thể chạy trên CPU hoặc thiết bị khác.</p>
-<p>Huấn luyện và vận hành lớn cũng dùng năng lượng, bộ nhớ, hạ tầng và thời gian. Không cần tự huấn luyện một LLM để sử dụng chatbot. Khi gửi một câu hỏi, hệ thống thường thực hiện suy luận bằng mô hình đã huấn luyện. Việc công cụ lưu hoặc sử dụng hội thoại cho mục đích khác phụ thuộc chính sách và cấu hình.</p>
+<p>Huấn luyện mô hình có thể cần rất nhiều phép tính. Số phép tính tùy vào lượng dữ liệu, kích thước mô hình và cách học. Bộ xử lý đồ họa (GPU, Graphics Processing Unit) làm được nhiều phép tính cùng lúc nên hữu ích cả khi học lẫn khi trả lời. Một số mô hình nhỏ vẫn chạy được trên bộ xử lý trung tâm (CPU).</p>
+<p>Để học và hoạt động, mô hình cần điện, bộ nhớ, thiết bị và thời gian. Khi em hỏi chatbot, mô hình thường dùng điều đã học để trả lời. Bước này gọi là suy luận. Công cụ có lưu hay dùng lại cuộc trò chuyện hay không còn tùy vào chính sách và cài đặt.</p>
 <p><strong>Hoạt động:</strong> Viết hai cột “Huấn luyện” và “Suy luận” cho bài toán phân loại rác. Đặt các thẻ: ảnh có nhãn; cập nhật trọng số; nhận ảnh mới; trả nhãn dự đoán. Một số thao tác (đưa dự đoán, sử dụng dữ liệu) có thể xuất hiện ở cả hai giai đoạn, vì thế giải thích vai trò của chúng thay vì chỉ ghi nhớ sơ đồ.</p>
 <h2 id="mô-hình-ngôn-ngữ-lớn-large-language-model-llm">4. Mô hình ngôn ngữ lớn (Large Language Model — LLM)</h2>
 <h3 id="token-và-tokenization">4.1. Token và tokenization</h3>
-<p>Mô hình không nhất thiết xử lý một văn bản theo từng từ trọn vẹn. Bộ tách token (tokenizer) chuyển văn bản thành các đơn vị mà mô hình dùng làm đầu vào: có thể là từ, phần từ, dấu câu hoặc ký tự/chuỗi byte tùy hệ thống.</p>
+<p>Trước khi xử lý văn bản, hệ thống chia văn bản thành các phần nhỏ gọi là token. Công cụ chia văn bản là tokenizer. Một token có thể là cả từ, một phần của từ, dấu câu hoặc một đoạn dữ liệu nhỏ hơn.</p>
 <p>Ví dụ giả lập (không phải kết quả từ tokenizer thật):</p>
 <pre><code>&quot;Em học AI.&quot;  ──&gt;  [&quot;Em&quot;, &quot; học&quot;, &quot; AI&quot;, &quot;.&quot;]</code></pre>
-<p>Một câu tiếng Việt hoặc một từ ít gặp có thể được chia khác nhau bởi các tokenizer; không dùng số từ làm phép tính chính xác số token. Hệ thống còn biến token thành các biểu diễn số để thực hiện phép tính.</p>
+<p>Hai công cụ có thể chia cùng một câu thành những nhóm token khác nhau. Vì vậy, đếm số từ chưa cho em biết chính xác số token. Máy sẽ chuyển các token thành số để tính toán.</p>
 <h3 id="dự-đoán-token-tiếp-theo">4.2. Dự đoán token tiếp theo</h3>
-<p>Nhiều LLM tạo sinh được huấn luyện để ước lượng xác suất token tiếp theo từ ngữ cảnh đã có. Khi tạo văn bản, mô hình chọn hoặc lấy mẫu một token theo phương thức sinh, thêm token đó vào ngữ cảnh rồi tiếp tục. Ví dụ giả định:</p>
+<p>Nhiều mô hình ngôn ngữ lớn (LLM) học cách đoán token tiếp theo. Mô hình tính xác suất cho từng lựa chọn, chọn một token rồi thêm vào câu. Sau đó, nó tiếp tục dựa vào câu vừa được nối dài.</p>
 <pre><code>Ngữ cảnh: &quot;Hôm nay em đến ...&quot;
 Các token ứng viên: [trường: 0,60] [thư viện: 0,25] [sân: 0,15]
 Ví dụ mô hình chọn: &quot;trường&quot;
 Ngữ cảnh mới: &quot;Hôm nay em đến trường ...&quot;</code></pre>
-<p>Các số trên là ví dụ nhân tạo, không phải số đo của một mô hình thật. Xác suất token hợp lý theo ngữ cảnh không đồng nghĩa xác suất phát biểu đúng với thực tế. LLM có thể tạo câu rất tự nhiên nhưng sai dữ kiện.</p>
+<p>Các con số trên chỉ dùng để minh họa. Một từ rất hợp với câu đang viết vẫn có thể làm câu đó sai sự thật. Ví dụ, tên một thành phố nghe có vẻ hợp lý vẫn có thể là đáp án sai cho câu hỏi về thủ đô.</p>
 <h3 id="transformer-và-attention">4.3. Transformer và Attention</h3>
-<p>Transformer là một kiến trúc mạng quan trọng trong AI hiện đại. Cơ chế attention giúp mô hình điều chỉnh mức độ ảnh hưởng của các phần thông tin liên quan trong ngữ cảnh khi tạo biểu diễn. Với nhiều LLM sinh văn bản, nó hỗ trợ những bước dự đoán token nối tiếp.</p>
-<p>Ví dụ: “Lan đặt chiếc ô ở lớp vì trời mưa. Sau giờ học, bạn ấy lấy nó.” Ngữ cảnh giúp phân biệt “nó” liên quan đến chiếc ô; attention không đồng nghĩa mô hình hiểu tình huống hoặc có ý thức theo cách con người.</p>
+<p>Transformer là cách tổ chức mạng nơ-ron. Trong mạng này, cơ chế chú ý (attention) giúp mô hình cân nhắc những phần nào của câu có liên quan nhiều hơn đến từ đang xét.</p>
+<p>Đọc câu “Lan để chiếc ô ở lớp. Sau giờ học, bạn ấy quay lại lấy nó”. Từ “nó” chỉ chiếc ô. Cơ chế attention giúp mô hình liên hệ các từ trong câu. Điều đó chưa chứng tỏ máy có ý thức như con người.</p>
 <pre><code>Chuỗi token ──&gt; biểu diễn số + vị trí
              ──&gt; nhiều tầng Transformer (attention, xử lý tiếp)
              ──&gt; phân bố xác suất token tiếp theo
              ──&gt; chọn token và lặp</code></pre>
-<p>Đây là sơ đồ đơn giản hóa cho một LLM sinh tự hồi quy. Không phải mọi Transformer đều là chatbot hoặc đều sinh token theo đúng kiểu này. Transformer là kiến trúc, LLM là loại mô hình ngôn ngữ lớn, chatbot là sản phẩm ứng dụng.</p>
+<p>Sơ đồ trên minh họa cách viết tiếp từng token, còn gọi là sinh tự hồi quy. Em hãy phân biệt ba tên gọi. Transformer là cách tổ chức mạng. LLM là mô hình ngôn ngữ lớn. Chatbot là ứng dụng em trò chuyện cùng. Transformer còn có thể dùng cho nhiều việc khác.</p>
 <h3 id="ngữ-cảnh-và-giới-hạn">4.4. Ngữ cảnh và giới hạn</h3>
-<p>Context (ngữ cảnh) là thông tin mà mô hình sử dụng trong lần xử lý, có thể gồm chỉ dẫn, câu hỏi, phần hội thoại được cung cấp, tài liệu đưa vào. Context window (cửa sổ ngữ cảnh) là khả năng chứa thông tin đầu vào và đầu ra theo giới hạn của hệ thống. Giới hạn cụ thể khác nhau. Thông tin ngoài ngữ cảnh không tự xuất hiện như nguồn đáng tin, và tên một nguồn được nhắc tới không chứng minh rằng nguồn thực sự đã được đọc.</p>
+<p>Ngữ cảnh (context) gồm những thông tin AI có thể dùng khi trả lời em, như câu hỏi, lời dặn, đoạn trò chuyện và tài liệu được cung cấp. Mỗi hệ thống chỉ xử lý được một lượng thông tin nhất định trong một lần. Giới hạn đó gọi là cửa sổ ngữ cảnh. Nếu AI nêu tên một tài liệu, em vẫn cần kiểm tra xem nội dung trả lời có đúng với tài liệu đó không.</p>
 <h2 id="bốn-kiến-trúcmô-hình-tạo-sinh-cần-phân-biệt">5. Bốn kiến trúc/mô hình tạo sinh cần phân biệt</h2>
 <h3 id="transformer-chú-ý-đến-quan-hệ-trong-chuỗi">5.1. Transformer — chú ý đến quan hệ trong chuỗi</h3>
 <ul>
@@ -100,28 +100,28 @@ Ngữ cảnh mới: &quot;Hôm nay em đến trường ...&quot;</code></pre>
 <li><strong>Lưu ý:</strong> không phải mọi Transformer sinh nội dung, và không phải chỉ Transformer mới sinh văn bản.</li>
 </ul>
 <h3 id="diffusion-model-học-cách-đảo-chiều-quá-trình-thêm-nhiễu">5.2. Diffusion model — học cách đảo chiều quá trình thêm nhiễu</h3>
-<p>Mô hình diffusion thường được huấn luyện với quá trình làm nhiễu dữ liệu có cấu trúc, rồi học thông tin cần thiết để đảo chiều/khử nhiễu. Khi sinh ảnh, hệ thống có thể bắt đầu từ nhiễu ngẫu nhiên, thực hiện nhiều bước tạo dần ảnh phù hợp với điều kiện, ví dụ mô tả văn bản.</p>
+<p>Khi học, mô hình khuếch tán (diffusion) tập khử nhiễu trên dữ liệu đã được thêm nhiễu ở nhiều mức. Khi tạo ảnh, mô hình có thể bắt đầu từ những đốm ngẫu nhiên. Qua nhiều bước khử nhiễu, hình ảnh dần hiện ra theo lời mô tả.</p>
 <pre><code>HUẤN LUYỆN (giản lược)
 Ảnh sạch ──&gt; thêm nhiễu theo các mức ──&gt; học cách đảo quá trình
 
 SINH ẢNH (giản lược)
 Nhiễu ngẫu nhiên + điều kiện mô tả
         ──&gt; bước giảm nhiễu 1 ──&gt; ... ──&gt; ảnh có cấu trúc</code></pre>
-<p>Khử nhiễu trong mô hình diffusion không chỉ là dùng bộ lọc để làm rõ một bức ảnh có sẵn; mô hình có thể sinh ảnh mới. Một số triển khai học và sinh trong không gian tiềm ẩn thay vì trực tiếp trên pixel. Khi đọc tài liệu tiếng Anh, phân biệt bước tạo nhiễu (noise generation) với thuật toán tinh chỉnh dần kết quả (refinement algorithm). Trong ví dụ này, các bước khử nhiễu tác động lên mẫu đang sinh, còn tinh chỉnh mô hình (fine-tuning) là huấn luyện bổ sung để điều chỉnh tham số.</p>
+<p>Ví dụ, để vẽ một ngọn núi, mô hình có thể bắt đầu từ nhiễu ngẫu nhiên (noise generation) rồi điều chỉnh dần hình đang tạo (refinement). Có mô hình làm việc trên một dạng biểu diễn gọn của ảnh gọi là biểu diễn tiềm ẩn. Việc sửa dần một ảnh khác với huấn luyện thêm để thay đổi mô hình (fine-tuning).</p>
 <h3 id="generative-adversarial-network-gan-hai-mạng-đối-kháng">5.3. Generative Adversarial Network (GAN) — hai mạng đối kháng</h3>
 <p>GAN thường gồm hai mạng:</p>
 <ul>
 <li><strong>Generator (bộ sinh):</strong> tạo mẫu tổng hợp từ đầu vào tiềm ẩn, ví dụ một ảnh giả lập.</li>
 <li><strong>Discriminator (bộ phân biệt):</strong> học phân biệt mẫu thật trong dữ liệu với mẫu do generator tạo.</li>
 </ul>
-<p>Trong huấn luyện, tín hiệu từ discriminator giúp generator cải thiện; discriminator cũng học tốt hơn. Hai thành phần được tối ưu theo các mục tiêu đối kháng.</p>
+<p>Bộ sinh cố tạo mẫu giống dữ liệu thật. Bộ phân biệt tập nhận ra mẫu nào là thật, mẫu nào do bộ sinh tạo. Trong lúc học, kết quả đánh giá của bộ phân biệt giúp bộ sinh điều chỉnh cách tạo mẫu.</p>
 <pre><code>Đầu vào tiềm ẩn ──&gt; GENERATOR ──&gt; Mẫu tổng hợp ──┐
                                                  ├──&gt; DISCRIMINATOR
 Dữ liệu thực ────────────────────────────────────┘     thật/tổng hợp
                           [tín hiệu dùng để học]</code></pre>
 <p>Khi đã huấn luyện, việc dùng generator để sinh mẫu mới không nhất thiết cần chạy discriminator. GAN không luôn cho ảnh đúng mục tiêu và không có nghĩa mọi ảnh tạo bởi AI là GAN.</p>
 <h3 id="variational-autoencoder-vae-biểu-diễn-tiềm-ẩn-mang-tính-xác-suất">5.4. Variational Autoencoder (VAE) — biểu diễn tiềm ẩn mang tính xác suất</h3>
-<p>VAE thuộc họ autoencoder. Encoder mã hóa dữ liệu vào biểu diễn tiềm ẩn (latent representation) dưới dạng phân bố. Khi tái dựng, ta lấy mẫu từ phân bố mà encoder ước lượng cho đầu vào. Khi tạo mới, ta có thể lấy mẫu từ phân bố tiên nghiệm đã chọn, thường là phân bố chuẩn, rồi dùng decoder để sinh đầu ra.</p>
+<p>VAE có hai phần chính. Bộ mã hóa (encoder) đọc ảnh và cho biết những giá trị nào có thể dùng để biểu diễn ảnh đó, dưới dạng một phân bố xác suất. Ta lấy mẫu từ phân bố này rồi đưa cho bộ giải mã (decoder) để dựng lại ảnh. Để tạo ảnh mới, ta có thể lấy mẫu từ một phân bố đã chọn trước, thường là phân bố chuẩn, rồi đưa vào bộ giải mã.</p>
 <pre><code>HUẤN LUYỆN
 Ảnh ──&gt; ENCODER ──&gt; phân bố trong không gian tiềm ẩn
                                │
@@ -131,7 +131,7 @@ Dữ liệu thực ────────────────────�
 
 SINH MẪU
 lấy mẫu z phù hợp ──&gt; DECODER ──&gt; ảnh/mẫu mới</code></pre>
-<p>VAE không chỉ nén ảnh để gửi qua mạng. Không gian tiềm ẩn có thể học đặc trưng và cho phép khám phá những biến thể. Chất lượng và đa dạng đầu ra phụ thuộc mô hình và dữ liệu.</p>
+<p>Hãy hình dung em có nhiều ảnh lá cây. VAE có thể học cách ghi lại đặc điểm của mỗi chiếc lá bằng một nhóm số. Nếu thay đổi nhẹ các số rồi giải mã, em có thể thấy một chiếc lá có hình dáng hơi khác. Kết quả phụ thuộc vào mô hình và những ảnh dùng để học.</p>
 <h3 id="bảng-phân-biệt-nhanh">5.5. Bảng phân biệt nhanh</h3>
 <table>
 <colgroup>
@@ -178,7 +178,7 @@ lấy mẫu z phù hợp ──&gt; DECODER ──&gt; ảnh/mẫu mới</code><
 <p>Một hệ thống thực tế có thể kết hợp nhiều kiến trúc; bảng phân biệt trên là để hiểu nguyên lý, không phải bảng nhận diện chính xác mô hình đứng sau mọi sản phẩm thương mại.</p>
 <h3 id="on-theo-tinh-huong">Theo dấu dữ liệu từ lúc thu thập đến lúc sử dụng</h3>
 <p>Với mô hình viết chú thích ảnh, nhóm chuẩn bị các cặp ảnh và mô tả, loại bản trùng, kiểm tra nhãn rồi chia dữ liệu. Sau khi huấn luyện, nhóm tinh chỉnh nếu cần, đánh giá trên dữ liệu độc lập rồi mới triển khai.</p>
-<p>Nếu ảnh tập luyện chỉ chụp ban ngày, hãy thử riêng ảnh buổi tối. Nhãn sai cần sửa ở khâu gắn nhãn. Lỗi chỉ xuất hiện sau triển khai cần được theo dõi trong bối cảnh sử dụng mới.</p>
+<p>Nếu tất cả ảnh dùng để học đều chụp ban ngày, hãy thử xem máy nhận ra đồ vật trong ảnh chụp buổi tối không. Nếu tên vật trong ảnh bị ghi sai, cần sửa nhãn. Nếu lỗi chỉ xuất hiện khi dùng ở nơi mới, hãy kiểm tra xem điều kiện ở đó khác gì.</p>
 <p>Khi chạy mô hình ảnh trên máy, cần xét bộ nhớ GPU, năng lực tính toán và bộ nguồn phù hợp. Khi dùng dịch vụ trực tuyến, máy chủ xử lý mô hình, còn kết nối mạng ảnh hưởng thời gian truyền tệp.</p>
 <h2 id="hoạt-động-mô-phỏng">6. Hoạt động mô phỏng</h2>
 <h3 id="hoạt-động-1-mô-hình-dự-đoán-token">Hoạt động 1 — Mô hình dự đoán token</h3>
@@ -488,4 +488,16 @@ D. Ảnh sạch --&gt; thêm nhiễu không có bước đảo chiều --&gt; nh
 <hr />
 <h2 id="phạm-vi-và-sử-dụng-học-liệu">Phạm vi và sử dụng học liệu</h2>
 <p>Các ví dụ số, câu hỏi, tình huống và sơ đồ do nhóm biên soạn tự tạo cho học sinh phổ thông. Nguồn chính là khung khảo thí A04, còn nguồn bổ trợ dùng diễn giải; không tái tạo bài thi thật. Bài 03 sẽ bổ sung mục 1.3–1.6 chi tiết hơn. Bài 04–08 sẽ tiếp tục prompt, tinh chỉnh, kiểm chứng, AI có trách nhiệm và tổng ôn. Không suy ra tỷ trọng chính thức, số câu, thời lượng hay cách chấm GMetrix; sử dụng quy định BTC mới nhất khi tham gia thi.</p>
+<h2 id="giai-nghia-nhanh">Giải nghĩa nhanh</h2>
+<dl class="word-help"><div><dt>Mạng nơ-ron</dt><dd>Nhiều đơn vị tính toán nối với nhau. Kết quả của tầng trước được chuyển cho tầng sau xử lý.</dd></div>
+<div><dt>Trọng số và độ lệch</dt><dd>Trong phép tính 3 × x + 2, số 3 là trọng số nhân với x, còn số 2 là độ lệch cộng thêm.</dd></div>
+<div><dt>Hàm kích hoạt ReLU</dt><dd>Quy tắc giữ nguyên số dương và đưa số âm về 0. Nếu đầu vào là 0 thì kết quả cũng bằng 0.</dd></div>
+<div><dt>Siêu tham số</dt><dd>Một thiết lập cho quá trình học. Ví dụ, tốc độ học giúp điều chỉnh mức thay đổi trọng số sau mỗi lần cập nhật.</dd></div>
+<div><dt>Token</dt><dd>Một mảnh văn bản mà mô hình xử lý. Một từ có thể được chia thành nhiều token.</dd></div>
+<div><dt>Mô hình ngôn ngữ lớn · LLM</dt><dd>Mô hình học từ lượng lớn dữ liệu ngôn ngữ. Nhiều mô hình loại này viết câu bằng cách chọn lần lượt từng token.</dd></div>
+<div><dt>Transformer và attention</dt><dd>Transformer là một kiểu mạng. Attention giúp mạng cân nhắc phần nào của câu liên quan nhiều đến từ đang xét.</dd></div>
+<div><dt>Khuếch tán · Diffusion</dt><dd>Một cách tạo ảnh bằng nhiều bước khử nhiễu. Từ các đốm ngẫu nhiên, hình ảnh dần hiện ra.</dd></div>
+<div><dt>Mạng đối kháng · GAN</dt><dd>Một mạng tập tạo mẫu, mạng kia tập phân biệt mẫu thật và mẫu được tạo. Hai mạng cùng học qua quá trình đó.</dd></div>
+<div><dt>Bộ tự mã hóa biến phân · VAE</dt><dd>Hãy hình dung máy học từ ảnh những chiếc lá. Máy học cách chọn các nhóm số để mô tả lá và cách dựng lại ảnh từ các số ấy. Chọn một nhóm số phù hợp khác, máy có thể tạo một ảnh lá mới.</dd></div>
+<div><dt>Không gian tiềm ẩn</dt><dd>Nơi mỗi mẫu được biểu diễn bằng một nhóm số. Trong mô hình đã học tốt, các nhóm số gần nhau có thể tạo ra những hình tương tự.</dd></div></dl>
 <div class="pager"><a href="bai-01.html">Bài 01</a><a href="bai-03.html">Bài 03</a></div></article></div></main><footer>Học liệu tham khảo tự biên soạn · Không phải tài liệu hoặc đề thi chính thức của ban tổ chức.</footer></body></html>

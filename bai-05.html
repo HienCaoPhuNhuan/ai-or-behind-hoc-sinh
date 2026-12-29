@@ -1,17 +1,17 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143847"><title>Tinh chỉnh prompt | AI or BEHIND</title><link rel="stylesheet" href="style.css?v=3"><script defer src="motion.js?v=2"></script><link rel="stylesheet" href="visuals.css?v=3"><script defer src="visuals.js?v=5"></script></head><body><a class="skip-link" href="#main-content">Bỏ qua điều hướng</a><header><div class="bar"><a class="brand" href="index.html"><span class="brandmark">AI</span><span>AI or BEHIND<span class="small">THPT PHÚ NHUẬN · 2026–2027</span></span></a><a class="nav" href="index.html">8 bài học</a></div></header><main id="main-content" class="lesson prompt" data-lesson="05"><div class="crumb"><a href="index.html">Trang chủ</a> / Bài 05</div><div class="lesson-intro"><div class="kicker">Prompt · 20 câu luyện</div><h1>Bài 05. Tinh chỉnh prompt</h1><p>Few-shot, chaining, context, kỹ thuật điều chỉnh đầu ra.</p><button onclick="window.print()">In / lưu PDF</button></div><div class="lesson-grid"><aside><h2>Nội dung bài</h2><a href="#mục-tiêu-cần-đạt">1. Mục tiêu cần đạt</a><a href="#từ-prompt-đầu-tiên-đến-đầu-ra-tốt-hơn-mục-3.1">2. Từ prompt đầu tiên đến đầu ra tốt hơn — mục 3.1</a><a href="#bổ-sung-đầu-vào-thích-hợp-mục-3.2">3. Bổ sung đầu vào thích hợp — mục 3.2</a><a href="#sáu-kỹ-thuật-prompt-nâng-cao-mục-3.3">4. Sáu kỹ thuật prompt nâng cao — mục 3.3</a><a href="#reverse-prompting-mục-3.4">5. Reverse prompting — mục 3.4</a><a href="#thực-hành-không-cần-tài-khoản-ai">6. Thực hành không cần tài khoản AI</a><a href="#từ-vựng-song-ngữ">7. Từ vựng song ngữ</a><a href="#luyện-tập-bài-05-20-câu">8. Luyện tập Bài 05 — 20 câu</a><a href="#tự-đánh-giá">9. Tự đánh giá</a><a href="#nguồn-tham-khảo-và-giới-hạn">10. Nguồn tham khảo và giới hạn</a></aside><article class="prose"><h1 id="bài-05.-tinh-chỉnh-prompt-prompt-refinement">BÀI 05. TINH CHỈNH PROMPT (PROMPT REFINEMENT)</h1>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143847"><title>Tinh chỉnh prompt | AI or BEHIND</title><link rel="stylesheet" href="style.css?v=6"><script defer src="motion.js?v=2"></script><link rel="stylesheet" href="visuals.css?v=3"><script defer src="visuals.js?v=5"></script></head><body><a class="skip-link" href="#main-content">Bỏ qua điều hướng</a><header><div class="bar"><a class="brand" href="index.html"><span class="brandmark">AI</span><span>AI or BEHIND<span class="small">THPT PHÚ NHUẬN · 2026–2027</span></span></a><a class="nav" href="index.html">8 bài học</a></div></header><main id="main-content" class="lesson prompt" data-lesson="05"><div class="crumb"><a href="index.html">Trang chủ</a> / Bài 05</div><div class="lesson-intro"><div class="kicker">Prompt · 20 câu luyện</div><h1>Bài 05. Tinh chỉnh prompt</h1><p>Nếu câu trả lời còn chung chung, em nên sửa yêu cầu ở chỗ nào?</p><a class="jump-help" href="#giai-nghia-nhanh">Giải nghĩa nhanh ↓</a><button onclick="window.print()">In / lưu PDF</button></div><div class="lesson-grid"><aside><h2>Nội dung bài</h2><a href="#mục-tiêu-cần-đạt">1. Mục tiêu cần đạt</a><a href="#từ-prompt-đầu-tiên-đến-đầu-ra-tốt-hơn-mục-3.1">2. Từ prompt đầu tiên đến đầu ra tốt hơn — mục 3.1</a><a href="#bổ-sung-đầu-vào-thích-hợp-mục-3.2">3. Bổ sung đầu vào thích hợp — mục 3.2</a><a href="#sáu-kỹ-thuật-prompt-nâng-cao-mục-3.3">4. Sáu kỹ thuật prompt nâng cao — mục 3.3</a><a href="#reverse-prompting-mục-3.4">5. Reverse prompting — mục 3.4</a><a href="#thực-hành-không-cần-tài-khoản-ai">6. Thực hành không cần tài khoản AI</a><a href="#từ-vựng-song-ngữ">7. Từ vựng song ngữ</a><a href="#luyện-tập-bài-05-20-câu">8. Luyện tập Bài 05 — 20 câu</a><a href="#tự-đánh-giá">9. Tự đánh giá</a><a href="#nguồn-tham-khảo-và-giới-hạn">10. Nguồn tham khảo và giới hạn</a><a href="#giai-nghia-nhanh">Giải nghĩa nhanh</a></aside><article class="prose"><h1 id="bài-05.-tinh-chỉnh-prompt-prompt-refinement">BÀI 05. TINH CHỈNH PROMPT (PROMPT REFINEMENT)</h1>
 <h2 id="mục-tiêu-cần-đạt">1. Mục tiêu cần đạt</h2>
 <p>Sau bài này, em có thể:</p>
 <ul>
-<li>Đọc yêu cầu và đầu ra chưa đạt, tìm đúng điểm cần cải tiến về nhiệm vụ, mức độ cụ thể, ngữ cảnh, phong cách hoặc vai trò (3.1).</li>
+<li>Đọc câu trả lời, tìm chỗ chưa đạt và sửa lời yêu cầu cho rõ hơn (3.1).</li>
 <li>Chọn thêm dữ liệu phù hợp như ví dụ mẫu, bảng thuật ngữ, biểu mẫu, tài liệu nguồn hoặc nội dung hội thoại trước đó (3.2).</li>
 <li>Nhận diện và lựa chọn sáu kỹ thuật: zero-shot, few-shot, chain-of-thought, self-consistency, generated knowledge, prompt chaining (3.3).</li>
-<li>Vận dụng một số cách thiết kế ngược yêu cầu từ mục tiêu/đầu ra mong muốn (reverse prompting) và nhận diện khi nào cần để AI hỏi lại (3.4).</li>
+<li>Biết cách đi từ một sản phẩm mẫu để viết yêu cầu mới, hoặc nhờ AI hỏi lại trước khi làm (reverse prompting, mục 3.4).</li>
 <li>So sánh prompt và kết quả dựa trên tiêu chí, không chỉ dựa vào độ dài hoặc cách trình bày đẹp. Không đưa dữ liệu cá nhân hoặc tài liệu chưa được phép vào công cụ AI.</li>
 </ul>
 <p><strong>Chuẩn bị:</strong> Ôn Bài 04 về nhiệm vụ, ngữ cảnh/nguồn, ràng buộc và định dạng; có thể làm toàn bộ bài này trên giấy với các đầu ra giả lập. Nếu sử dụng công cụ AI thật, kiểm tra độ tuổi, quyền của người dùng, chính sách dịch vụ và quy định nhà trường; không cần tài khoản trả phí.</p>
 <h2 id="từ-prompt-đầu-tiên-đến-đầu-ra-tốt-hơn-mục-3.1">2. Từ prompt đầu tiên đến đầu ra tốt hơn — mục 3.1</h2>
 <h3 id="tinh-chỉnh-prompt-là-gì">2.1. Tinh chỉnh prompt là gì?</h3>
-<p>Prompt refinement là việc đọc kết quả của yêu cầu ban đầu, xác định khoảng cách so với mục tiêu rồi sửa hoặc bổ sung chỉ dẫn để đầu ra phù hợp hơn. Đây là thay đổi đầu vào khi sử dụng AI, không đồng nghĩa với huấn luyện lại mô hình (fine-tuning, Bài 03).</p>
+<p>Tinh chỉnh prompt (prompt refinement) nghĩa là sửa lời yêu cầu sau khi xem kết quả. Chẳng hạn, nếu AI viết thông báo quá dài, em có thể thêm “viết trong 80 từ”. Em đang sửa lời dặn. Còn fine-tuning là huấn luyện thêm để thay đổi mô hình.</p>
 <p>Ví dụ em cần bản thông báo giả định về hoạt động đọc sách trong lớp. Dữ liệu giả lập: thời gian sáng thứ Sáu; địa điểm thư viện; mỗi bạn có thể mang một cuốn sách; người tham gia đăng ký với nhóm phụ trách.</p>
 <ul>
 <li><strong>Prompt ban đầu:</strong> “Viết thông báo đọc sách.”</li>
@@ -58,7 +58,7 @@
 </tr>
 </tbody>
 </table>
-<p>Một lời nhắc về vai trò chỉ định cách hỗ trợ; AI không trở thành bác sĩ, luật sư, giáo viên thật hay người có quyền quyết định. Phong cách và vai trò không thay nguồn hoặc chuyên môn được kiểm chứng.</p>
+<p>Khi em viết “Hãy đóng vai giáo viên”, AI có thể đổi giọng điệu và cách giải thích. Em vẫn cần kiểm tra nội dung như với bất kỳ câu trả lời nào khác.</p>
 <p><strong>Mức cụ thể phù hợp:</strong> Với nhiệm vụ đơn giản “dịch ‘frame interpolation’ sang tiếng Việt”, prompt có thể ngắn. Với nhiệm vụ dịch cả tài liệu, cần có đối tượng đọc, bảng thuật ngữ, yêu cầu giữ số/đơn vị, định dạng. Chỉ nên thêm những ràng buộc giúp kết quả.</p>
 <h3 id="quy-trình-tinh-chỉnh-có-thể-lặp">2.3. Quy trình tinh chỉnh có thể lặp</h3>
 <pre><code>Xác định mục tiêu + tiêu chí
@@ -166,7 +166,7 @@ Tạo đầu ra mới → kiểm tra lại → chấp nhận hoặc lặp</code>
 </tr>
 </tbody>
 </table>
-<p>Chỉ sử dụng tài liệu được phép chia sẻ. Không mặc định mọi mô hình hay ứng dụng đều lưu và đọc toàn bộ hội thoại, mọi tệp hoặc liên kết. Một cuộc hội thoại dài có thể thiếu thông tin cũ trong ngữ cảnh xử lý. Khi chuyển sang cuộc hội thoại mới, cung cấp lại các dữ kiện quan trọng. Việc đính kèm tài liệu không đồng nghĩa mô hình chắc chắn hiểu đúng tất cả nội dung hoặc học lại trọng số.</p>
+<p>Chỉ gửi tài liệu em được phép chia sẻ. Nếu cuộc trò chuyện quá dài, AI có thể bỏ sót lời dặn cũ. Khi mở cuộc trò chuyện mới, hãy nhắc lại yêu cầu và những dữ kiện quan trọng. Nếu em gửi một đường dẫn, hãy kiểm tra xem công cụ có đọc được nội dung không.</p>
 <h3 id="chọn-đúng-đầu-vào-để-sửa-lỗi">3.2. Chọn đúng đầu vào để sửa lỗi</h3>
 <ul>
 <li>AI dịch “prompt chaining” thành “chuỗi lời nhắc” ở chỗ này và “xích gợi ý” ở chỗ khác: thêm bảng thuật ngữ thống nhất.</li>
@@ -192,13 +192,13 @@ Dữ kiện chưa xác nhận: Giờ cụ thể</code></pre>
 <p>Đưa ví dụ không có nghĩa yêu cầu sao chép nội dung riêng của ví dụ sang nhiệm vụ mới. Chỉ dẫn rõ điều cần học từ mẫu: cấu trúc, cách phân loại hoặc giọng văn; không chép số, tên, ngày sai bối cảnh.</p>
 <h2 id="sáu-kỹ-thuật-prompt-nâng-cao-mục-3.3">4. Sáu kỹ thuật prompt nâng cao — mục 3.3</h2>
 <h3 id="zero-shot-prompting-không-cung-cấp-ví-dụ-mẫu">4.1. Zero-shot prompting — không cung cấp ví dụ mẫu</h3>
-<p>Đưa yêu cầu trực tiếp, có thể có dữ liệu nguồn/ràng buộc nhưng không có ví dụ đầu vào–đầu ra đã giải để mô hình làm theo.</p>
+<p>Em giao thẳng nhiệm vụ mà không đưa bài mẫu đã giải. Em vẫn có thể gửi tài liệu và đặt điều kiện, chẳng hạn “tóm tắt trong 50 từ”.</p>
 <p><strong>Ví dụ:</strong> Phân loại tên vật dụng sau theo nhãn GIẤY, NHỰA, KIM LOẠI hoặc KHÁC. Chỉ trả về tên vật dụng và nhãn. Đối tượng: chai nước nhựa, lon nhôm, cuốn vở.</p>
 <p>Kết quả dự kiến: chai nước nhựa → NHỰA; lon nhôm → KIM LOẠI; cuốn vở → GIẤY (giả sử vật dụng không có thành phần phức hợp). Đề bài đã có tập nhãn và dữ kiện, nhưng không có mẫu phân loại trước.</p>
 <p><strong>Dùng khi:</strong> tác vụ quen thuộc, chỉ dẫn đủ rõ; cần thử nhanh.<br />
 <strong>Giới hạn:</strong> quy tắc mới hoặc định dạng lạ có thể khó hiểu; kết quả vẫn cần kiểm tra.</p>
 <h3 id="few-shot-prompting-cung-cấp-một-số-ví-dụ-mẫu">4.2. Few-shot prompting — cung cấp một số ví dụ mẫu</h3>
-<p>Trước đối tượng mới, đưa một vài cặp mẫu đầu vào–đầu ra để làm rõ quy tắc. Nếu phân biệt ba mức, không có mẫu là zero-shot, đúng một mẫu là one-shot, vài mẫu là few-shot. Một số tài liệu dùng few-shot theo nghĩa rộng, bao gồm cả trường hợp một mẫu. Hãy đếm cặp đầu vào và kết quả làm mẫu, không đếm số yêu cầu. Các mẫu này xuất hiện trong ngữ cảnh, không nhất thiết thay tham số mô hình.</p>
+<p>Trước khi giao bài mới, em đưa vài ví dụ kèm kết quả để AI làm theo. Khi phân biệt ba mức, hãy đếm số ví dụ đã có lời giải. Không có mẫu là zero-shot, một mẫu là one-shot, vài mẫu là few-shot. Một số tài liệu dùng few-shot theo nghĩa rộng, kể cả khi chỉ có một mẫu.</p>
 <p><strong>Ví dụ:</strong> Trong một hoạt động giả định, nhóm đặt nhãn V cho đồ dùng được dùng lại trực tiếp, T cho đồ cần chuyển tới thu gom tái chế, K cho trường hợp chưa biết. Quy tắc: V = có thể dùng lại trực tiếp; T = đưa vào thu gom tái chế; K = chưa đủ dữ kiện.<br />
 Mẫu 1: Hộp đựng còn sạch và nguyên vẹn → V.<br />
 Mẫu 2: Giấy vụn sạch, không thể dùng trực tiếp → T.<br />
@@ -208,13 +208,13 @@ Phân loại theo quy tắc: túi vải sạch còn nguyên.</p>
 <p><strong>Dùng khi:</strong> có nhãn nội bộ, định dạng đặc thù, giọng văn cần nhất quán.<br />
 <strong>Giới hạn:</strong> ví dụ sai, lệch hoặc không đại diện có thể làm đầu ra lệch. Quá nhiều ví dụ không luôn tốt hơn. Cần giữ cùng quy tắc và tránh mâu thuẫn.</p>
 <h3 id="chain-of-thought-prompting-định-hướng-suy-luận-theo-bước">4.3. Chain-of-thought prompting — định hướng suy luận theo bước</h3>
-<p>Kỹ thuật nhằm hỗ trợ xử lý nhiệm vụ cần nhiều bước thay vì chỉ trả kết quả tức thời. Trong học tập, em có thể yêu cầu lời giải ngắn gọn, phép tính kiểm tra được, căn cứ hoặc các bước thực hiện công khai; không yêu cầu công cụ cung cấp suy nghĩ nội bộ bí mật, và không xem đoạn giải thích như bản ghi tuyệt đối về xử lý bên trong mô hình.</p>
+<p>Với bài toán cần nhiều bước, em có thể yêu cầu AI nêu công thức, các phép tính và kết quả để em kiểm tra. Lời giải trình bày cho em đọc có thể khác với cách mô hình xử lý bên trong.</p>
 <p><strong>Ví dụ:</strong> Một nhóm có 5 kg giấy, 3 kg nhựa. Tính tổng lượng vật liệu và tỷ lệ giấy theo phần trăm. Trình bày công thức, phép tính có thể kiểm tra và kết quả (làm tròn nếu cần).</p>
 <p>Lời giải kiểm tra được: tổng 5 + 3 = 8 kg; tỷ lệ giấy là 5/8 × 100% = 62,5%. Đây là minh họa cách yêu cầu giải thích công khai; em có thể tự đối chiếu phép tính bằng máy tính.</p>
 <p><strong>Dùng khi:</strong> bài toán toán học, so sánh phương án, phân tích theo quy tắc.<br />
 <strong>Giới hạn:</strong> giải thích trôi chảy không bảo đảm đúng. Một số hệ thống có cơ chế suy luận tích hợp và không hiển thị quá trình nội bộ; không cần truy cập phần đó để ôn thi.</p>
 <h3 id="self-consistency-đối-chiếu-các-hướng-giảiđáp-án">4.4. Self-consistency — đối chiếu các hướng giải/đáp án</h3>
-<p>Thay vì chỉ lấy một hướng giải, tạo nhiều lời giải khả dĩ cho cùng nhiệm vụ và tổng hợp hoặc chọn đáp án nhất quán giữa các lần. Trong kỹ thuật gốc, nhiều đường suy luận được lấy mẫu và đáp án cuối được tổng hợp, thường bằng biểu quyết. Một cách thực hành gần gũi là yêu cầu các cách giải khác nhau và đối chiếu bằng nguồn hoặc tính toán độc lập. Không nên coi việc lặp đi lặp lại cùng một câu trả lời là xác minh sự thật.</p>
+<p>Thử giải cùng một bài theo nhiều cách rồi so các đáp án. Kỹ thuật self-consistency thường chọn kết quả xuất hiện nhiều nhất trong các cách giải đã lấy mẫu. Kết quả được nhiều cách giải cùng đưa ra vẫn có thể sai. Hãy tính lại hoặc tra nguồn đáng tin.</p>
 <p><strong>Ví dụ giả lập:</strong> Bài toán: 12 bạn, mỗi bạn mang 2 quyển, thêm 5 quyển từ thư viện. Ba lời giải đề xuất:</p>
 <table>
 <thead>
@@ -247,13 +247,13 @@ Phân loại theo quy tắc: túi vải sạch còn nguyên.</p>
 <p><strong>Dùng khi:</strong> cần so sánh nhiều cách giải, đánh giá độ ổn định hoặc giảm phụ thuộc một lần sinh.<br />
 <strong>Giới hạn:</strong> các lần sinh có thể mắc cùng thiên kiến, cùng nguồn sai; chi phí tăng; không bảo đảm các hướng thực sự độc lập.</p>
 <h3 id="generated-knowledge-prompting-sinh-tri-thứcý-liên-quan-trước">4.5. Generated knowledge prompting (generate-knowledge prompting) — sinh tri thức/ý liên quan trước</h3>
-<p>Trước khi trả lời chính, yêu cầu tạo các thông tin hoặc khái niệm có khả năng hữu ích cho nhiệm vụ; sau đó sử dụng phần đó khi hình thành đáp án. Nội dung do AI sinh ra không phải nguồn đáng tin mặc định. Kiểm chứng trước khi dựa vào sự kiện hoặc số liệu.</p>
+<p>Trước hết, nhờ AI liệt kê những điều cần biết để trả lời câu hỏi. Kiểm tra các ý đó bằng tài liệu đáng tin. Sau đó, dùng phần đã kiểm tra để viết câu trả lời.</p>
 <p><strong>Ví dụ:</strong> Trước tiên, liệt kê các khái niệm cần hiểu để giải thích “AI tạo sinh khác công cụ tìm kiếm”. Phân biệt điều chắc chắn, điều cần tra thêm. Sau khi kiểm tra các khái niệm theo tài liệu Bài 01, hãy xây dựng đoạn giải thích cho học sinh lớp 10 từ các ý đã xác minh.</p>
 <p>Các ý ứng viên: truy xuất nguồn, mô hình tạo sinh, đầu ra mới, khả năng kết hợp tìm kiếm và sinh nội dung. Nếu sinh nhầm khái niệm “mọi chatbot dùng internet”, em loại bỏ trước khi viết đoạn cuối.</p>
 <p><strong>Dùng khi:</strong> cần chuẩn bị bối cảnh, tập hợp ý tưởng/khái niệm hoặc hướng nghiên cứu.<br />
 <strong>Giới hạn:</strong> nguy cơ đưa thông tin bịa vào giai đoạn sau; không thay truy xuất văn bản thật. Việc tìm nguồn thật và đưa vào ngữ cảnh là một việc khác.</p>
 <h3 id="prompt-chaining-chuỗi-prompt-liên-tiếp">4.6. Prompt chaining — chuỗi prompt liên tiếp</h3>
-<p>Chia nhiệm vụ lớn thành những nhiệm vụ nhỏ hơn. Đầu ra đã kiểm tra của giai đoạn trước được đưa làm đầu vào cho giai đoạn sau. Có thể thực hiện thủ công trong một hoặc nhiều cuộc hội thoại, hoặc tự động hóa trong quy trình được phép.</p>
+<p>Chia một việc lớn thành vài việc nhỏ. Mỗi lần, em kiểm tra kết quả rồi dùng nó cho yêu cầu tiếp theo. Ví dụ, từ bài đọc, em nhờ AI tìm ý chính. Sau khi kiểm tra các ý, em dùng chúng để lập dàn bài rồi mới viết bản nháp.</p>
 <p><strong>Ví dụ:</strong> Tạo phiếu đọc sách từ đoạn văn giả định được phép sử dụng.</p>
 <pre><code>Prompt 1: Trích ý chính và dữ kiện từ nguồn
           ↓ kiểm tra với văn bản gốc
@@ -312,10 +312,10 @@ Prompt 4: Soát lại ngôn ngữ, số, điều kiện so với nguồn
 </tr>
 </tbody>
 </table>
-<p>Các kỹ thuật có thể kết hợp: một chuỗi prompt có bước few-shot ở giữa hoặc dùng generated knowledge ở đầu. Khi câu thi yêu cầu nhận diện, ưu tiên kỹ thuật được mô tả trực tiếp nhất, không giả định chúng loại trừ tuyệt đối.</p>
+<p>Em có thể dùng nhiều kỹ thuật trong cùng một bài. Chẳng hạn, đầu tiên em nhờ AI nêu kiến thức nền. Đến bước viết, em đưa vài bài mẫu. Khi đề hỏi về một bước cụ thể, hãy xem ở bước ấy em đã yêu cầu AI làm gì.</p>
 <h2 id="reverse-prompting-mục-3.4">5. Reverse prompting — mục 3.4</h2>
 <h3 id="làm-quen-với-thiết-kế-ngược">5.1. Làm quen với thiết kế ngược</h3>
-<p>Mục 3.4 của Certiport nêu tên kỹ thuật. Tài liệu giải thích trên IIG LMS dùng thuật ngữ này cho cả việc suy ngược từ mục tiêu, tìm prompt từ sản phẩm mẫu và yêu cầu AI hỏi lại để làm rõ nhu cầu.</p>
+<p>Trong các ví dụ ôn tập của IIG, em có thể gặp ba tình huống. Em đã có mẫu và muốn biết nên viết yêu cầu thế nào. Em biết kết quả cần đạt và muốn tìm các điều kiện cần có. Hoặc em chưa đủ thông tin nên muốn AI hỏi lại trước khi làm.</p>
 <p><strong>Cách A — từ mẫu đầu ra đến một prompt ứng viên.</strong> Em có đầu ra đủ tốt và muốn xây dựng chỉ dẫn để tạo đầu ra tương tự về cấu trúc hoặc đặc điểm.</p>
 <pre><code>Đầu ra mẫu tự tạo → nhận diện cấu trúc + tiêu chí
                → soạn prompt ứng viên → thử ở đề mới
@@ -455,7 +455,7 @@ Thông tin chưa xác nhận: Giờ cụ thể.</p>
 </tbody>
 </table>
 <h2 id="luyện-tập-bài-05-20-câu">8. Luyện tập Bài 05 — 20 câu</h2>
-<p>20 câu dưới đây mô phỏng sáu dạng thao tác trên giấy; ghép cặp thay cho kéo thả, sơ đồ chữ thay cho chọn hình. Không dùng kết quả như dự đoán điểm chính thức. Tự làm trước khi xem bản giáo viên.</p>
+<p>Em có thể làm 20 câu này trên giấy. Thay thao tác kéo thả bằng cách ghi cặp tương ứng. Thay thao tác chọn hình bằng cách chọn sơ đồ viết bằng chữ. Hãy tự làm trước khi cùng giáo viên chữa bài.</p>
 <p><strong>Một đáp án đúng (01–10)</strong></p>
 <p class="question"><strong>GAI-B05-01 [NB, 3.1].</strong> Tinh chỉnh prompt là gì?</p>
 <ul>
@@ -654,4 +654,14 @@ D. Nguồn → trích dữ kiện → kiểm tra → dàn ý → kiểm tra → 
 <li><a href="https://aiorbehind.vn/">A03 – Trang chính thức AI or BEHIND</a> và <a href="https://iigvietnam.com/vi/tin-tuc/gioi-thieu-chung-chi-generative-ai-foundations-chia-khoa-dot-pha-trong-ky-nguyen-so">IIG giới thiệu chứng chỉ Generative AI Foundations</a>. Đã đối chiếu mục 3.4 với giải thích vòng cơ sở và vòng loại Quốc gia trên IIG LMS.</li>
 <li>Toàn bộ câu hỏi, mẫu dữ liệu, lời nhắc và tình huống trên do người biên soạn tạo. Chưa thử nghiệm với HS, chưa xác minh giao diện hoặc cách quy điểm GMetrix. Không dùng đoạn text làm bằng chứng về quy tắc khảo thí ngoài phạm vi mục tiêu công bố.</li>
 </ul>
+<h2 id="giai-nghia-nhanh">Giải nghĩa nhanh</h2>
+<dl class="word-help"><div><dt>Ngữ cảnh · Context</dt><dd>Thông tin giúp AI hiểu tình huống. Cùng là lời mời, viết cho phụ huynh sẽ khác viết cho bạn cùng lớp.</dd></div>
+<div><dt>Vai trò · Persona</dt><dd>Cách em đề nghị AI hỗ trợ. “Hãy đóng vai người hướng dẫn đọc sách” giúp định hướng giọng văn.</dd></div>
+<div><dt>Zero-shot</dt><dd>Giao nhiệm vụ mà không đưa ví dụ đã làm. Quy định số từ hay độ dài vẫn chỉ là điều kiện.</dd></div>
+<div><dt>One-shot và few-shot</dt><dd>Cho AI xem một bài mẫu đã làm là one-shot. Khi đưa vài bài mẫu, người ta thường gọi là few-shot.</dd></div>
+<div><dt>Giải theo bước · Chain-of-thought</dt><dd>Với một bài toán, em có thể yêu cầu trình bày công thức và từng phép tính để dễ kiểm tra.</dd></div>
+<div><dt>So nhiều cách giải · Self-consistency</dt><dd>Giải cùng một bài nhiều lần, rồi chọn đáp án xuất hiện nhiều nhất. Em vẫn cần kiểm tra lại vì nhiều lần giải có thể cùng sai.</dd></div>
+<div><dt>Tạo kiến thức nền · Generated knowledge</dt><dd>Nhờ AI liệt kê những điều cần biết trước. Kiểm tra các ý đó rồi mới dùng chúng để trả lời câu hỏi chính.</dd></div>
+<div><dt>Nối tiếp yêu cầu · Prompt chaining</dt><dd>Dùng kết quả của bước trước cho bước sau. Chẳng hạn, từ ý chính lập dàn bài, rồi từ dàn bài viết đoạn văn.</dd></div>
+<div><dt>Thiết kế ngược · Reverse prompting</dt><dd>Bắt đầu từ mẫu hoặc kết quả mong muốn để tìm cách đặt yêu cầu. Có tình huống em nhờ AI hỏi lại cho đủ dữ kiện trước khi làm.</dd></div></dl>
 <div class="pager"><a href="bai-04.html">Bài 04</a><a href="bai-06.html">Bài 06</a></div></article></div></main><footer>Học liệu tham khảo tự biên soạn · Không phải tài liệu hoặc đề thi chính thức của ban tổ chức.</footer></body></html>

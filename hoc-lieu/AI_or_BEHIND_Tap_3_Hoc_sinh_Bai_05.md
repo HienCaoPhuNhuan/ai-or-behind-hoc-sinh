@@ -8,14 +8,16 @@
 
 # BÀI 05. TINH CHỈNH PROMPT (PROMPT REFINEMENT)
 
+Nếu câu trả lời còn chung chung, em nên sửa yêu cầu ở chỗ nào?
+
 ## 1. Mục tiêu cần đạt
 
 Sau bài này, em có thể:
 
-- Đọc yêu cầu và đầu ra chưa đạt, tìm đúng điểm cần cải tiến về nhiệm vụ, mức độ cụ thể, ngữ cảnh, phong cách hoặc vai trò (3.1).
+- Đọc câu trả lời, tìm chỗ chưa đạt và sửa lời yêu cầu cho rõ hơn (3.1).
 - Chọn thêm dữ liệu phù hợp như ví dụ mẫu, bảng thuật ngữ, biểu mẫu, tài liệu nguồn hoặc nội dung hội thoại trước đó (3.2).
 - Nhận diện và lựa chọn sáu kỹ thuật: zero-shot, few-shot, chain-of-thought, self-consistency, generated knowledge, prompt chaining (3.3).
-- Vận dụng một số cách thiết kế ngược yêu cầu từ mục tiêu/đầu ra mong muốn (reverse prompting) và nhận diện khi nào cần để AI hỏi lại (3.4).
+- Biết cách đi từ một sản phẩm mẫu để viết yêu cầu mới, hoặc nhờ AI hỏi lại trước khi làm (reverse prompting, mục 3.4).
 - So sánh prompt và kết quả dựa trên tiêu chí, không chỉ dựa vào độ dài hoặc cách trình bày đẹp. Không đưa dữ liệu cá nhân hoặc tài liệu chưa được phép vào công cụ AI.
 
 **Chuẩn bị:** Ôn Bài 04 về nhiệm vụ, ngữ cảnh/nguồn, ràng buộc và định dạng; có thể làm toàn bộ bài này trên giấy với các đầu ra giả lập. Nếu sử dụng công cụ AI thật, kiểm tra độ tuổi, quyền của người dùng, chính sách dịch vụ và quy định nhà trường; không cần tài khoản trả phí.
@@ -24,7 +26,7 @@ Sau bài này, em có thể:
 
 ### 2.1. Tinh chỉnh prompt là gì?
 
-Prompt refinement là việc đọc kết quả của yêu cầu ban đầu, xác định khoảng cách so với mục tiêu rồi sửa hoặc bổ sung chỉ dẫn để đầu ra phù hợp hơn. Đây là thay đổi đầu vào khi sử dụng AI, không đồng nghĩa với huấn luyện lại mô hình (fine-tuning, Bài 03).
+Tinh chỉnh prompt (prompt refinement) nghĩa là sửa lời yêu cầu sau khi xem kết quả. Chẳng hạn, nếu AI viết thông báo quá dài, em có thể thêm “viết trong 80 từ”. Em đang sửa lời dặn. Còn fine-tuning là huấn luyện thêm để thay đổi mô hình.
 
 Ví dụ em cần bản thông báo giả định về hoạt động đọc sách trong lớp. Dữ liệu giả lập: thời gian sáng thứ Sáu; địa điểm thư viện; mỗi bạn có thể mang một cuốn sách; người tham gia đăng ký với nhóm phụ trách.
 
@@ -45,7 +47,7 @@ Một prompt tốt không nhất thiết dài. Nó cần đủ thông tin cho nh
 | Vai trò (persona/role) | Đầu ra thiếu góc tiếp cận phù hợp | “Hãy đóng vai người hướng dẫn học tập, đưa gợi ý trước thay vì làm hộ” |
 | Ngữ cảnh (context) | AI thiếu thông tin về đối tượng, mục đích, tình huống | “Đây là bài tự học, người đọc đã biết AI/ML nhưng chưa biết kỹ thuật prompt” |
 
-Một lời nhắc về vai trò chỉ định cách hỗ trợ; AI không trở thành bác sĩ, luật sư, giáo viên thật hay người có quyền quyết định. Phong cách và vai trò không thay nguồn hoặc chuyên môn được kiểm chứng.
+Khi em viết “Hãy đóng vai giáo viên”, AI có thể đổi giọng điệu và cách giải thích. Em vẫn cần kiểm tra nội dung như với bất kỳ câu trả lời nào khác.
 
 **Mức cụ thể phù hợp:** Với nhiệm vụ đơn giản “dịch 'frame interpolation' sang tiếng Việt”, prompt có thể ngắn. Với nhiệm vụ dịch cả tài liệu, cần có đối tượng đọc, bảng thuật ngữ, yêu cầu giữ số/đơn vị, định dạng. Chỉ nên thêm những ràng buộc giúp kết quả.
 
@@ -96,7 +98,7 @@ Ví dụ kết hợp: “Từ đoạn văn nguồn về phân loại rác [đín
 | Tài liệu tham chiếu (reference documents) | Cung cấp dữ liệu để nghiên cứu/tóm tắt đúng phạm vi | Đoạn văn được phép sử dụng, bảng số liệu giả lập |
 | Ngữ cảnh hội thoại trước (earlier conversation) | Giữ các yêu cầu đã thống nhất | “Dùng bảng thuật ngữ vừa thống nhất ở trên” |
 
-Chỉ sử dụng tài liệu được phép chia sẻ. Không mặc định mọi mô hình hay ứng dụng đều lưu và đọc toàn bộ hội thoại, mọi tệp hoặc liên kết. Một cuộc hội thoại dài có thể thiếu thông tin cũ trong ngữ cảnh xử lý. Khi chuyển sang cuộc hội thoại mới, cung cấp lại các dữ kiện quan trọng. Việc đính kèm tài liệu không đồng nghĩa mô hình chắc chắn hiểu đúng tất cả nội dung hoặc học lại trọng số.
+Chỉ gửi tài liệu em được phép chia sẻ. Nếu cuộc trò chuyện quá dài, AI có thể bỏ sót lời dặn cũ. Khi mở cuộc trò chuyện mới, hãy nhắc lại yêu cầu và những dữ kiện quan trọng. Nếu em gửi một đường dẫn, hãy kiểm tra xem công cụ có đọc được nội dung không.
 
 ### 3.2. Chọn đúng đầu vào để sửa lỗi
 
@@ -135,7 +137,7 @@ Dữ kiện chưa xác nhận: Giờ cụ thể
 
 ### 4.1. Zero-shot prompting — không cung cấp ví dụ mẫu
 
-Đưa yêu cầu trực tiếp, có thể có dữ liệu nguồn/ràng buộc nhưng không có ví dụ đầu vào–đầu ra đã giải để mô hình làm theo.
+Em giao thẳng nhiệm vụ mà không đưa bài mẫu đã giải. Em vẫn có thể gửi tài liệu và đặt điều kiện, chẳng hạn “tóm tắt trong 50 từ”.
 
 **Ví dụ:**
 > Phân loại tên vật dụng sau theo nhãn GIẤY, NHỰA, KIM LOẠI hoặc KHÁC. Chỉ trả về tên vật dụng và nhãn. Đối tượng: chai nước nhựa, lon nhôm, cuốn vở.
@@ -147,7 +149,7 @@ Kết quả dự kiến: chai nước nhựa → NHỰA; lon nhôm → KIM LOẠ
 
 ### 4.2. Few-shot prompting — cung cấp một số ví dụ mẫu
 
-Trước đối tượng mới, đưa một vài cặp mẫu đầu vào–đầu ra để làm rõ quy tắc. Nếu phân biệt ba mức, không có mẫu là zero-shot, đúng một mẫu là one-shot, vài mẫu là few-shot. Một số tài liệu dùng few-shot theo nghĩa rộng, bao gồm cả trường hợp một mẫu. Hãy đếm cặp đầu vào và kết quả làm mẫu, không đếm số yêu cầu. Các mẫu này xuất hiện trong ngữ cảnh, không nhất thiết thay tham số mô hình.
+Trước khi giao bài mới, em đưa vài ví dụ kèm kết quả để AI làm theo. Khi phân biệt ba mức, hãy đếm số ví dụ đã có lời giải. Không có mẫu là zero-shot, một mẫu là one-shot, vài mẫu là few-shot. Một số tài liệu dùng few-shot theo nghĩa rộng, kể cả khi chỉ có một mẫu.
 
 **Ví dụ:** Trong một hoạt động giả định, nhóm đặt nhãn V cho đồ dùng được dùng lại trực tiếp, T cho đồ cần chuyển tới thu gom tái chế, K cho trường hợp chưa biết.
 > Quy tắc: V = có thể dùng lại trực tiếp; T = đưa vào thu gom tái chế; K = chưa đủ dữ kiện.  
@@ -163,7 +165,7 @@ Mẫu đầu ra dự kiến: V. Đây là bài tập theo quy ước giả đị
 
 ### 4.3. Chain-of-thought prompting — định hướng suy luận theo bước
 
-Kỹ thuật nhằm hỗ trợ xử lý nhiệm vụ cần nhiều bước thay vì chỉ trả kết quả tức thời. Trong học tập, em có thể yêu cầu lời giải ngắn gọn, phép tính kiểm tra được, căn cứ hoặc các bước thực hiện công khai; không yêu cầu công cụ cung cấp suy nghĩ nội bộ bí mật, và không xem đoạn giải thích như bản ghi tuyệt đối về xử lý bên trong mô hình.
+Với bài toán cần nhiều bước, em có thể yêu cầu AI nêu công thức, các phép tính và kết quả để em kiểm tra. Lời giải trình bày cho em đọc có thể khác với cách mô hình xử lý bên trong.
 
 **Ví dụ:**
 > Một nhóm có 5 kg giấy, 3 kg nhựa. Tính tổng lượng vật liệu và tỷ lệ giấy theo phần trăm. Trình bày công thức, phép tính có thể kiểm tra và kết quả (làm tròn nếu cần).
@@ -175,7 +177,7 @@ Lời giải kiểm tra được: tổng 5 + 3 = 8 kg; tỷ lệ giấy là 5/8 
 
 ### 4.4. Self-consistency — đối chiếu các hướng giải/đáp án
 
-Thay vì chỉ lấy một hướng giải, tạo nhiều lời giải khả dĩ cho cùng nhiệm vụ và tổng hợp hoặc chọn đáp án nhất quán giữa các lần. Trong kỹ thuật gốc, nhiều đường suy luận được lấy mẫu và đáp án cuối được tổng hợp, thường bằng biểu quyết. Một cách thực hành gần gũi là yêu cầu các cách giải khác nhau và đối chiếu bằng nguồn hoặc tính toán độc lập. Không nên coi việc lặp đi lặp lại cùng một câu trả lời là xác minh sự thật.
+Thử giải cùng một bài theo nhiều cách rồi so các đáp án. Kỹ thuật self-consistency thường chọn kết quả xuất hiện nhiều nhất trong các cách giải đã lấy mẫu. Kết quả được nhiều cách giải cùng đưa ra vẫn có thể sai. Hãy tính lại hoặc tra nguồn đáng tin.
 
 **Ví dụ giả lập:** Bài toán: 12 bạn, mỗi bạn mang 2 quyển, thêm 5 quyển từ thư viện. Ba lời giải đề xuất:
 
@@ -194,7 +196,7 @@ Hai hướng đầu đồng thuận. Tuy vậy, kết luận 29 phải dựa tr�
 
 ### 4.5. Generated knowledge prompting (generate-knowledge prompting) — sinh tri thức/ý liên quan trước
 
-Trước khi trả lời chính, yêu cầu tạo các thông tin hoặc khái niệm có khả năng hữu ích cho nhiệm vụ; sau đó sử dụng phần đó khi hình thành đáp án. Nội dung do AI sinh ra không phải nguồn đáng tin mặc định. Kiểm chứng trước khi dựa vào sự kiện hoặc số liệu.
+Trước hết, nhờ AI liệt kê những điều cần biết để trả lời câu hỏi. Kiểm tra các ý đó bằng tài liệu đáng tin. Sau đó, dùng phần đã kiểm tra để viết câu trả lời.
 
 **Ví dụ:**
 > Trước tiên, liệt kê các khái niệm cần hiểu để giải thích “AI tạo sinh khác công cụ tìm kiếm”. Phân biệt điều chắc chắn, điều cần tra thêm. Sau khi kiểm tra các khái niệm theo tài liệu Bài 01, hãy xây dựng đoạn giải thích cho học sinh lớp 10 từ các ý đã xác minh.
@@ -206,7 +208,7 @@ Các ý ứng viên: truy xuất nguồn, mô hình tạo sinh, đầu ra mới,
 
 ### 4.6. Prompt chaining — chuỗi prompt liên tiếp
 
-Chia nhiệm vụ lớn thành những nhiệm vụ nhỏ hơn. Đầu ra đã kiểm tra của giai đoạn trước được đưa làm đầu vào cho giai đoạn sau. Có thể thực hiện thủ công trong một hoặc nhiều cuộc hội thoại, hoặc tự động hóa trong quy trình được phép.
+Chia một việc lớn thành vài việc nhỏ. Mỗi lần, em kiểm tra kết quả rồi dùng nó cho yêu cầu tiếp theo. Ví dụ, từ bài đọc, em nhờ AI tìm ý chính. Sau khi kiểm tra các ý, em dùng chúng để lập dàn bài rồi mới viết bản nháp.
 
 **Ví dụ:** Tạo phiếu đọc sách từ đoạn văn giả định được phép sử dụng.
 
@@ -235,13 +237,13 @@ Prompt 4: Soát lại ngôn ngữ, số, điều kiện so với nguồn
 | Generated knowledge | Sinh thông tin/khái niệm sơ bộ rồi dùng khi trả lời | Bổ sung bối cảnh, ý tưởng cần kiểm tra |
 | Prompt chaining | Chia công việc; chuyển đầu ra bước trước sang bước sau | Dự án, quy trình nhiều giai đoạn |
 
-Các kỹ thuật có thể kết hợp: một chuỗi prompt có bước few-shot ở giữa hoặc dùng generated knowledge ở đầu. Khi câu thi yêu cầu nhận diện, ưu tiên kỹ thuật được mô tả trực tiếp nhất, không giả định chúng loại trừ tuyệt đối.
+Em có thể dùng nhiều kỹ thuật trong cùng một bài. Chẳng hạn, đầu tiên em nhờ AI nêu kiến thức nền. Đến bước viết, em đưa vài bài mẫu. Khi đề hỏi về một bước cụ thể, hãy xem ở bước ấy em đã yêu cầu AI làm gì.
 
 ## 5. Reverse prompting — mục 3.4
 
 ### 5.1. Làm quen với thiết kế ngược
 
-Mục 3.4 của Certiport nêu tên kỹ thuật. Tài liệu giải thích trên IIG LMS dùng thuật ngữ này cho cả việc suy ngược từ mục tiêu, tìm prompt từ sản phẩm mẫu và yêu cầu AI hỏi lại để làm rõ nhu cầu.
+Trong các ví dụ ôn tập của IIG, em có thể gặp ba tình huống. Em đã có mẫu và muốn biết nên viết yêu cầu thế nào. Em biết kết quả cần đạt và muốn tìm các điều kiện cần có. Hoặc em chưa đủ thông tin nên muốn AI hỏi lại trước khi làm.
 
 **Cách A — từ mẫu đầu ra đến một prompt ứng viên.** Em có đầu ra đủ tốt và muốn xây dựng chỉ dẫn để tạo đầu ra tương tự về cấu trúc hoặc đặc điểm.
 
@@ -339,7 +341,7 @@ Tự viết một phiếu 4 dòng về hoạt động giả lập (tên, mục t
 
 ## 8. Luyện tập Bài 05 — 20 câu
 
-20 câu dưới đây mô phỏng sáu dạng thao tác trên giấy; ghép cặp thay cho kéo thả, sơ đồ chữ thay cho chọn hình. Không dùng kết quả như dự đoán điểm chính thức. Tự làm trước khi xem bản giáo viên.
+Em có thể làm 20 câu này trên giấy. Thay thao tác kéo thả bằng cách ghi cặp tương ứng. Thay thao tác chọn hình bằng cách chọn sơ đồ viết bằng chữ. Hãy tự làm trước khi cùng giáo viên chữa bài.
 
 **Một đáp án đúng (01–10)**
 
@@ -492,3 +494,32 @@ Nếu còn nhầm, đọc lại mục tương ứng và giải thích vì sao ph
 - [B16 – Google web.dev: Prompt engineering](https://web.dev/learn/ai/prompt-engineering), bổ trợ thiết kế chỉ dẫn.
 - [A03 – Trang chính thức AI or BEHIND](https://aiorbehind.vn/) và [IIG giới thiệu chứng chỉ Generative AI Foundations](https://iigvietnam.com/vi/tin-tuc/gioi-thieu-chung-chi-generative-ai-foundations-chia-khoa-dot-pha-trong-ky-nguyen-so). Đã đối chiếu mục 3.4 với giải thích vòng cơ sở và vòng loại Quốc gia trên IIG LMS.
 - Toàn bộ câu hỏi, mẫu dữ liệu, lời nhắc và tình huống trên do người biên soạn tạo. Chưa thử nghiệm với HS, chưa xác minh giao diện hoặc cách quy điểm GMetrix. Không dùng đoạn text làm bằng chứng về quy tắc khảo thí ngoài phạm vi mục tiêu công bố.
+
+## Giải nghĩa nhanh
+
+**Ngữ cảnh · Context**  
+Thông tin giúp AI hiểu tình huống. Cùng là lời mời, viết cho phụ huynh sẽ khác viết cho bạn cùng lớp.
+
+**Vai trò · Persona**  
+Cách em đề nghị AI hỗ trợ. “Hãy đóng vai người hướng dẫn đọc sách” giúp định hướng giọng văn.
+
+**Zero-shot**  
+Giao nhiệm vụ mà không đưa ví dụ đã làm. Quy định số từ hay độ dài vẫn chỉ là điều kiện.
+
+**One-shot và few-shot**  
+Cho AI xem một bài mẫu đã làm là one-shot. Khi đưa vài bài mẫu, người ta thường gọi là few-shot.
+
+**Giải theo bước · Chain-of-thought**  
+Với một bài toán, em có thể yêu cầu trình bày công thức và từng phép tính để dễ kiểm tra.
+
+**So nhiều cách giải · Self-consistency**  
+Giải cùng một bài nhiều lần, rồi chọn đáp án xuất hiện nhiều nhất. Em vẫn cần kiểm tra lại vì nhiều lần giải có thể cùng sai.
+
+**Tạo kiến thức nền · Generated knowledge**  
+Nhờ AI liệt kê những điều cần biết trước. Kiểm tra các ý đó rồi mới dùng chúng để trả lời câu hỏi chính.
+
+**Nối tiếp yêu cầu · Prompt chaining**  
+Dùng kết quả của bước trước cho bước sau. Chẳng hạn, từ ý chính lập dàn bài, rồi từ dàn bài viết đoạn văn.
+
+**Thiết kế ngược · Reverse prompting**  
+Bắt đầu từ mẫu hoặc kết quả mong muốn để tìm cách đặt yêu cầu. Có tình huống em nhờ AI hỏi lại cho đủ dữ kiện trước khi làm.
