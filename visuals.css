@@ -38,3 +38,9 @@
 @media print{.viz-panel{break-inside:avoid;box-shadow:none;border:1px solid #ccc}.viz-heading{background:#fff}.viz-panel button,.viz-panel input[type=range],.viz-slider-grid,.viz-controls,.viz-step-track{display:none!important}.viz-stage{padding:12px}.viz-note{background:#eee}.viz-panel .viz-nest-button{display:inline-block!important}.viz-bar-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}.viz-panel,.viz-stage{background:white}.viz-panel .viz-feedback,.viz-panel .viz-formula,.viz-panel .viz-metric{background:#eee;color:#111}}
 .viz-panel[id]{scroll-margin-top:94px}.viz-quick-link{display:inline-block;margin:7px 0 0 0;background:#c6f1a6;color:#173b35;font-weight:800;border-radius:7px;padding:7px 12px;text-decoration:none;font-size:13px;border:1px solid #c6f1a6}.viz-quick-link:hover{background:#e1ffca}.viz-toc{border-top:1px solid #dce7e6;margin-top:10px;padding-top:9px}.viz-toc summary{font-weight:750;color:var(--accent);font-size:13px;cursor:pointer;padding:5px 9px}.viz-toc a{padding:5px 9px;font-size:12px}
 @media print{.viz-quick-link{display:none!important}}
+
+/* Automatic teaching walkthroughs: no media trigger, manual navigation still available. */
+.viz-auto-hint{display:flex;align-items:center;gap:8px;color:var(--vz-muted);font-size:12px;line-height:1.45}
+.viz-auto-indicator{display:inline-block;width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--vz)}
+@media(prefers-reduced-motion:reduce){.viz-auto-indicator{display:none}}
+@media print{.viz-auto-hint{display:none}}
