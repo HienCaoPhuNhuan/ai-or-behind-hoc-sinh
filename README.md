@@ -16,3 +16,8 @@ GitHub Pages xuất bản từ nhánh `main`, thư mục gốc. Không đưa b�
 - CSS/JS thuần: sơ đồ luồng GenAI, màu theo chuyên đề, hiệu ứng hover / xuất hiện nhẹ, thanh tiến độ đọc, mục lục chủ động, đánh dấu hoàn thành trên thiết bị, highlight ví dụ và lưu ý.
 - Hỗ trợ màn hình nhỏ, bàn phím, tùy chọn hệ thống giảm chuyển động, in PDF. Không dùng CDN, không gửi dữ liệu người học; trạng thái hoàn thành chỉ lưu cục bộ.
 - Nội dung bài học và 190 câu luyện giữ nguyên. Không bổ sung khóa đáp án.
+
+## Minh họa kiến thức tương tác — 29/12/2026
+- 33 mô-đun minh họa bổ sung trực tiếp cạnh các mục lý thuyết của 8 bài: sơ đồ khái niệm, quy trình từng bước, mô phỏng tham số và token, giảm nhiễu, GAN/VAE, đa phương thức, prompt, biểu đồ định lượng, quyền riêng tư và bản đồ mục tiêu.
+- Tệp `visuals.js` và `visuals.css` hoạt động cục bộ, không gọi AI/API, không tải CDN, không thu dữ liệu. Ví dụ giả lập được ghi rõ; học sinh tự điều khiển thao tác. Hỗ trợ màn hình nhỏ, bàn phím và giảm chuyển động.
+- Nội dung nguyên văn, 190 câu luyện và các đường dẫn cũ không đổi; không thêm đáp án giáo viên. Bản ChatGPT Site dự phòng chưa đồng bộ thay đổi.
