@@ -11,3 +11,8 @@
 GitHub Pages xuất bản từ nhánh `main`, thư mục gốc. Không đưa bất kỳ tệp đáp án, hồ sơ thẩm định hoặc học liệu riêng dành cho giáo viên vào repository công khai này.
 
 - [Mã QR học sinh trên GitHub Pages](QR-hoc-sinh.svg).
+
+## Cập nhật giao diện 29/12/2026
+- CSS/JS thuần: sơ đồ luồng GenAI, màu theo chuyên đề, hiệu ứng hover / xuất hiện nhẹ, thanh tiến độ đọc, mục lục chủ động, đánh dấu hoàn thành trên thiết bị, highlight ví dụ và lưu ý.
+- Hỗ trợ màn hình nhỏ, bàn phím, tùy chọn hệ thống giảm chuyển động, in PDF. Không dùng CDN, không gửi dữ liệu người học; trạng thái hoàn thành chỉ lưu cục bộ.
+- Nội dung bài học và 190 câu luyện giữ nguyên. Không bổ sung khóa đáp án.
