@@ -290,7 +290,7 @@ mount('5.1.','Reverse prompting: bắt đầu từ mẫu đích','Xem cách tác
  ['Tách đặc điểm','Xác định mục đích, đối tượng, cấu trúc, độ dài và phong cách.'],
  ['Viết prompt','Yêu cầu tạo thông báo theo các đặc điểm trên, không sao chép dữ liệu riêng.'],
  ['Thử và sửa','So bản nháp mới với mẫu và tiêu chí; tinh chỉnh từng phần.']
-],{footer:'Đây là cách thực hành thiết kế ngược trong học liệu; định nghĩa chính thức của sân chơi cần đối chiếu.'}));
+],{footer:'Ở đây ta đi từ mẫu. Khi thiếu dữ kiện, em có thể yêu cầu AI hỏi lại trước khi đề xuất.'}));
 }
 if(num===6){
 mount('3.1.','Sáu bước kiểm chứng','Xem các bước biến câu trả lời chưa xác minh thành kết luận có căn cứ.',root=>stepper(root,[
@@ -373,7 +373,7 @@ mount('2. Những cặp','So sánh nhanh những khái niệm dễ nhầm','Từ
  const view=el('div'),c=choose(root,data.map(d=>d[0]),i=>{const v=data[i],names=v[0].split(' / ');view.replaceChildren(pair(card(names[0],v[1]),card(names[1],v[2])))});
  root.append(c.row,view);c.select(0);
 });
-mount('3. Chiến thuật','Một lượt luyện tập có hệ thống','Theo dõi chiến thuật trước, trong và sau đề luyện 40 câu.',root=>stepper(root,[
+mount('3. Chiến thuật','Một lượt luyện tập có hệ thống','Theo dõi chiến thuật trước, trong và sau đề luyện 50 câu.',root=>stepper(root,[
  ['Chuẩn bị','Tự chọn thời lượng khoảng 50 phút theo gợi ý học liệu, không coi là thời lượng chính thức.'],
  ['Làm lượt đầu','Đọc nhiệm vụ và ràng buộc; chưa mở tài liệu hay AI.'],
  ['Rà soát','Xem lại câu chưa chắc, kiểm từng lựa chọn và dữ kiện.'],

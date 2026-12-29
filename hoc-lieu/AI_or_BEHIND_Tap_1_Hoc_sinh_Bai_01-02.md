@@ -143,6 +143,12 @@ Mô hình học từ dữ liệu và tạo kết quả dựa trên mẫu đã h�
 
 **Ví dụ minh họa giả định:** AI tạo một poster tuyên truyền và nói “THPT Phú Nhuận đã thu gom 350 kg rác tuần trước” dù em chưa cung cấp số liệu. Đó là một tuyên bố chưa được chứng minh, không được đưa vào sản phẩm. Hãy bỏ con số hoặc thay bằng dữ liệu thật sau xác minh.
 
+### Cùng một bảng mượn sách, năm nhiệm vụ khác nhau
+
+Tìm những tựa sách thường được mượn cùng nhau là phân tích. Gắn nhãn thể loại là phân loại. Ước lượng lượt mượn tuần tới là dự đoán. Tính tỉ lệ sách trả trễ là thống kê mô tả. Viết lời giới thiệu sách mới là tạo sinh.
+
+Khi một công cụ làm nhiều việc, hãy khoanh động từ và xác định sản phẩm cuối. Tìm đúng nội quy thư viện cần tra văn bản gốc. Viết bản dự thảo nội quy mới có thể dùng AI tạo sinh.
+
 ## 5. Hoạt động tự học không cần tài khoản
 
 ### Hoạt động 1 — Chọn công cụ đúng
@@ -519,6 +525,14 @@ VAE không chỉ nén ảnh để gửi qua mạng. Không gian tiềm ẩn có 
 | VAE | Encoder, phân bố latent, lấy mẫu, Decoder | Sinh biến thể từ không gian tiềm ẩn | Chỉ nén tệp thông thường |
 
 Một hệ thống thực tế có thể kết hợp nhiều kiến trúc; bảng phân biệt trên là để hiểu nguyên lý, không phải bảng nhận diện chính xác mô hình đứng sau mọi sản phẩm thương mại.
+
+### Theo dấu dữ liệu từ lúc thu thập đến lúc sử dụng
+
+Với mô hình viết chú thích ảnh, nhóm chuẩn bị các cặp ảnh và mô tả, loại bản trùng, kiểm tra nhãn rồi chia dữ liệu. Sau khi huấn luyện, nhóm tinh chỉnh nếu cần, đánh giá trên dữ liệu độc lập rồi mới triển khai.
+
+Nếu ảnh tập luyện chỉ chụp ban ngày, hãy thử riêng ảnh buổi tối. Nhãn sai cần sửa ở khâu gắn nhãn. Lỗi chỉ xuất hiện sau triển khai cần được theo dõi trong bối cảnh sử dụng mới.
+
+Khi chạy mô hình ảnh trên máy, cần xét bộ nhớ GPU, năng lực tính toán và bộ nguồn phù hợp. Khi dùng dịch vụ trực tuyến, máy chủ xử lý mô hình, còn kết nối mạng ảnh hưởng thời gian truyền tệp.
 
 ## 6. Hoạt động mô phỏng
 

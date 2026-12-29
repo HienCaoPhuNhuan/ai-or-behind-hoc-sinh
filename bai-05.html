@@ -1,11 +1,11 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143847"><title>Tinh chỉnh prompt | AI or BEHIND</title><link rel="stylesheet" href="style.css?v=3"><script defer src="motion.js?v=2"></script><link rel="stylesheet" href="visuals.css?v=3"><script defer src="visuals.js?v=3"></script></head><body><a class="skip-link" href="#main-content">Bỏ qua điều hướng</a><header><div class="bar"><a class="brand" href="index.html"><span class="brandmark">AI</span><span>AI or BEHIND<span class="small">THPT PHÚ NHUẬN · 2026–2027</span></span></a><a class="nav" href="index.html">8 bài học</a></div></header><main id="main-content" class="lesson prompt" data-lesson="05"><div class="crumb"><a href="index.html">Trang chủ</a> / Bài 05</div><div class="lesson-intro"><div class="kicker">Prompt · 20 câu luyện</div><h1>Bài 05. Tinh chỉnh prompt</h1><p>Few-shot, chaining, context, kỹ thuật điều chỉnh đầu ra.</p><button onclick="window.print()">In / lưu PDF</button></div><div class="lesson-grid"><aside><h2>Nội dung bài</h2><a href="#mục-tiêu-cần-đạt">1. Mục tiêu cần đạt</a><a href="#từ-prompt-đầu-tiên-đến-đầu-ra-tốt-hơn-mục-3.1">2. Từ prompt đầu tiên đến đầu ra tốt hơn — mục 3.1</a><a href="#bổ-sung-đầu-vào-thích-hợp-mục-3.2">3. Bổ sung đầu vào thích hợp — mục 3.2</a><a href="#sáu-kỹ-thuật-prompt-nâng-cao-mục-3.3">4. Sáu kỹ thuật prompt nâng cao — mục 3.3</a><a href="#reverse-prompting-mục-3.4">5. Reverse prompting — mục 3.4</a><a href="#thực-hành-không-cần-tài-khoản-ai">6. Thực hành không cần tài khoản AI</a><a href="#từ-vựng-song-ngữ">7. Từ vựng song ngữ</a><a href="#luyện-tập-bài-05-20-câu">8. Luyện tập Bài 05 — 20 câu</a><a href="#tự-đánh-giá">9. Tự đánh giá</a><a href="#nguồn-tham-khảo-và-giới-hạn">10. Nguồn tham khảo và giới hạn</a></aside><article class="prose"><h1 id="bài-05.-tinh-chỉnh-prompt-prompt-refinement">BÀI 05. TINH CHỈNH PROMPT (PROMPT REFINEMENT)</h1>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143847"><title>Tinh chỉnh prompt | AI or BEHIND</title><link rel="stylesheet" href="style.css?v=3"><script defer src="motion.js?v=2"></script><link rel="stylesheet" href="visuals.css?v=3"><script defer src="visuals.js?v=4"></script></head><body><a class="skip-link" href="#main-content">Bỏ qua điều hướng</a><header><div class="bar"><a class="brand" href="index.html"><span class="brandmark">AI</span><span>AI or BEHIND<span class="small">THPT PHÚ NHUẬN · 2026–2027</span></span></a><a class="nav" href="index.html">8 bài học</a></div></header><main id="main-content" class="lesson prompt" data-lesson="05"><div class="crumb"><a href="index.html">Trang chủ</a> / Bài 05</div><div class="lesson-intro"><div class="kicker">Prompt · 20 câu luyện</div><h1>Bài 05. Tinh chỉnh prompt</h1><p>Few-shot, chaining, context, kỹ thuật điều chỉnh đầu ra.</p><button onclick="window.print()">In / lưu PDF</button></div><div class="lesson-grid"><aside><h2>Nội dung bài</h2><a href="#mục-tiêu-cần-đạt">1. Mục tiêu cần đạt</a><a href="#từ-prompt-đầu-tiên-đến-đầu-ra-tốt-hơn-mục-3.1">2. Từ prompt đầu tiên đến đầu ra tốt hơn — mục 3.1</a><a href="#bổ-sung-đầu-vào-thích-hợp-mục-3.2">3. Bổ sung đầu vào thích hợp — mục 3.2</a><a href="#sáu-kỹ-thuật-prompt-nâng-cao-mục-3.3">4. Sáu kỹ thuật prompt nâng cao — mục 3.3</a><a href="#reverse-prompting-mục-3.4">5. Reverse prompting — mục 3.4</a><a href="#thực-hành-không-cần-tài-khoản-ai">6. Thực hành không cần tài khoản AI</a><a href="#từ-vựng-song-ngữ">7. Từ vựng song ngữ</a><a href="#luyện-tập-bài-05-20-câu">8. Luyện tập Bài 05 — 20 câu</a><a href="#tự-đánh-giá">9. Tự đánh giá</a><a href="#nguồn-tham-khảo-và-giới-hạn">10. Nguồn tham khảo và giới hạn</a></aside><article class="prose"><h1 id="bài-05.-tinh-chỉnh-prompt-prompt-refinement">BÀI 05. TINH CHỈNH PROMPT (PROMPT REFINEMENT)</h1>
 <h2 id="mục-tiêu-cần-đạt">1. Mục tiêu cần đạt</h2>
 <p>Sau bài này, em có thể:</p>
 <ul>
 <li>Đọc yêu cầu và đầu ra chưa đạt, tìm đúng điểm cần cải tiến về nhiệm vụ, mức độ cụ thể, ngữ cảnh, phong cách hoặc vai trò (3.1).</li>
 <li>Chọn thêm dữ liệu phù hợp như ví dụ mẫu, bảng thuật ngữ, biểu mẫu, tài liệu nguồn hoặc nội dung hội thoại trước đó (3.2).</li>
 <li>Nhận diện và lựa chọn sáu kỹ thuật: zero-shot, few-shot, chain-of-thought, self-consistency, generated knowledge, prompt chaining (3.3).</li>
-<li>Vận dụng một số cách thiết kế ngược yêu cầu từ mục tiêu/đầu ra mong muốn (reverse prompting) và biết sự cần thiết của việc xác nhận nghĩa cụ thể khi ôn thi (3.4).</li>
+<li>Vận dụng một số cách thiết kế ngược yêu cầu từ mục tiêu/đầu ra mong muốn (reverse prompting) và nhận diện khi nào cần để AI hỏi lại (3.4).</li>
 <li>So sánh prompt và kết quả dựa trên tiêu chí, không chỉ dựa vào độ dài hoặc cách trình bày đẹp. Không đưa dữ liệu cá nhân hoặc tài liệu chưa được phép vào công cụ AI.</li>
 </ul>
 <p><strong>Chuẩn bị:</strong> Ôn Bài 04 về nhiệm vụ, ngữ cảnh/nguồn, ràng buộc và định dạng; có thể làm toàn bộ bài này trên giấy với các đầu ra giả lập. Nếu sử dụng công cụ AI thật, kiểm tra độ tuổi, quyền của người dùng, chính sách dịch vụ và quy định nhà trường; không cần tài khoản trả phí.</p>
@@ -245,7 +245,7 @@ Dữ kiện chưa xác nhận: Giờ cụ thể</code></pre>
 <p>Hai hướng đầu đồng thuận. Tuy vậy, kết luận 29 phải dựa trên phép tính đúng 12 × 2 + 5, không chỉ vì số đông. Nếu cả ba đều sai, sự đồng thuận không sửa được lỗi.</p>
 <p><strong>Dùng khi:</strong> cần so sánh nhiều cách giải, đánh giá độ ổn định hoặc giảm phụ thuộc một lần sinh.<br />
 <strong>Giới hạn:</strong> các lần sinh có thể mắc cùng thiên kiến, cùng nguồn sai; chi phí tăng; không bảo đảm các hướng thực sự độc lập.</p>
-<h3 id="generated-knowledge-prompting-sinh-tri-thứcý-liên-quan-trước">4.5. Generated knowledge prompting — sinh tri thức/ý liên quan trước</h3>
+<h3 id="generated-knowledge-prompting-sinh-tri-thứcý-liên-quan-trước">4.5. Generated knowledge prompting (generate-knowledge prompting) — sinh tri thức/ý liên quan trước</h3>
 <p>Trước khi trả lời chính, yêu cầu tạo các thông tin hoặc khái niệm có khả năng hữu ích cho nhiệm vụ; sau đó sử dụng phần đó khi hình thành đáp án. Nội dung do AI sinh ra không phải nguồn đáng tin mặc định. Kiểm chứng trước khi dựa vào sự kiện hoặc số liệu.</p>
 <p><strong>Ví dụ:</strong> &gt; Trước tiên, liệt kê các khái niệm cần hiểu để giải thích “AI tạo sinh khác công cụ tìm kiếm”. Phân biệt điều chắc chắn, điều cần tra thêm. Sau khi kiểm tra các khái niệm theo tài liệu Bài 01, hãy xây dựng đoạn giải thích cho học sinh lớp 10 từ các ý đã xác minh.</p>
 <p>Các ý ứng viên: truy xuất nguồn, mô hình tạo sinh, đầu ra mới, khả năng kết hợp tìm kiếm và sinh nội dung. Nếu sinh nhầm khái niệm “mọi chatbot dùng internet”, em loại bỏ trước khi viết đoạn cuối.</p>
@@ -314,7 +314,7 @@ Prompt 4: Soát lại ngôn ngữ, số, điều kiện so với nguồn
 <p>Các kỹ thuật có thể kết hợp: một chuỗi prompt có bước few-shot ở giữa hoặc dùng generated knowledge ở đầu. Khi câu thi yêu cầu nhận diện, ưu tiên kỹ thuật được mô tả trực tiếp nhất, không giả định chúng loại trừ tuyệt đối.</p>
 <h2 id="reverse-prompting-mục-3.4">5. Reverse prompting — mục 3.4</h2>
 <h3 id="làm-quen-với-thiết-kế-ngược">5.1. Làm quen với thiết kế ngược</h3>
-<p>Tài liệu Exam Objectives của Certiport xác định reverse prompting là mục tiêu khảo thí, nhưng không định nghĩa quy trình chi tiết. Tại lần biên soạn này, chưa đọc được định nghĩa và ví dụ trong LMS/hội thảo IIG. Hai cách diễn giải dưới đây là cách thực hành thiết kế ngược, chưa khẳng định chúng là toàn bộ hoặc nghĩa độc quyền của thuật ngữ trong đề thi.</p>
+<p>Mục 3.4 của Certiport nêu tên kỹ thuật. Tài liệu giải thích trên IIG LMS dùng thuật ngữ này cho cả việc suy ngược từ mục tiêu, tìm prompt từ sản phẩm mẫu và yêu cầu AI hỏi lại để làm rõ nhu cầu.</p>
 <p><strong>Cách A — từ mẫu đầu ra đến một prompt ứng viên.</strong> Em có đầu ra đủ tốt và muốn xây dựng chỉ dẫn để tạo đầu ra tương tự về cấu trúc hoặc đặc điểm.</p>
 <pre><code>Đầu ra mẫu tự tạo → nhận diện cấu trúc + tiêu chí
                → soạn prompt ứng viên → thử ở đề mới
@@ -335,6 +335,11 @@ Prompt 4: Soát lại ngôn ngữ, số, điều kiện so với nguồn
 <li>Không phải việc suy ra dữ liệu huấn luyện, lấy chỉ dẫn bí mật, thông tin riêng tư hay vượt giới hạn bảo vệ của một hệ thống.</li>
 <li>Không có bảo đảm chỉ một prompt duy nhất đúng. Kiểm tra trên nhiệm vụ mới quan trọng hơn đoán được “prompt ban đầu”.</li>
 </ul>
+<h3 id="on-theo-tinh-huong">Ba dấu hiệu để nhận diện reverse prompting</h3>
+<p>Có sản phẩm mẫu → suy ra một prompt có thể tạo kết quả tương tự, rồi thử với dữ liệu khác. Nhiều prompt có thể cho kết quả giống nhau.</p>
+<p>Có đích đến → suy ngược các điều kiện cần. Ví dụ, muốn bảng so sánh hai địa điểm cho chuyến đi, cần xác định ngân sách, thời gian và tiêu chí trước khi nhờ AI lập bảng.</p>
+<p>Còn thiếu dữ kiện → yêu cầu AI hỏi lại người dùng, chờ trả lời rồi mới đề xuất. Ví dụ, “Hãy hỏi từng câu về độc giả, thời lượng và nguồn tin. Chỉ lập kịch bản sau khi đủ cả ba”.</p>
+<p>Trong tài liệu ôn IIG, cả ba tình huống đều xuất hiện. Hãy xét ai hỏi ai và sản phẩm cần tạo. Nếu đã có bản nháp và chỉ yêu cầu rút ngắn, đó là tinh chỉnh. Khi đếm ví dụ mẫu, một giới hạn như “tối đa 80 từ” chỉ là ràng buộc.</p>
 <h2 id="thực-hành-không-cần-tài-khoản-ai">6. Thực hành không cần tài khoản AI</h2>
 <h3 id="hoạt-động-a-sửa-prompt-từ-đầu-ra-có-lỗi">Hoạt động A — sửa prompt từ đầu ra có lỗi</h3>
 <p>Nguồn giả lập: “Nhóm tổ chức đổi sách vào sáng thứ Bảy tại phòng sinh hoạt. Mỗi bạn có thể mang tối đa 3 quyển sách. Không bắt buộc tham gia.”</p>
@@ -436,7 +441,7 @@ Prompt 4: Soát lại ngôn ngữ, số, điều kiện so với nguồn
 </tr>
 <tr class="odd">
 <td>Reverse prompting</td>
-<td>Thiết kế ngược prompt từ mục tiêu/mẫu (cần đối chiếu nghĩa trong học liệu BTC)</td>
+<td>Suy ngược từ mục tiêu hoặc mẫu, hoặc để AI hỏi lại trước khi đề xuất</td>
 </tr>
 <tr class="even">
 <td>Verification</td>
@@ -645,7 +650,7 @@ D. Nguồn → trích dữ kiện → kiểm tra → dàn ý → kiểm tra → 
 <li><a href="https://www.pearson.com/content/dam/pearson-sites/shared/documents/pdf/certiport/certiport-ccs-gen-ai-foundations-exam-objectives.pdf">A04 – Certiport Generative AI Foundations Exam Objectives</a>, trang 3–4, mục 3.1–3.4, đối chiếu ngày 28/12/2026.</li>
 <li><a href="https://www.promptingguide.ai/techniques">B13 – Prompt Engineering Guide</a>; <a href="https://www.promptingguide.ai/techniques/zeroshot">zero-shot</a>, <a href="https://www.promptingguide.ai/techniques/fewshot">few-shot</a>, <a href="https://www.promptingguide.ai/techniques/cot">chain-of-thought</a>, <a href="https://www.promptingguide.ai/techniques/consistency">self-consistency</a>, <a href="https://www.promptingguide.ai/techniques/knowledge">generated knowledge</a>, <a href="https://www.promptingguide.ai/techniques/prompt_chaining">prompt chaining</a>. Nguồn bổ trợ, không phải đề thi.</li>
 <li><a href="https://web.dev/learn/ai/prompt-engineering">B16 – Google web.dev: Prompt engineering</a>, bổ trợ thiết kế chỉ dẫn.</li>
-<li><a href="https://aiorbehind.vn/">A03 – Trang chính thức AI or BEHIND</a> và <a href="https://iigvietnam.com/vi/tin-tuc/gioi-thieu-chung-chi-generative-ai-foundations-chia-khoa-dot-pha-trong-ky-nguyen-so">IIG giới thiệu chứng chỉ Generative AI Foundations</a>. IIG có nêu tên reverse prompting; chưa xác minh định nghĩa chi tiết trong học liệu nội bộ.</li>
+<li><a href="https://aiorbehind.vn/">A03 – Trang chính thức AI or BEHIND</a> và <a href="https://iigvietnam.com/vi/tin-tuc/gioi-thieu-chung-chi-generative-ai-foundations-chia-khoa-dot-pha-trong-ky-nguyen-so">IIG giới thiệu chứng chỉ Generative AI Foundations</a>. Đã đối chiếu mục 3.4 với giải thích vòng cơ sở và vòng loại Quốc gia trên IIG LMS.</li>
 <li>Toàn bộ câu hỏi, mẫu dữ liệu, lời nhắc và tình huống trên do người biên soạn tạo. Chưa thử nghiệm với HS, chưa xác minh giao diện hoặc cách quy điểm GMetrix. Không dùng đoạn text làm bằng chứng về quy tắc khảo thí ngoài phạm vi mục tiêu công bố.</li>
 </ul>
 <div class="pager"><a href="bai-04.html">Bài 04</a><a href="bai-06.html">Bài 06</a></div></article></div></main><footer>Học liệu tham khảo tự biên soạn · Không phải tài liệu hoặc đề thi chính thức của ban tổ chức.</footer></body></html>

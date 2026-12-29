@@ -208,6 +208,12 @@ AI có thể tạo hoặc sửa hình ảnh, giọng nói, video khiến nội d
 
 Trạng thái nên phân biệt: **phù hợp với chứng cứ**, **không phù hợp**, **chưa đủ căn cứ**, **đúng một phần hoặc cần nêu điều kiện**. Trạng thái “phù hợp” không phải chứng minh sự thật tuyệt đối cho mọi thời điểm và bối cảnh.
 
+### Lọc đúng, nhóm đúng rồi mới tính
+
+Để so sánh số sách mượn trung bình theo khối trong các buổi sau ngày 1/10, cần ngày, khối và số lượt mượn của từng buổi. Lọc ngày trước, nhóm theo khối rồi tính tổng chia số buổi. Kiểm tra riêng buổi không có dữ liệu và buổi có 0 lượt.
+
+Nếu muốn xem liên hệ giữa số phút đọc và số trang, đặt mỗi cặp số lên biểu đồ phân tán (scatter plot). Đường xu hướng mô tả liên hệ. Muốn kết luận nguyên nhân cần thêm bằng chứng. Dự báo càng xa khoảng quan sát càng cần nêu rõ giả định.
+
 ## 9. Hoạt động tự học
 
 ### A. Kiểm chứng ba nhận định

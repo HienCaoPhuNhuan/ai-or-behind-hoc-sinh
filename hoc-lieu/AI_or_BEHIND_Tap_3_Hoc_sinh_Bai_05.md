@@ -15,7 +15,7 @@ Sau bài này, em có thể:
 - Đọc yêu cầu và đầu ra chưa đạt, tìm đúng điểm cần cải tiến về nhiệm vụ, mức độ cụ thể, ngữ cảnh, phong cách hoặc vai trò (3.1).
 - Chọn thêm dữ liệu phù hợp như ví dụ mẫu, bảng thuật ngữ, biểu mẫu, tài liệu nguồn hoặc nội dung hội thoại trước đó (3.2).
 - Nhận diện và lựa chọn sáu kỹ thuật: zero-shot, few-shot, chain-of-thought, self-consistency, generated knowledge, prompt chaining (3.3).
-- Vận dụng một số cách thiết kế ngược yêu cầu từ mục tiêu/đầu ra mong muốn (reverse prompting) và biết sự cần thiết của việc xác nhận nghĩa cụ thể khi ôn thi (3.4).
+- Vận dụng một số cách thiết kế ngược yêu cầu từ mục tiêu/đầu ra mong muốn (reverse prompting) và nhận diện khi nào cần để AI hỏi lại (3.4).
 - So sánh prompt và kết quả dựa trên tiêu chí, không chỉ dựa vào độ dài hoặc cách trình bày đẹp. Không đưa dữ liệu cá nhân hoặc tài liệu chưa được phép vào công cụ AI.
 
 **Chuẩn bị:** Ôn Bài 04 về nhiệm vụ, ngữ cảnh/nguồn, ràng buộc và định dạng; có thể làm toàn bộ bài này trên giấy với các đầu ra giả lập. Nếu sử dụng công cụ AI thật, kiểm tra độ tuổi, quyền của người dùng, chính sách dịch vụ và quy định nhà trường; không cần tài khoản trả phí.
@@ -190,7 +190,7 @@ Hai hướng đầu đồng thuận. Tuy vậy, kết luận 29 phải dựa tr�
 **Dùng khi:** cần so sánh nhiều cách giải, đánh giá độ ổn định hoặc giảm phụ thuộc một lần sinh.  
 **Giới hạn:** các lần sinh có thể mắc cùng thiên kiến, cùng nguồn sai; chi phí tăng; không bảo đảm các hướng thực sự độc lập.
 
-### 4.5. Generated knowledge prompting — sinh tri thức/ý liên quan trước
+### 4.5. Generated knowledge prompting (generate-knowledge prompting) — sinh tri thức/ý liên quan trước
 
 Trước khi trả lời chính, yêu cầu tạo các thông tin hoặc khái niệm có khả năng hữu ích cho nhiệm vụ; sau đó sử dụng phần đó khi hình thành đáp án. Nội dung do AI sinh ra không phải nguồn đáng tin mặc định. Kiểm chứng trước khi dựa vào sự kiện hoặc số liệu.
 
@@ -239,7 +239,7 @@ Các kỹ thuật có thể kết hợp: một chuỗi prompt có bước few-sh
 
 ### 5.1. Làm quen với thiết kế ngược
 
-Tài liệu Exam Objectives của Certiport xác định reverse prompting là mục tiêu khảo thí, nhưng không định nghĩa quy trình chi tiết. Tại lần biên soạn này, chưa đọc được định nghĩa và ví dụ trong LMS/hội thảo IIG. Hai cách diễn giải dưới đây là cách thực hành thiết kế ngược, chưa khẳng định chúng là toàn bộ hoặc nghĩa độc quyền của thuật ngữ trong đề thi.
+Mục 3.4 của Certiport nêu tên kỹ thuật. Tài liệu giải thích trên IIG LMS dùng thuật ngữ này cho cả việc suy ngược từ mục tiêu, tìm prompt từ sản phẩm mẫu và yêu cầu AI hỏi lại để làm rõ nhu cầu.
 
 **Cách A — từ mẫu đầu ra đến một prompt ứng viên.** Em có đầu ra đủ tốt và muốn xây dựng chỉ dẫn để tạo đầu ra tương tự về cấu trúc hoặc đặc điểm.
 
@@ -271,6 +271,16 @@ Ví dụ: “Em muốn tạo biểu đồ phục vụ báo cáo hoạt động m
 - Tinh chỉnh thông thường: có prompt và đầu ra chưa đạt, sửa prompt; thiết kế ngược có thể bắt đầu từ đầu ra/mục tiêu mong muốn.
 - Không phải việc suy ra dữ liệu huấn luyện, lấy chỉ dẫn bí mật, thông tin riêng tư hay vượt giới hạn bảo vệ của một hệ thống.
 - Không có bảo đảm chỉ một prompt duy nhất đúng. Kiểm tra trên nhiệm vụ mới quan trọng hơn đoán được “prompt ban đầu”.
+
+### Ba dấu hiệu để nhận diện reverse prompting
+
+Có sản phẩm mẫu → suy ra một prompt có thể tạo kết quả tương tự, rồi thử với dữ liệu khác. Nhiều prompt có thể cho kết quả giống nhau.
+
+Có đích đến → suy ngược các điều kiện cần. Ví dụ, muốn bảng so sánh hai địa điểm cho chuyến đi, cần xác định ngân sách, thời gian và tiêu chí trước khi nhờ AI lập bảng.
+
+Còn thiếu dữ kiện → yêu cầu AI hỏi lại người dùng, chờ trả lời rồi mới đề xuất. Ví dụ, “Hãy hỏi từng câu về độc giả, thời lượng và nguồn tin. Chỉ lập kịch bản sau khi đủ cả ba”.
+
+Trong tài liệu ôn IIG, cả ba tình huống đều xuất hiện. Hãy xét ai hỏi ai và sản phẩm cần tạo. Nếu đã có bản nháp và chỉ yêu cầu rút ngắn, đó là tinh chỉnh. Khi đếm ví dụ mẫu, một giới hạn như “tối đa 80 từ” chỉ là ràng buộc.
 
 ## 6. Thực hành không cần tài khoản AI
 
@@ -321,7 +331,7 @@ Tự viết một phiếu 4 dòng về hoạt động giả lập (tên, mục t
 | Self-consistency | Tổng hợp, đối chiếu đáp án qua nhiều hướng |
 | Generated knowledge | Tạo kiến thức/ý liên quan rồi dùng cho nhiệm vụ |
 | Prompt chaining | Nối nhiều nhiệm vụ qua các prompt |
-| Reverse prompting | Thiết kế ngược prompt từ mục tiêu/mẫu (cần đối chiếu nghĩa trong học liệu BTC) |
+| Reverse prompting | Suy ngược từ mục tiêu hoặc mẫu, hoặc để AI hỏi lại trước khi đề xuất |
 | Verification | Kiểm chứng |
 | Iteration | Lặp và sửa theo kết quả |
 
@@ -478,5 +488,5 @@ Nếu còn nhầm, đọc lại mục tương ứng và giải thích vì sao ph
 - [A04 – Certiport Generative AI Foundations Exam Objectives](https://www.pearson.com/content/dam/pearson-sites/shared/documents/pdf/certiport/certiport-ccs-gen-ai-foundations-exam-objectives.pdf), trang 3–4, mục 3.1–3.4, đối chiếu ngày 28/12/2026.
 - [B13 – Prompt Engineering Guide](https://www.promptingguide.ai/techniques); [zero-shot](https://www.promptingguide.ai/techniques/zeroshot), [few-shot](https://www.promptingguide.ai/techniques/fewshot), [chain-of-thought](https://www.promptingguide.ai/techniques/cot), [self-consistency](https://www.promptingguide.ai/techniques/consistency), [generated knowledge](https://www.promptingguide.ai/techniques/knowledge), [prompt chaining](https://www.promptingguide.ai/techniques/prompt_chaining). Nguồn bổ trợ, không phải đề thi.
 - [B16 – Google web.dev: Prompt engineering](https://web.dev/learn/ai/prompt-engineering), bổ trợ thiết kế chỉ dẫn.
-- [A03 – Trang chính thức AI or BEHIND](https://aiorbehind.vn/) và [IIG giới thiệu chứng chỉ Generative AI Foundations](https://iigvietnam.com/vi/tin-tuc/gioi-thieu-chung-chi-generative-ai-foundations-chia-khoa-dot-pha-trong-ky-nguyen-so). IIG có nêu tên reverse prompting; chưa xác minh định nghĩa chi tiết trong học liệu nội bộ.
+- [A03 – Trang chính thức AI or BEHIND](https://aiorbehind.vn/) và [IIG giới thiệu chứng chỉ Generative AI Foundations](https://iigvietnam.com/vi/tin-tuc/gioi-thieu-chung-chi-generative-ai-foundations-chia-khoa-dot-pha-trong-ky-nguyen-so). Đã đối chiếu mục 3.4 với giải thích vòng cơ sở và vòng loại Quốc gia trên IIG LMS.
 - Toàn bộ câu hỏi, mẫu dữ liệu, lời nhắc và tình huống trên do người biên soạn tạo. Chưa thử nghiệm với HS, chưa xác minh giao diện hoặc cách quy điểm GMetrix. Không dùng đoạn text làm bằng chứng về quy tắc khảo thí ngoài phạm vi mục tiêu công bố.

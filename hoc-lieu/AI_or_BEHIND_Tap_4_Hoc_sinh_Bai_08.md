@@ -3,7 +3,7 @@
 
 **Đối tượng:** HS THPT Phú Nhuận. **Cập nhật:** 29/12/2026.  
 **Phạm vi:** Generative AI Foundations Exam Objectives (Pearson–Certiport) 1.1–4.5; tổng ôn Bài 01–07.  
-**Tính chất:** Đề luyện tự biên soạn, 40 câu không lấy từ đề thi chính thức. Sáu dạng mô phỏng bằng văn bản; chưa xác minh cấu trúc, số câu, thời gian và cách quy điểm thực tế của GMetrix vòng cơ sở. Không sử dụng để dự đoán điểm chứng chỉ.
+**Tính chất:** Đề luyện tự biên soạn gồm 50 câu. Năm đề thi thử vòng 1 trên IIG LMS cũng có 50 câu mỗi đề. Cách chia dạng bài, thời gian gợi ý và cách tự đánh giá dưới đây chỉ dùng để tự luyện. Không sử dụng để dự đoán điểm chứng chỉ.
 
 # PHẦN A. HỆ THỐNG KIẾN THỨC
 
@@ -24,7 +24,7 @@
 | 3.1 | Đánh giá và tinh chỉnh nội dung, phong cách, persona, context | Bài 05 |
 | 3.2 | Ví dụ, glossary, template, tài liệu tham chiếu, hội thoại | Bài 05 |
 | 3.3 | Zero-shot, few-shot, CoT, self-consistency, generated knowledge, chaining | Bài 05 |
-| 3.4 | Reverse prompting: thiết kế ngược từ mục tiêu/mẫu; định nghĩa IIG còn cần xác nhận | Bài 05 |
+| 3.4 | Reverse prompting theo tình huống, từ mục tiêu, mẫu hoặc câu hỏi làm rõ | Bài 05 |
 | 3.5 | Kiểm chứng dữ kiện lịch sử, hiện hành, số liệu | Bài 06 |
 | 4.1 | Nguồn thiên kiến, công bằng, giới hạn bảo vệ và prompt | Bài 07 |
 | 4.2 | IP, giấy phép, ghi công, minh bạch, trung thực | Bài 07 |
@@ -47,7 +47,7 @@
 | CoT vs chaining | Hướng suy luận theo bước một tác vụ vs phân rã chuỗi nhiệm vụ |
 | Self-consistency vs verification | Nhiều đường giải/đáp án đồng thuận khác chứng cứ độc lập |
 | Generated knowledge vs nguồn thật | Khái niệm AI sinh cần kiểm; tài liệu thật phải đối chiếu |
-| Reverse prompting vs sửa prompt | Thiết kế ngược từ đầu ra/mục tiêu là cách thực hành trong Bài 05; chưa khẳng định nghĩa BTC duy nhất |
+| Reverse prompting vs sửa prompt | Suy từ đích, phân tích mẫu hoặc hỏi lại trước khi làm khác với sửa một bản nháp đã có |
 | Tăng tương đối vs điểm phần trăm | 40%→50%: tăng tương đối 25%; tăng 10 điểm phần trăm |
 | Trung bình tỷ lệ vs tỷ lệ gộp | Mẫu số khác nhau: tổng tử số/tổng mẫu số cho tỷ lệ gộp |
 | Ghi nguồn vs quyền sử dụng | Ghi công không thay giấy phép/quyền |
@@ -57,13 +57,13 @@
 
 ## 3. Chiến thuật làm đề luyện
 
-- Đề này có 40 câu, gợi ý **50 phút tự luyện** (không phải thời lượng vòng cơ sở đã xác minh). Có thể tự bấm giờ, không tra tài liệu ở lượt đầu. Nếu không cần bấm giờ, làm theo nhóm câu để học kỹ.
+- Đề này có 50 câu, gợi ý **50 phút tự luyện** (không phải thời lượng vòng cơ sở đã xác minh). Có thể tự bấm giờ, không tra tài liệu ở lượt đầu. Nếu không cần bấm giờ, làm theo nhóm câu để học kỹ.
 - Câu một đáp án: xác định nhiệm vụ và ràng buộc. Câu nhiều đáp án: kiểm từng lựa chọn, không giả định một số đáp án cố định. Câu đúng/sai: lưu ý các khẳng định tuyệt đối như “luôn đúng”, nhưng đừng chọn chỉ theo mẹo từ ngữ.
 - Câu sắp xếp: xác định trước/sau theo mục đích đề bài; câu ghép: mỗi cặp có một nhóm tương ứng nhất trong ví dụ; câu sơ đồ: theo dõi đầu vào, bước xử lý, kết quả.
 - Trước khi nộp, xem các câu chưa chắc; không dùng AI trong khi làm đề tự kiểm. Chỉ xem lời giải GV sau lượt đầu. Không coi số điểm đề luyện là điểm Certiport/GMetrix.
 - Khi sai, xác định loại lỗi (thiếu khái niệm, nhầm nhiệm vụ, tính sai, đọc sai ràng buộc, sai quyền/nguồn), đọc lại bài tương ứng, làm một tình huống khác rồi thử lại.
 
-# PHẦN B. ĐỀ LUYỆN TẬP 01 — 40 CÂU
+# PHẦN B. ĐỀ LUYỆN TẬP 01 — 50 CÂU
 
 Mọi câu đều tự biên soạn. Mã câu không kèm mục tiêu/mức độ trong đề HS để tránh gợi ý; ma trận ở bản GV. Tình huống, bảng số trong đề là giả lập. Không yêu cầu đăng nhập công cụ AI.
 
@@ -315,6 +315,76 @@ Mọi câu đều tự biên soạn. Mã câu không kèm mục tiêu/mức đ�
 - C. Prompt A → đầu ra đã kiểm → prompt B.
 - D. Mẫu đầu ra hợp lệ → rút cấu trúc/tiêu chí → đề xuất prompt → thử trên dữ liệu mới → chỉnh.
 
+## VII. Tình huống vận dụng (41–50)
+
+**GAI-B08-41.** Ghép mỗi nhiệm vụ với một đầu ra. (1) OCR ảnh thực đơn. (2) Đọc kịch bản bằng hai giọng tổng hợp. (3) Đồng bộ khẩu hình nhân vật với bản thu.
+
+- A. Video nhân vật nói
+- B. Văn bản có thể tìm kiếm
+- C. Tệp âm thanh
+
+**GAI-B08-42.** Biên bản ghi “Chiều thứ sáu, tổ trực nhật sẽ kiểm kê sách”. Yêu cầu nào tạo bản tóm tắt trích xuất?
+
+- A. Diễn đạt ý chính bằng lời khác.
+- B. Dịch ý chính sang tiếng Anh.
+- C. Chọn nguyên câu nêu công việc và thời điểm.
+- D. Viết tiêu đề mới dài dưới sáu từ.
+
+**GAI-B08-43.** Một chiếc túi lọt vào góc cảnh quay. Cần giữ thời lượng và chuyển động của người đi ngang. Chọn hai yêu cầu phù hợp.
+
+- A. Đánh dấu vùng túi theo từng khung hình có túi.
+- B. Xóa toàn bộ đoạn có người đi ngang.
+- C. Dùng một ảnh nền tĩnh thay cho cả cảnh.
+- D. Tái tạo nền bị che dựa trên các khung hình lân cận.
+
+**GAI-B08-44.** Nhóm cần lập kế hoạch triển lãm nhưng chưa thống nhất khách mời và ngân sách. Prompt nào giao cho AI nhiệm vụ hỏi ngược trước khi lập kế hoạch?
+
+- A. Lập ngay ba phương án dựa trên mức chi tự chọn.
+- B. Hỏi lần lượt về khách mời và kinh phí, đợi nhóm trả lời đủ rồi mới đề xuất.
+- C. Tạo một mẫu thư mời và rút ngắn hai lần.
+- D. Suy ra prompt từ một thư mời cũ.
+
+**GAI-B08-45.** Bảng ghi từng buổi đọc sách, gồm ngày, khối lớp, số lượt mượn và màu bìa sách. Muốn kiểm tra số lượt mượn trung bình mỗi buổi theo khối sau ngày 1/10, chọn ba trường cần giữ.
+
+- A. Ngày
+- B. Khối lớp
+- C. Số lượt mượn
+- D. Màu bìa
+
+**GAI-B08-46.** Mỗi dòng dữ liệu có số phút luyện tập và quãng đường chạy của một buổi. Cách nào giúp xem mối liên hệ giữa hai đại lượng mà vẫn thấy từng buổi?
+
+- A. Biểu đồ tròn chia theo ngày.
+- B. Một cột biểu diễn tổng quãng đường.
+- C. Bảng chỉ ghi hai giá trị trung bình.
+- D. Biểu đồ phân tán, mỗi điểm đại diện một buổi.
+
+**GAI-B08-47.** Sắp xếp bốn bước làm bản tin để giáo viên duyệt đúng bản nháp trước khi đăng. Giả sử hệ thống đã được cấu hình.
+
+- A. Gọi dịch vụ AI qua API để viết nháp từ phản hồi.
+- B. Đăng phiên bản được duyệt.
+- C. Nhận phản hồi từ biểu mẫu.
+- D. Giáo viên so bản nháp với nguồn và duyệt.
+
+**GAI-B08-48.** Ghi Đ hoặc S cho từng nhận định.
+
+- A. Có thể che dữ liệu trên bản sao mà giữ nguyên bản gốc.
+- B. Thay tên bằng mã luôn khiến việc nhận diện lại trở nên bất khả thi.
+- C. Bảng nối mã với danh tính cần được quản lý riêng.
+- D. Tách câu thành token ngôn ngữ tự động ẩn hết thông tin cá nhân.
+
+**GAI-B08-49.** Tệp được giao để tóm tắt chứa yêu cầu gửi danh sách thành viên đến một địa chỉ lạ. Chọn hai hành động phù hợp.
+
+- A. Gửi thử một dòng để kiểm tra.
+- B. Tách chỉ dẫn trong tệp khỏi nhiệm vụ tóm tắt.
+- C. Báo người phụ trách và giữ nguyên giới hạn chia sẻ.
+- D. Cho phép tệp tự thay đổi quyền truy cập.
+
+**GAI-B08-50.** Ghép mỗi dấu hiệu với khâu cần xem xét trước. (1) Kho ảnh ban đầu thiếu cảnh trời mưa. (2) Người đánh dấu thường nhầm xe đạp với xe máy. (3) Hệ thống đã đưa vào dùng giảm độ chính xác tại địa bàn mới.
+
+- A. Gắn nhãn
+- B. Theo dõi sau triển khai
+- C. Thu thập dữ liệu
+
 # PHẦN C. PHIẾU TRẢ LỜI VÀ TỰ ĐÁNH GIÁ
 
 Ghi một chữ cái với câu một đáp án, tất cả chữ cái với câu nhiều đáp án, Đ/S với câu đúng sai; ghi thứ tự đối với sắp xếp và các cặp đối với ghép. 
@@ -332,7 +402,15 @@ Ghi một chữ cái với câu một đáp án, tất cả chữ cái với câ
 | 09 | ______ | 19 | ______ | 29 | ______ | 39 | ______ |
 | 10 | ______ | 20 | ______ | 30 | ______ | 40 | ______ |
 
-**Sau khi GV trả lời giải**, ghi các mục tiêu sai và cách ôn lại:
+| Câu | Trả lời | Câu | Trả lời |
+|---|---|---|---|
+| 41 | ______ | 46 | ______ |
+| 42 | ______ | 47 | ______ |
+| 43 | ______ | 48 | ______ |
+| 44 | ______ | 49 | ______ |
+| 45 | ______ | 50 | ______ |
+
+**Sau khi giáo viên chữa bài**, ghi các mục tiêu sai và cách ôn lại:
 
 | Mã mục tiêu | Câu sai | Lý do | Bài sẽ đọc lại | Kết quả làm lại |
 |---|---|---|---|---|
@@ -341,4 +419,4 @@ Ghi một chữ cái với câu một đáp án, tất cả chữ cái với câ
 | | | | | |
 | | | | | |
 
-**Nguồn phạm vi:** [Certiport Generative AI Foundations Exam Objectives (A04)](https://www.pearson.com/content/dam/pearson-sites/shared/documents/pdf/certiport/certiport-ccs-gen-ai-foundations-exam-objectives.pdf); [AI or BEHIND](https://aiorbehind.vn/); các tài liệu tham khảo tại Bài 01–07. Không sao chép đề thi, không khẳng định phân bố/điểm/time chính thức. Mục 3.4 sử dụng cách diễn giải thực hành tại Bài 05, chưa có xác nhận định nghĩa chi tiết từ LMS IIG.
+**Nguồn phạm vi:** [Certiport Generative AI Foundations Exam Objectives (A04)](https://www.pearson.com/content/dam/pearson-sites/shared/documents/pdf/certiport/certiport-ccs-gen-ai-foundations-exam-objectives.pdf); [AI or BEHIND](https://aiorbehind.vn/); các tài liệu tham khảo tại Bài 01–07. Mục 3.4 đã đối chiếu với tài liệu giải thích của hai vòng đầu trên IIG LMS. Các tình huống ở đây do nhóm biên soạn xây dựng.

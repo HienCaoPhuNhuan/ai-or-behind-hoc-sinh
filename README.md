@@ -2,7 +2,7 @@
 
 [Truy cập học liệu trên GitHub Pages](https://hiencaophunhuan.github.io/ai-or-behind-hoc-sinh/)
 
-8 bài học, 190 câu luyện tập Generative AI Foundations. Học liệu tham khảo tự biên soạn, không phải tài liệu hoặc đề thi chính thức của ban tổ chức. Không có khóa đáp án giáo viên. Học sinh đối chiếu với giáo viên sau khi hoàn thành bài luyện.
+8 bài học, 200 câu luyện tập Generative AI Foundations. Học liệu tham khảo tự biên soạn, không phải tài liệu hoặc đề thi chính thức của ban tổ chức. Không có khóa đáp án giáo viên. Học sinh đối chiếu với giáo viên sau khi hoàn thành bài luyện.
 
 - Trang chủ: `index.html`.
 - Các bài: `bai-01.html` đến `bai-08.html`.

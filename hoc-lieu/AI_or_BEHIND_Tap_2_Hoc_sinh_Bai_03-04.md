@@ -188,6 +188,14 @@ GenAI thường tạo nội dung có xác suất/phù hợp ngữ cảnh, không
 
 **Đặc biệt với học sinh:** không nhập CCCD, số điện thoại, mật khẩu, dữ liệu điểm, danh sách lớp, hình ảnh nhận diện của bạn vào công cụ AI không được phép. Xử lý thông tin tổng hợp hoặc dữ liệu giả định để tự học.
 
+### Chọn công cụ cho bản tin phát thanh
+
+Nhận dạng chữ trên áp phích (OCR) cho ra văn bản. Tổng hợp giọng nói (text-to-speech, chẳng hạn ElevenLabs) biến kịch bản thành âm thanh. Ghép giọng với nhân vật có khẩu hình đồng bộ tạo ra video. Nếu cần sửa cảnh quay, hãy chọn công cụ biên tập video như Runway.
+
+So sánh chi phí cho một bản tin, mức dễ sử dụng, khả năng tùy chỉnh giọng và quyền sử dụng đầu ra. Thử cùng một đoạn tiếng Việt có tên riêng trước khi chọn.
+
+Trợ lý tùy chỉnh dùng lại quy tắc biên tập và tài liệu đã duyệt. Một quy trình tự động có thể nhận ý tưởng từ biểu mẫu, gọi dịch vụ AI qua giao diện lập trình (API), chuyển bản nháp cho biên tập viên duyệt rồi mới phát hành. Nếu dùng nhiều tác nhân AI, hãy giao riêng việc soạn tin, đối chiếu nguồn và báo lỗi.
+
 ## 6. Hoạt động tự học không cần tài khoản
 
 **Hoạt động 1 – Ma trận lựa chọn công cụ.** Chọn một nhiệm vụ: giải thích ảnh biểu đồ môi trường; viết nội dung truyền thông; tạo phụ đề bản ghi giả định. Điền bảng:
@@ -598,6 +606,14 @@ Nhận dạng lời nói, phân đoạn và đồng bộ phụ đề có thể s
 | Avatar | Nhân vật đọc kịch bản | Quyền dùng ảnh/giọng, nội dung, đồng bộ |
 | Object removal/addition | Chỉnh thành phần trong video | Tính nhất quán, không xuyên tạc |
 | Subtitling | Chép lời và đồng bộ phụ đề | Nghe nhầm, tên riêng, thời gian |
+
+### Giữ điều gì khi chuyển đổi nội dung?
+
+Tóm tắt trích xuất (extractive) chọn nguyên câu trong nguồn. Tóm tắt diễn đạt lại (abstractive, còn gọi là tóm tắt trừu tượng) viết bằng lời mới. Với biên bản, cả hai cách đều phải giữ đúng quyết định, người phụ trách và thời hạn.
+
+Với cảnh sân trường, hãy nói rõ cần lia máy trên một ảnh, nội suy khung hình giữa hai cảnh hay xóa vật thể. Khi xóa, yêu cầu tái tạo phần nền bị che (inpainting) theo các khung hình lân cận, giữ nguyên người và chuyển động khác.
+
+Muốn người xem theo dõi khi tắt tiếng, hãy đồng bộ phụ đề với lời thoại, ghi âm thanh quan trọng bằng chữ và kiểm tra độ dễ đọc. Nếu chỉ sửa bài viết, chỉ rõ phạm vi như “Sửa chính tả, giữ lập luận và số liệu”.
 
 ## 7. Hoạt động tự học
 
