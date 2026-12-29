@@ -2,7 +2,7 @@
 ## TÀI LIỆU TỰ HỌC — TẬP 2: CÔNG CỤ AI VÀ PROMPT CƠ BẢN
 
 **Đối tượng:** Học sinh THPT Phú Nhuận, lớp 10–12.  
-**Phiên bản:** 1.0 — 28/12/2026.  
+**Cập nhật:** 29/12/2026.  
 **Phạm vi:** Bài 03 (mục 1.3–1.6), Bài 04 (mục 2.1–2.4) theo Generative AI Foundations Exam Objectives của Pearson–Certiport.  
 **Tính chất:** Tài liệu ôn tập tự biên soạn, không phải giáo trình hay đề thi chính thức của BTC. Tiếp nối Tập 1. HS tự nguyện ôn ngoài thời lượng chính khóa; không cần mua tài khoản AI. Tài liệu GV riêng có đáp án và giải thích 40 câu luyện tập.
 
@@ -166,13 +166,13 @@ Không phải công cụ nào cũng hiển thị các thông số như temperatu
 
 ## 5. Hạn chế của GenAI và nguyên tắc kiểm tra
 
-GenAI thường tạo nội dung có xác suất/phù hợp ngữ cảnh, không tự bảo đảm tính đúng. Tập 1 đã giới thiệu ảo giác và thiên kiến; ở bài này cần vận dụng vào lựa chọn công cụ và xử lý thông tin.
+GenAI có thể tạo nội dung phù hợp với ngữ cảnh nhưng sai sự thật. Tập 1 đã giới thiệu ảo giác và thiên kiến; ở bài này cần vận dụng vào lựa chọn công cụ và xử lý thông tin.
 
 ### 5.1. Các giới hạn thường gặp
 
 - **Độ chính xác:** mô hình có thể bịa sự kiện, nguồn, dữ kiện hoặc số liệu; mạch lạc không đồng nghĩa đúng.
 - **Thiên kiến:** kết quả có thể phản ánh dữ liệu thiếu đại diện, định kiến có sẵn, cách hỏi hoặc các yếu tố thiết kế.
-- **Tính nhất quán:** đầu ra có thể thay đổi theo cơ chế lấy mẫu hoặc ngữ cảnh.
+- **Tính nhất quán:** đầu ra có thể thay đổi theo cơ chế lấy mẫu hoặc ngữ cảnh. Hai cách diễn đạt khác nhau vẫn có thể cùng đúng. Dấu hiệu bất nhất là các chi tiết mâu thuẫn, ví dụ hai dòng trong cùng một lịch ghi hai giờ khai mạc khác nhau cho một sự kiện.
 - **Dữ liệu/khả năng truy xuất:** có thể thiếu dữ kiện mới; tính năng tìm kiếm hoặc truy xuất có giới hạn.
 - **Tài nguyên và truy cập:** một số nhiệm vụ cần hạ tầng, kết nối, phần mềm, thời gian; công cụ chạy cục bộ và trực tuyến có thể khác nhau.
 - **Thay đổi nhanh:** khả năng, chính sách, giá và phiên bản có thể thay đổi. Không có một bộ quy tắc duy nhất áp dụng nguyên xi cho mọi công cụ.
@@ -325,7 +325,7 @@ Trợ lý tùy chỉnh dùng lại quy tắc biên tập và tài liệu đã du
 
 **Sắp xếp (17)**
 
-**GAI-B03-17 [VD, 1.5].** Sắp xếp quy trình lựa chọn công cụ:
+**GAI-B03-17 [VD, 1.5].** Nhóm bắt đầu bằng việc xác định sản phẩm cần tạo và chỉ thử công cụ sau khi đã so sánh các phương án. Sắp xếp các bước theo quy trình này.
 - A. Thử trên mẫu an toàn và kiểm tra kết quả.
 - B. Xác định mục đích và đầu ra.
 - C. So sánh chức năng, chi phí và bảo mật.
@@ -611,7 +611,7 @@ Nhận dạng lời nói, phân đoạn và đồng bộ phụ đề có thể s
 
 Tóm tắt trích xuất (extractive) chọn nguyên câu trong nguồn. Tóm tắt diễn đạt lại (abstractive, còn gọi là tóm tắt trừu tượng) viết bằng lời mới. Với biên bản, cả hai cách đều phải giữ đúng quyết định, người phụ trách và thời hạn.
 
-Với cảnh sân trường, hãy nói rõ cần lia máy trên một ảnh, nội suy khung hình giữa hai cảnh hay xóa vật thể. Khi xóa, yêu cầu tái tạo phần nền bị che (inpainting) theo các khung hình lân cận, giữ nguyên người và chuyển động khác.
+Với cảnh sân trường, hãy nói rõ cần lia máy trên một ảnh, nội suy chuyển động giữa hai khung hình của cùng một cảnh hay xóa vật thể. Khi xóa, yêu cầu tái tạo phần nền bị che (inpainting) theo các khung hình lân cận, giữ nguyên người và chuyển động khác.
 
 Muốn người xem theo dõi khi tắt tiếng, hãy đồng bộ phụ đề với lời thoại, ghi âm thanh quan trọng bằng chữ và kiểm tra độ dễ đọc. Nếu chỉ sửa bài viết, chỉ rõ phạm vi như “Sửa chính tả, giữ lập luận và số liệu”.
 
@@ -681,7 +681,7 @@ Muốn người xem theo dõi khi tắt tiếng, hãy đồng bộ phụ đề v
 - C. “Bỏ mọi tên riêng.”
 - D. “Tự thêm dẫn chứng.”
 
-**GAI-B04-06 [VD, 2.2].** Với dữ liệu 2, 5, 3 kg theo ba ngày, prompt trực quan hóa tốt nhất là:
+**GAI-B04-06 [VD, 2.2].** Khối lượng giấy thu được từ thứ Hai đến thứ Tư lần lượt là 2, 5, 3 kg. Prompt nào tạo biểu đồ cột giữ đúng thứ tự ngày, số liệu và đơn vị?
 - A. “Vẽ biểu đồ cột ghi ngày và đơn vị kg, theo thứ tự giá trị 2, 3, 5.”
 - B. “Vẽ biểu đồ đường ghi kg nhưng bỏ nhãn ngày.”
 - C. “Vẽ biểu đồ cột theo ngày, nhãn đơn vị kg, giữ đúng 2, 5, 3.”

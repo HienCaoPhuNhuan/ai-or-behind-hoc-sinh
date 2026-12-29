@@ -2,7 +2,7 @@
 ## TÀI LIỆU TỰ HỌC — TẬP 1: NỀN TẢNG VÀ MÔ HÌNH AI TẠO SINH
 
 **Đối tượng:** Học sinh THPT Phú Nhuận (lớp 10–12)  
-**Phiên bản:** 1.0 — 28/12/2026  
+**Cập nhật:** 29/12/2026  
 **Phạm vi:** Bài 01–02; mục tiêu 1.1, 1.2 và kiến thức mở đầu 1.6 của Generative AI Foundations.  
 **Tính chất:** Học liệu tham khảo tự biên soạn, không phải tài liệu/đề thi chính thức của ban tổ chức. Các em tự nguyện học ngoài giờ chính khóa, không cần tài khoản AI trả phí. Đáp án và giải thích nằm trong tài liệu giáo viên riêng; các em hoàn thành bài luyện trước khi đối chiếu.
 
@@ -145,7 +145,7 @@ Mô hình học từ dữ liệu và tạo kết quả dựa trên mẫu đã h�
 
 ### Cùng một bảng mượn sách, năm nhiệm vụ khác nhau
 
-Tìm những tựa sách thường được mượn cùng nhau là phân tích. Gắn nhãn thể loại là phân loại. Ước lượng lượt mượn tuần tới là dự đoán. Tính tỉ lệ sách trả trễ là thống kê mô tả. Viết lời giới thiệu sách mới là tạo sinh.
+Tìm những tựa sách thường được mượn cùng nhau là phân tích. Gắn nhãn thể loại là phân loại. Ước lượng lượt mượn tuần tới là dự đoán. Tính tỉ lệ sách trả trễ là thống kê mô tả, có thể làm bằng công thức mà không cần AI. Mô hình thống kê còn có thể ước lượng xác suất trả trễ từ dữ liệu lịch sử. Viết lời giới thiệu sách mới là tạo sinh.
 
 Khi một công cụ làm nhiều việc, hãy khoanh động từ và xác định sản phẩm cuối. Tìm đúng nội quy thư viện cần tra văn bản gốc. Viết bản dự thảo nội quy mới có thể dùng AI tạo sinh.
 
@@ -209,7 +209,7 @@ Câu trả lời giả lập: “Tất cả các loại túi ghi phân hủy sin
 - C. Tìm kiếm văn bản.
 - D. Nén tệp không mất dữ liệu.
 
-**GAI-B01-04 [TH, 1.1].** Để ước lượng lượng giấy tái chế thu được tháng sau dựa trên dữ liệu các tháng trước, loại tác vụ phù hợp nhất là:
+**GAI-B01-04 [TH, 1.1].** Để ước lượng khối lượng giấy tái chế thu được tháng sau dựa trên dữ liệu các tháng trước, loại tác vụ phù hợp nhất là:
 - A. Tạo ảnh minh họa.
 - B. Tìm kiếm từ khóa.
 - C. Dự báo.
@@ -299,7 +299,7 @@ Câu trả lời giả lập: “Tất cả các loại túi ghi phân hủy sin
 |---|---|
 | 1. Tạo sinh | A. Tìm văn bản quy định mới nhất |
 | 2. Dự báo | B. Sáng tác lời giới thiệu cho câu lạc bộ |
-| 3. Phân loại | C. Ước lượng lượng giấy tuần sau |
+| 3. Phân loại | C. Ước lượng khối lượng giấy tuần sau |
 | 4. Tìm kiếm | D. Nhận diện một ảnh là chai nhựa hay lon |
 
 **GAI-B01-19 [TH, 1.6].** Ghép hạn chế với dấu hiệu phù hợp.
@@ -307,7 +307,7 @@ Câu trả lời giả lập: “Tất cả các loại túi ghi phân hủy sin
 | Hạn chế | Dấu hiệu |
 |---|---|
 | 1. Thiên kiến | A. AI đưa tên một tài liệu không tồn tại |
-| 2. Ảo giác | B. Cùng câu hỏi, AI có hai kết quả không giống nhau |
+| 2. Ảo giác | B. Cùng dữ kiện và cùng thời điểm, AI khẳng định hai điều trái ngược nhau |
 | 3. Bất nhất | C. Dữ liệu chỉ đại diện một nhóm nên kết quả có xu hướng bỏ qua nhóm khác |
 | 4. Thiếu cập nhật | D. AI dùng lịch thi đã bị thay đổi |
 
@@ -477,7 +477,7 @@ Nhiễu ngẫu nhiên + điều kiện mô tả
         ──> bước giảm nhiễu 1 ──> ... ──> ảnh có cấu trúc
 ```
 
-Khử nhiễu trong mô hình diffusion không chỉ là dùng bộ lọc để làm rõ một bức ảnh có sẵn; mô hình có thể sinh ảnh mới. Một số triển khai học và sinh trong không gian tiềm ẩn thay vì trực tiếp trên pixel. Giáo viên sẽ bổ sung nếu cần.
+Khử nhiễu trong mô hình diffusion không chỉ là dùng bộ lọc để làm rõ một bức ảnh có sẵn; mô hình có thể sinh ảnh mới. Một số triển khai học và sinh trong không gian tiềm ẩn thay vì trực tiếp trên pixel. Khi đọc tài liệu tiếng Anh, phân biệt bước tạo nhiễu (noise generation) với thuật toán tinh chỉnh dần kết quả (refinement algorithm). Trong ví dụ này, các bước khử nhiễu tác động lên mẫu đang sinh, còn tinh chỉnh mô hình (fine-tuning) là huấn luyện bổ sung để điều chỉnh tham số.
 
 ### 5.3. Generative Adversarial Network (GAN) — hai mạng đối kháng
 
@@ -499,7 +499,7 @@ Khi đã huấn luyện, việc dùng generator để sinh mẫu mới không nh
 
 ### 5.4. Variational Autoencoder (VAE) — biểu diễn tiềm ẩn mang tính xác suất
 
-VAE thuộc họ autoencoder. Encoder mã hóa dữ liệu vào biểu diễn tiềm ẩn (latent representation) dưới dạng phân bố. Có thể lấy mẫu từ không gian tiềm ẩn, rồi dùng decoder để tạo hoặc tái dựng dữ liệu.
+VAE thuộc họ autoencoder. Encoder mã hóa dữ liệu vào biểu diễn tiềm ẩn (latent representation) dưới dạng phân bố. Khi tái dựng, ta lấy mẫu từ phân bố mà encoder ước lượng cho đầu vào. Khi tạo mới, ta có thể lấy mẫu từ phân bố tiên nghiệm đã chọn, thường là phân bố chuẩn, rồi dùng decoder để sinh đầu ra.
 
 ```
 HUẤN LUYỆN
@@ -652,7 +652,7 @@ Tạo 4 thẻ: Attention; Denoising; Generator/Discriminator; Encoder/Latent/Dec
 - D. Dự đoán token có xác suất cao không chứng minh câu đúng sự thật.
 
 **GAI-B02-13 [TH, 1.2].** Trong quy trình học máy thông thường, yếu tố nào có thể ảnh hưởng chất lượng huấn luyện?
-- A. Tên file đặt ngẫu nhiên, bất kể nội dung dữ liệu hay chương trình.
+- A. Tên thư mục lưu bản sao dự phòng mà chương trình huấn luyện không đọc.
 - B. Giá trị learning rate và các thiết lập huấn luyện.
 - C. Chất lượng và mức độ đại diện của dữ liệu.
 - D. Kiến trúc và mục tiêu huấn luyện không ảnh hưởng nếu cùng tập dữ liệu.

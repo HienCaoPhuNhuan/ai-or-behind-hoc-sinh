@@ -169,7 +169,7 @@ Tổng = 5 + 8 + 7 = 20 kg. Trung bình mỗi tuần = 20/3 ≈ 6,67 kg. Tuần 
 
 Nếu tỷ lệ tham gia tăng từ 40% lên 50%, mức tăng **10 điểm phần trăm** (percentage points) và mức tăng tương đối (50 − 40)/40 × 100% = 25%. Không nói tăng 10% nếu muốn mô tả mức tăng tương đối.
 
-Nếu nhóm 1 có 10/20 bạn hoàn thành (50%), nhóm 2 có 30/40 bạn (75%), tỷ lệ gộp là (10 + 30)/(20 + 40) = 40/60 ≈ 66,67%, không phải trung bình đơn giản (50% + 75%)/2 = 62,5%, vì số người hai nhóm khác nhau.
+Xét hai nhóm không trùng thành viên, cùng tiêu chí hoàn thành. Nếu nhóm 1 có 10/20 bạn hoàn thành (50%), nhóm 2 có 30/40 bạn (75%), tỷ lệ gộp là (10 + 30)/(20 + 40) = 40/60 ≈ 66,67%, không phải trung bình đơn giản (50% + 75%)/2 = 62,5%, vì số người hai nhóm khác nhau.
 
 ### 6.3. Dữ liệu thiếu, dữ liệu trùng và phạm vi
 
@@ -210,7 +210,7 @@ Trạng thái nên phân biệt: **phù hợp với chứng cứ**, **không ph�
 
 ### Lọc đúng, nhóm đúng rồi mới tính
 
-Để so sánh số sách mượn trung bình theo khối trong các buổi sau ngày 1/10, cần ngày, khối và số lượt mượn của từng buổi. Lọc ngày trước, nhóm theo khối rồi tính tổng chia số buổi. Kiểm tra riêng buổi không có dữ liệu và buổi có 0 lượt.
+Để so sánh số lượt mượn trung bình mỗi buổi theo khối sau ngày 1/10 trong cùng năm, lập bảng có một dòng cho mỗi cặp buổi và khối. Ghi ngày, khối và số lượt mượn. Lọc ngày trước, nhóm theo khối rồi tính tổng chia số buổi. Kiểm tra riêng buổi không có dữ liệu và buổi có 0 lượt.
 
 Nếu muốn xem liên hệ giữa số phút đọc và số trang, đặt mỗi cặp số lên biểu đồ phân tán (scatter plot). Đường xu hướng mô tả liên hệ. Muốn kết luận nguyên nhân cần thêm bằng chứng. Dự báo càng xa khoảng quan sát càng cần nêu rõ giả định.
 
@@ -306,7 +306,7 @@ Sáu dạng luyện giống các bài trước. Mỗi câu có thể làm trên 
 - C. 50 điểm phần trăm.
 - D. 40 điểm phần trăm.
 
-**GAI-B06-08 [VD, 3.5].** Hai nhóm có 10/20 và 30/40 bạn hoàn thành. Tỷ lệ gộp đúng (làm tròn hai chữ số thập phân) là:
+**GAI-B06-08 [VD, 3.5].** Hai nhóm không trùng thành viên có lần lượt 10/20 và 30/40 bạn hoàn thành cùng một nhiệm vụ. Tỷ lệ gộp đúng (làm tròn hai chữ số thập phân) là:
 - A. 62,50%.
 - B. 75,00%.
 - C. 50,00%.
@@ -333,7 +333,7 @@ Sáu dạng luyện giống các bài trước. Mỗi câu có thể làm trên 
 - D. Cơ quan/tác giả và căn cứ.
 
 **GAI-B06-12 [TH, 3.5].** Khi kiểm chứng một câu về sự kiện lịch sử, các cách phù hợp là:
-- A. So đối chiếu nguồn khác đáng tin và điều kiện thời gian.
+- A. Đối chiếu với nguồn đáng tin khác và kiểm tra mốc thời gian.
 - B. Tin mọi ảnh do AI tạo nếu nhìn giống thật.
 - C. Xác định chính xác sự kiện và mốc thời gian cần hỏi.
 - D. Tra tư liệu lưu trữ hoặc cơ quan chuyên môn.
@@ -373,7 +373,7 @@ Sáu dạng luyện giống các bài trước. Mỗi câu có thể làm trên 
 | 1. Nhầm ngày phóng và ngày hạ cánh | A. Tra thời điểm và bản cập nhật chính thức |
 | 2. Dùng hạn đăng ký cũ | B. Tính độc lập theo dữ liệu và đơn vị |
 | 3. Sai phần trăm | C. Đối chiếu tư liệu lịch sử theo đúng sự kiện |
-| 4. Nguồn không tồn tại | D. Tìm tài liệu gốc hoặc ghi chưa xác nhận |
+| 4. Chưa tìm thấy nguồn được trích dẫn | D. Tìm tài liệu gốc hoặc ghi chưa xác nhận |
 
 **GAI-B06-19 [TH, 3.5].** Ghép đại lượng với kết quả. Dữ liệu 5, 8, 7 kg.
 

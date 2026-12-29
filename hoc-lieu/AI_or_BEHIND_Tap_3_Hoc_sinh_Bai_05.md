@@ -2,7 +2,7 @@
 ## TÀI LIỆU TỰ HỌC — TẬP 3, BÀI 05: TINH CHỈNH PROMPT VÀ KỸ THUẬT NÂNG CAO
 
 **Đối tượng:** Học sinh THPT Phú Nhuận, lớp 10–12; tự nguyện ôn tập ngoài thời lượng chính khóa.  
-**Cập nhật:** 28/12/2026.  
+**Cập nhật:** 29/12/2026.  
 **Phạm vi:** 3.1–3.4 trong Generative AI Foundations Exam Objectives (Pearson–Certiport). Tiếp nối Tập 1–2.  
 **Tính chất:** Học liệu, ví dụ và câu hỏi tự biên soạn; không phải đề thi hay giáo trình chính thức của ban tổ chức. Đáp án và lời giải được lưu riêng cho giáo viên.
 
@@ -147,7 +147,7 @@ Kết quả dự kiến: chai nước nhựa → NHỰA; lon nhôm → KIM LOẠ
 
 ### 4.2. Few-shot prompting — cung cấp một số ví dụ mẫu
 
-Trước đối tượng mới, đưa một vài cặp mẫu đầu vào–đầu ra để làm rõ quy tắc. Một ví dụ đôi khi được gọi là one-shot; vài ví dụ là few-shot. Các mẫu này xuất hiện trong ngữ cảnh, không nhất thiết thay tham số mô hình.
+Trước đối tượng mới, đưa một vài cặp mẫu đầu vào–đầu ra để làm rõ quy tắc. Nếu phân biệt ba mức, không có mẫu là zero-shot, đúng một mẫu là one-shot, vài mẫu là few-shot. Một số tài liệu dùng few-shot theo nghĩa rộng, bao gồm cả trường hợp một mẫu. Hãy đếm cặp đầu vào và kết quả làm mẫu, không đếm số yêu cầu. Các mẫu này xuất hiện trong ngữ cảnh, không nhất thiết thay tham số mô hình.
 
 **Ví dụ:** Trong một hoạt động giả định, nhóm đặt nhãn V cho đồ dùng được dùng lại trực tiếp, T cho đồ cần chuyển tới thu gom tái chế, K cho trường hợp chưa biết.
 > Quy tắc: V = có thể dùng lại trực tiếp; T = đưa vào thu gom tái chế; K = chưa đủ dữ kiện.  
@@ -184,6 +184,8 @@ Thay vì chỉ lấy một hướng giải, tạo nhiều lời giải khả dĩ
 | 1 | 12 × 2 + 5 | 29 |
 | 2 | 2 + 2 + … (12 lần) + 5 | 29 |
 | 3 | 12 + 2 + 5 | 19 |
+
+[Nghiên cứu về self-consistency](https://arxiv.org/abs/2203.11171)
 
 Hai hướng đầu đồng thuận. Tuy vậy, kết luận 29 phải dựa trên phép tính đúng 12 × 2 + 5, không chỉ vì số đông. Nếu cả ba đều sai, sự đồng thuận không sửa được lỗi.
 
@@ -280,7 +282,7 @@ Có đích đến → suy ngược các điều kiện cần. Ví dụ, muốn b
 
 Còn thiếu dữ kiện → yêu cầu AI hỏi lại người dùng, chờ trả lời rồi mới đề xuất. Ví dụ, “Hãy hỏi từng câu về độc giả, thời lượng và nguồn tin. Chỉ lập kịch bản sau khi đủ cả ba”.
 
-Trong tài liệu ôn IIG, cả ba tình huống đều xuất hiện. Hãy xét ai hỏi ai và sản phẩm cần tạo. Nếu đã có bản nháp và chỉ yêu cầu rút ngắn, đó là tinh chỉnh. Khi đếm ví dụ mẫu, một giới hạn như “tối đa 80 từ” chỉ là ràng buộc.
+Đây là cách nhóm các ví dụ trong học liệu IIG để ôn theo tình huống. Đề cương Certiport chỉ nêu mục tiêu vận dụng kỹ thuật này. Hãy xét ai hỏi ai và sản phẩm cần tạo. Nếu đã có bản nháp và chỉ yêu cầu rút ngắn, đó là tinh chỉnh. Khi đếm ví dụ mẫu, một giới hạn như “tối đa 80 từ” chỉ là ràng buộc.
 
 ## 6. Thực hành không cần tài khoản AI
 

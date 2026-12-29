@@ -5,6 +5,8 @@
 **Phạm vi:** Generative AI Foundations Exam Objectives (Pearson–Certiport) 1.1–4.5; tổng ôn Bài 01–07.  
 **Tính chất:** Đề luyện tự biên soạn gồm 50 câu. Năm đề thi thử vòng 1 trên IIG LMS cũng có 50 câu mỗi đề. Cách chia dạng bài, thời gian gợi ý và cách tự đánh giá dưới đây chỉ dùng để tự luyện. Không sử dụng để dự đoán điểm chứng chỉ.
 
+Bộ 8 bài tập trung vào Generative AI Foundations cho vòng cơ sở (GMetrix) và vòng loại Quốc gia. Vòng Chung kết Quốc gia còn yêu cầu bài thi IT Specialist – Artificial Intelligence và dự án AI theo nhóm. Hai phần này cần được ôn riêng. Ở vòng cơ sở, thể lệ có dạng kéo thả và chọn hình ảnh. Bài này dùng ghép cặp và chọn sơ đồ dạng chữ để luyện cách suy luận. Các thao tác trên phần mềm có thể khác. [Xem thể lệ](https://aiorbehind.vn/the-le).
+
 # PHẦN A. HỆ THỐNG KIẾN THỨC
 
 ## 1. Bản đồ 20 mục tiêu
@@ -47,17 +49,17 @@
 | CoT vs chaining | Hướng suy luận theo bước một tác vụ vs phân rã chuỗi nhiệm vụ |
 | Self-consistency vs verification | Nhiều đường giải/đáp án đồng thuận khác chứng cứ độc lập |
 | Generated knowledge vs nguồn thật | Khái niệm AI sinh cần kiểm; tài liệu thật phải đối chiếu |
-| Reverse prompting vs sửa prompt | Suy từ đích, phân tích mẫu hoặc hỏi lại trước khi làm khác với sửa một bản nháp đã có |
+| Reverse prompting vs sửa prompt | Thiết kế ngược bắt đầu từ mục tiêu, mẫu hoặc câu hỏi làm rõ. Tinh chỉnh thường bắt đầu từ một đầu ra chưa đạt. |
 | Tăng tương đối vs điểm phần trăm | 40%→50%: tăng tương đối 25%; tăng 10 điểm phần trăm |
-| Trung bình tỷ lệ vs tỷ lệ gộp | Mẫu số khác nhau: tổng tử số/tổng mẫu số cho tỷ lệ gộp |
+| Trung bình tỷ lệ vs tỷ lệ gộp | Với các nhóm không trùng nhau và cùng tiêu chí, cộng số đạt rồi chia cho tổng số người. Nếu lấy trung bình cộng các tỉ lệ, mỗi nhóm có trọng số như nhau dù sĩ số khác nhau. |
 | Ghi nguồn vs quyền sử dụng | Ghi công không thay giấy phép/quyền |
-| Giả danh vs ẩn danh | Mã thay tên vẫn có khả năng tái nhận diện |
+| Thay định danh bằng mã và ẩn danh | Mã thay tên vẫn có thể liên kết với danh tính. Khi ẩn danh, cần đánh giá liệu còn cách hợp lý nào để nhận diện lại cá nhân hay không. |
 | AI detector vs chứng cứ | Điểm phát hiện AI hay watermark chỉ là tín hiệu |
 | Có AI hỗ trợ vs làm thay | Phải tuân thủ phạm vi cho phép, tự kiểm, tự hiểu, khai báo phù hợp |
 
 ## 3. Chiến thuật làm đề luyện
 
-- Đề này có 50 câu, gợi ý **50 phút tự luyện** (không phải thời lượng vòng cơ sở đã xác minh). Có thể tự bấm giờ, không tra tài liệu ở lượt đầu. Nếu không cần bấm giờ, làm theo nhóm câu để học kỹ.
+- Với 50 câu dưới đây, em có thể dành **50 phút tự luyện**. Có thể tự bấm giờ, không tra tài liệu ở lượt đầu. Nếu không cần bấm giờ, làm theo nhóm câu để học kỹ.
 - Câu một đáp án: xác định nhiệm vụ và ràng buộc. Câu nhiều đáp án: kiểm từng lựa chọn, không giả định một số đáp án cố định. Câu đúng/sai: lưu ý các khẳng định tuyệt đối như “luôn đúng”, nhưng đừng chọn chỉ theo mẹo từ ngữ.
 - Câu sắp xếp: xác định trước/sau theo mục đích đề bài; câu ghép: mỗi cặp có một nhóm tương ứng nhất trong ví dụ; câu sơ đồ: theo dõi đầu vào, bước xử lý, kết quả.
 - Trước khi nộp, xem các câu chưa chắc; không dùng AI trong khi làm đề tự kiểm. Chỉ xem lời giải GV sau lượt đầu. Không coi số điểm đề luyện là điểm Certiport/GMetrix.
@@ -121,7 +123,7 @@ Mọi câu đều tự biên soạn. Mã câu không kèm mục tiêu/mức đ�
 - A. Bắt buộc mua gói trả phí.
 - B. Chỉ dùng cho HS có máy mạnh.
 - C. Cho AI tự quyết ai được học.
-- D. Bổ sung bản giấy/miễn phí không cần đăng nhập và hỗ trợ GV.
+- D. Cung cấp tài liệu giấy hoặc bản miễn phí không cần đăng nhập, kèm hướng dẫn của giáo viên.
 
 **GAI-B08-10.** Nhóm có sơ đồ khoa học tự vẽ với các nhãn đúng và muốn làm ảnh minh họa có màu cho poster. Prompt nào phù hợp nhất?
 - A. “Thiết kế lại toàn bộ sơ đồ theo phong cách hiện đại; tự thay nhãn nếu cần.”
@@ -236,7 +238,7 @@ Mọi câu đều tự biên soạn. Mã câu không kèm mục tiêu/mức đ�
 **GAI-B08-28.** Nhóm cần video minh họa từ ảnh hư cấu và kịch bản tự viết. Prompt/kiểm tra nào phù hợp?
 - A. Ép tạo video mạo danh giọng người thật không được phép.
 - B. Có thể yêu cầu phụ đề khớp kịch bản rồi đối chiếu.
-- C. Kiểm tra khả năng công cụ, quyền asset và lỗi chuyển động/phụ đề.
+- C. Kiểm tra khả năng công cụ, quyền sử dụng tư liệu và lỗi chuyển động/phụ đề.
 - D. Nêu hành động/cảnh, thời lượng mong muốn và phần cần giữ.
 
 ## III. Đúng/Sai (29–32)
@@ -323,14 +325,14 @@ Mọi câu đều tự biên soạn. Mã câu không kèm mục tiêu/mức đ�
 - B. Văn bản có thể tìm kiếm
 - C. Tệp âm thanh
 
-**GAI-B08-42.** Biên bản ghi “Chiều thứ sáu, tổ trực nhật sẽ kiểm kê sách”. Yêu cầu nào tạo bản tóm tắt trích xuất?
+**GAI-B08-42.** Biên bản có nhiều đoạn, trong đó có câu “Chiều thứ sáu, tổ trực nhật sẽ kiểm kê sách”. Để tóm tắt bằng cách trích xuất thông tin về việc kiểm kê, em chọn yêu cầu nào?
 
 - A. Diễn đạt ý chính bằng lời khác.
 - B. Dịch ý chính sang tiếng Anh.
 - C. Chọn nguyên câu nêu công việc và thời điểm.
 - D. Viết tiêu đề mới dài dưới sáu từ.
 
-**GAI-B08-43.** Một chiếc túi lọt vào góc cảnh quay. Cần giữ thời lượng và chuyển động của người đi ngang. Chọn hai yêu cầu phù hợp.
+**GAI-B08-43.** Nhóm cần xóa chiếc túi lọt vào góc cảnh quay, đồng thời giữ thời lượng và chuyển động của người đi ngang. Chọn hai yêu cầu phù hợp.
 
 - A. Đánh dấu vùng túi theo từng khung hình có túi.
 - B. Xóa toàn bộ đoạn có người đi ngang.
@@ -344,7 +346,7 @@ Mọi câu đều tự biên soạn. Mã câu không kèm mục tiêu/mức đ�
 - C. Tạo một mẫu thư mời và rút ngắn hai lần.
 - D. Suy ra prompt từ một thư mời cũ.
 
-**GAI-B08-45.** Bảng ghi từng buổi đọc sách, gồm ngày, khối lớp, số lượt mượn và màu bìa sách. Muốn kiểm tra số lượt mượn trung bình mỗi buổi theo khối sau ngày 1/10, chọn ba trường cần giữ.
+**GAI-B08-45.** Trong cùng một năm, mỗi buổi đọc sách của một khối có đúng một dòng dữ liệu gồm ngày, khối lớp, số lượt mượn và màu bìa của cuốn sách trưng bày. Muốn kiểm tra số lượt mượn trung bình mỗi buổi theo khối sau ngày 1/10, chọn ba trường cần giữ.
 
 - A. Ngày
 - B. Khối lớp
@@ -358,7 +360,7 @@ Mọi câu đều tự biên soạn. Mã câu không kèm mục tiêu/mức đ�
 - C. Bảng chỉ ghi hai giá trị trung bình.
 - D. Biểu đồ phân tán, mỗi điểm đại diện một buổi.
 
-**GAI-B08-47.** Sắp xếp bốn bước làm bản tin để giáo viên duyệt đúng bản nháp trước khi đăng. Giả sử hệ thống đã được cấu hình.
+**GAI-B08-47.** Trợ lý AI đã được cấu hình theo mẫu bản tin của trường và chỉ dùng phản hồi đã được phép chia sẻ. Sắp xếp bốn bước để giáo viên duyệt bản nháp trước khi đăng.
 
 - A. Gọi dịch vụ AI qua API để viết nháp từ phản hồi.
 - B. Đăng phiên bản được duyệt.
@@ -379,7 +381,7 @@ Mọi câu đều tự biên soạn. Mã câu không kèm mục tiêu/mức đ�
 - C. Báo người phụ trách và giữ nguyên giới hạn chia sẻ.
 - D. Cho phép tệp tự thay đổi quyền truy cập.
 
-**GAI-B08-50.** Ghép mỗi dấu hiệu với khâu cần xem xét trước. (1) Kho ảnh ban đầu thiếu cảnh trời mưa. (2) Người đánh dấu thường nhầm xe đạp với xe máy. (3) Hệ thống đã đưa vào dùng giảm độ chính xác tại địa bàn mới.
+**GAI-B08-50.** Ghép mỗi dấu hiệu với khâu cần xem xét trước. (1) Kho ảnh ban đầu thiếu cảnh trời mưa. (2) Người đánh dấu thường nhầm xe đạp với xe máy. (3) Sau khi triển khai, nhóm phát hiện hệ thống nhận diện kém hơn ở địa bàn mới so với địa bàn cũ.
 
 - A. Gắn nhãn
 - B. Theo dõi sau triển khai
@@ -387,7 +389,7 @@ Mọi câu đều tự biên soạn. Mã câu không kèm mục tiêu/mức đ�
 
 # PHẦN C. PHIẾU TRẢ LỜI VÀ TỰ ĐÁNH GIÁ
 
-Ghi một chữ cái với câu một đáp án, tất cả chữ cái với câu nhiều đáp án, Đ/S với câu đúng sai; ghi thứ tự đối với sắp xếp và các cặp đối với ghép. 
+Ghi chữ cái đã chọn với câu trắc nghiệm, ghi thứ tự với câu sắp xếp và ghi đủ từng cặp với câu ghép. Với câu 29–32, ghi một Đ hoặc S cho mỗi câu. Riêng câu 48, ghi bốn ký hiệu Đ hoặc S theo thứ tự A, B, C, D. 
 
 | Câu | Trả lời | Câu | Trả lời | Câu | Trả lời | Câu | Trả lời |
 |---|---|---|---|---|---|---|---|

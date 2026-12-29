@@ -1,4 +1,4 @@
-/* Automatic teaching figures for AI or BEHIND. Original explanations and questions remain unchanged. */
+/* Automatic teaching figures for AI or BEHIND. Lesson illustrations for the student edition. */
 (() => {
 'use strict';
 const article=document.querySelector('.prose'), lesson=document.querySelector('.lesson[data-lesson]');
@@ -225,17 +225,23 @@ mount('2.2.','Xây dựng prompt từ các thành phần','Các thành phần đ
  const choices=el('div','viz-check-list'),output=boxText('PROMPT KẾT HỢP',''),detail=live();
  const labels=parts.map(p=>{const label=el('span','viz-check');label.append(el('span','viz-check-mark','○'),el('span','',p[0]));choices.append(label);return label});
  root.append(choices,output,detail);
- function render(n){const chosen=parts.slice(0,n);labels.forEach((label,i)=>{label.classList.toggle('is-active',i<n);label.firstChild.textContent=i<n?'✓':'○'});$('.viz-output-text',output).textContent=chosen.map(x=>x[1]).join('\n');detail.textContent='Đã thêm '+n+'/4 thành phần. Cụ thể hơn có thể giúp giảm mơ hồ, nhưng vẫn cần kiểm tra đầu ra.'}
+ function render(n){const chosen=parts.slice(0,n);labels.forEach((label,i)=>{label.classList.toggle('is-active',i<n);label.firstChild.textContent=i<n?'✓':'○'});$('.viz-output-text',output).textContent=chosen.map(x=>x[1]).join('\n');detail.textContent='Đã thêm '+n+'/4 thành phần trong ví dụ này. Cụ thể hơn có thể giúp giảm mơ hồ, nhưng vẫn cần kiểm tra đầu ra.'}
  timeline(root,[1,2,3,4],render,{delay:2400,target:choices});
 
 });
 mount('4.3.','Cùng dữ liệu, cách trình bày khác nhau','Chuyển cùng bộ số liệu giả lập từ văn bản sang bảng và biểu đồ.',root=>{
- const data=[['Tuần 1',5],['Tuần 2',8],['Tuần 3',7]],view=el('div'),c=choose(root,['Văn bản','Bảng','Biểu đồ'],i=>{
- if(i===0)view.replaceChildren(boxText('VĂN BẢN','Tuần 1: 5 kg; tuần 2: 8 kg; tuần 3: 7 kg giấy.'));
- else if(i===1){const t=el('table','viz-data-table'),head=el('thead'),tr=el('tr');tr.append(el('th','','Tuần'),el('th','','Khối lượng (kg)'));head.append(tr);const body=el('tbody');data.forEach(v=>{const r=el('tr');r.append(el('td','',v[0]),el('td','',String(v[1])));body.append(r)});t.append(head,body);view.replaceChildren(t);}
- else view.replaceChildren(bars(data,10,'kg','Khối lượng giấy qua các tuần').graph);
+ const data=[['Thứ Hai',2],['Thứ Ba',5],['Thứ Tư',3]],view=el('div'),c=choose(root,['Văn bản','Bảng','Biểu đồ'],i=>{
+ if(i===0)view.replaceChildren(boxText('VĂN BẢN','Khối lượng giấy thu được là 2 kg vào thứ Hai, 5 kg vào thứ Ba và 3 kg vào thứ Tư.'));
+ else if(i===1){const t=el('table','viz-data-table'),head=el('thead'),tr=el('tr');tr.append(el('th','','Ngày'),el('th','','Khối lượng (kg)'));head.append(tr);const body=el('tbody');data.forEach(v=>{const r=el('tr');r.append(el('td','',v[0]),el('td','',String(v[1])));body.append(r)});t.append(head,body);view.replaceChildren(t);}
+ else {
+ const chart=el('div','viz-paper-chart');
+ chart.innerHTML='<svg viewBox="0 0 360 200" width="100%" style="display:block;max-width:490px;margin:auto" role="img" aria-label="Khối lượng giấy thu gom theo ngày. Thứ Hai 2 kg, thứ Ba 5 kg, thứ Tư 3 kg."><g fill="currentColor" font-size="12"><text x="6" y="14">kg</text>'+
+ [0,1,2,3,4,5,6].map(y=>'<path d="M32 '+(162-y*24)+'h314" stroke="currentColor" opacity=".2"/><text x="14" y="'+(166-y*24)+'">'+y+'</text>').join('')+
+ data.map(([day,n],j)=>'<g transform="translate('+(85+103*j)+' 0)" text-anchor="middle"><rect x="-24" y="'+(162-n*24)+'" width="48" height="'+(n*24)+'" fill="#078277"/><text font-weight="700" y="'+(156-n*24)+'">'+n+'</text><text y="182">'+day+'</text></g>').join('')+'</g></svg>';
+ view.replaceChildren(el('strong','','Khối lượng giấy thu gom theo ngày'),chart);
+ }
  });
- root.append(c.row,view,note('Định dạng thay đổi, dữ liệu và đơn vị phải được bảo toàn: 5, 8, 7 kg.'));c.select(0);
+ root.append(c.row,view,note('Định dạng thay đổi, dữ liệu và đơn vị phải được bảo toàn: 2, 5, 3 kg từ thứ Hai đến thứ Tư.'));c.select(0);
 });
 mount('5.1.','Prompt ảnh: bố cục và mục đích','Bảng màu và bố cục tự thay đổi theo từng yêu cầu trên poster hình học mẫu.',root=>{
  const layout=el('div','viz-poster-layout'),poster=el('div','viz-poster'),sun=el('span','viz-poster-sun'),hill=el('span','viz-poster-hill'),title=el('div','viz-poster-title','TRƯỜNG HỌC XANH'),caption=el('div','viz-poster-caption','Giảm rác • tái sử dụng');poster.append(sun,hill,title,caption);
@@ -303,13 +309,13 @@ mount('3.1.','Sáu bước kiểm chứng','Xem các bước biến câu trả l
 ],{footer:'Tùy tình huống, có thể quay lại một bước. Không coi nhiều câu trả lời AI là chứng cứ độc lập.'}));
 mount('6.1.','Một bảng dữ liệu, bốn đại lượng','Quan sát biểu đồ 5–8–7 kg và bốn cách tính được trình bày lần lượt.',root=>{
  const plot=bars([['Tuần 1',5],['Tuần 2',8],['Tuần 3',7]],10,'kg','Lượng giấy giả lập theo tuần'),result=live('viz-metric');
- const metrics=[['Tổng','20 kg','5 + 8 + 7 = 20 kg. Tổng của toàn bộ 3 tuần.'],['Trung bình','6,67 kg/tuần','20 ÷ 3 ≈ 6,67 kg/tuần. Mẫu số là 3 tuần.'],['Tỷ trọng tuần 2','40%','8 ÷ 20 × 100 = 40%. Mẫu số là tổng khối lượng.'],['Tăng so với tuần 1','60%','(8 − 5) ÷ 5 × 100 = 60%. Mẫu số là giá trị ban đầu.']];
+ const metrics=[['Tổng','20 kg','5 + 8 + 7 = 20 kg. Tổng của toàn bộ 3 tuần.'],['Trung bình','6,67 kg/tuần','20 ÷ 3 ≈ 6,67 kg/tuần. Mẫu số là 3 tuần.'],['Tỷ trọng tuần 2','40%','8 ÷ 20 × 100% = 40%. Mẫu số là tổng khối lượng.'],['Tăng so với tuần 1','60%','(8 − 5) ÷ 5 × 100% = 60%. Mẫu số là giá trị ban đầu.']];
  const c=choose(root,metrics.map(m=>m[0]),i=>{result.replaceChildren(el('strong','viz-big-number',metrics[i][1]),el('p','',metrics[i][2]));plot.update([5,8,7],i>=2?1:-1)});
  root.append(plot.graph,c.row,result,note('Số liệu giả lập của bài, không phải dữ liệu của trường.'));c.select(0);
 });
 mount('6.2.','Phần trăm hay điểm phần trăm?','Các cặp tỷ lệ tự thay đổi; hai phép tính cập nhật tức thời theo đúng công thức.',root=>{
  const chart=bars([['Ban đầu',40],['Sau thay đổi',50]],100,'%','So sánh tỷ lệ trước–sau'),row=el('div','viz-pair');
- const p=el('div','viz-metric'),r=el('div','viz-metric');row.append(p,r);root.append(chart.graph,row,note('Mức tăng tương đối cần chia cho tỷ lệ ban đầu khác 0. Các cặp số dùng để minh họa.'));
+ const p=el('div','viz-metric'),r=el('div','viz-metric');row.append(p,r);root.append(chart.graph,row,note('Mức thay đổi tương đối cần chia cho tỷ lệ ban đầu khác 0. Các cặp số dùng để minh họa.'));
  function render(v){const [a,b]=v;chart.update([a,b],1);let d=b-a,g=d/a*100;p.replaceChildren(el('small','','Chênh lệch'),el('strong','viz-big-number',val(d)+' điểm %'),el('span','',val(b)+' − '+val(a)));r.replaceChildren(el('small','','Thay đổi tương đối'),el('strong','viz-big-number',val(g)+'%'),el('span','','('+val(b)+' − '+val(a)+') ÷ '+val(a)+' × 100'))}
  timeline(root,[[40,50],[20,30],[50,40],[40,50]],render,{delay:2500,target:chart.graph});
 
@@ -369,7 +375,7 @@ mount('2. Những cặp','So sánh nhanh những khái niệm dễ nhầm','Từ
  ['Zero-shot / Few-shot','Không cung cấp ví dụ giải sẵn.','Có một số ví dụ giải sẵn trong prompt.'],
  ['Chaining / CoT','Chia nhiệm vụ thành chuỗi prompt nối tiếp.','Hướng tiếp cận suy luận theo bước trong nhiệm vụ.'],
  ['Ghi nguồn / quyền dùng','Ghi công và chỉ nguồn.','Cần có quyền/giấy phép phù hợp.'],
- ['Giả danh / ẩn danh','Thay định danh bằng mã nhưng còn khả năng liên kết.','Nhằm loại bỏ khả năng nhận diện hợp lý.']];
+ ['Thay định danh bằng mã / ẩn danh','Thay định danh bằng mã nhưng còn khả năng liên kết.','Nhằm loại bỏ khả năng nhận diện hợp lý.']];
  const view=el('div'),c=choose(root,data.map(d=>d[0]),i=>{const v=data[i],names=v[0].split(' / ');view.replaceChildren(pair(card(names[0],v[1]),card(names[1],v[2])))});
  root.append(c.row,view);c.select(0);
 });
