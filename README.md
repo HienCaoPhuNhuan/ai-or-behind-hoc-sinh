@@ -21,3 +21,7 @@ GitHub Pages xuất bản từ nhánh `main`, thư mục gốc. Không đưa b�
 - 33 mô-đun minh họa bổ sung trực tiếp cạnh các mục lý thuyết của 8 bài: sơ đồ khái niệm, quy trình từng bước, mô phỏng tham số và token, giảm nhiễu, GAN/VAE, đa phương thức, prompt, biểu đồ định lượng, quyền riêng tư và bản đồ mục tiêu.
 - Tệp `visuals.js` và `visuals.css` hoạt động cục bộ, không gọi AI/API, không tải CDN, không thu dữ liệu. Ví dụ giả lập được ghi rõ; học sinh tự điều khiển thao tác. Hỗ trợ màn hình nhỏ, bàn phím và giảm chuyển động.
 - Nội dung nguyên văn, 190 câu luyện và các đường dẫn cũ không đổi; không thêm đáp án giáo viên. Bản ChatGPT Site dự phòng chưa đồng bộ thay đổi.
+
+## Tự động chạy mô phỏng — 29/12/2026
+- Chuỗi các bước, huấn luyện/suy luận, GAN, diffusion và nội suy khung hình tự chạy một lượt khi mô hình vào vùng quan sát; tạm hoãn khi cuộn khỏi mô hình hoặc chuyển tab, tiếp tục khi quay lại.
+- Bỏ toàn bộ nút Phát/Tạm dừng; nhấn bước hoặc kéo thanh để học sinh tự điều khiển, các thao tác không bị tự động ghi đè. Tôn trọng tùy chọn giảm chuyển động. Không chạy lặp gây mất tập trung.
