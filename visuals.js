@@ -21,25 +21,61 @@ const mount=(prefix,title,desc,build)=>{
  const first=h.nextElementSibling;
  if(first?.tagName==='P'&&!first.classList.contains('question'))first.after(box);else h.after(box);
 };
-const choose=(items,callback,aria='Chọn cách minh họa')=>{
- const row=group(aria), btns=items.map((t,i)=>button(t,()=>select(i),'viz-choice'));
+// Play each teaching animation once, only while its visual is on screen.
+// Manual interaction takes control; no play/pause/replay trigger is needed.
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const autoSequence=(target,{advance,done,delay=1500})=>{
+ let visible=false,timer=null,finished=false,observer=null;
+ const clear=()=>{if(timer!==null)clearTimeout(timer);timer=null};
+ function finish(){
+  if(finished)return;
+  finished=true;clear();observer?.disconnect();
+  document.removeEventListener('visibilitychange',sync);
+  motionPreference.removeEventListener?.('change',sync);
+ }
+ function sync(){
+  if(finished)return;
+  if(done()){finish();return}
+  if(!visible||document.hidden||motionPreference.matches){clear();return}
+  if(timer!==null)return;
+  timer=setTimeout(()=>{
+   timer=null;
+   if(finished||!visible||document.hidden||motionPreference.matches)return;
+   advance();sync();
+  },delay)
+ }
+ if('IntersectionObserver' in window){
+  observer=new IntersectionObserver(entries=>{
+   const e=entries[entries.length-1];
+   visible=e.isIntersecting&&e.intersectionRatio>=0.30;sync();
+  },{threshold:[0,.30]});observer.observe(target)
+ }else{visible=true;sync()}
+ document.addEventListener('visibilitychange',sync);
+ motionPreference.addEventListener?.('change',sync);
+ return {cancel:finish}
+};
+const autoHint=(manualText)=>{
+ const hint=el('div','viz-auto-hint');
+ hint.append(el('span','viz-auto-indicator',''),el('span','','Tự chạy khi xuất hiện · '+manualText));
+ if(motionPreference.matches)hint.lastChild.textContent=manualText;
+ return hint
+};
+const choose=(items,callback,aria='Chọn cách minh họa',options={})=>{
+ const row=group(aria);let current=0,auto=null;
+ const btns=items.map((t,i)=>button(t,()=>{auto?.cancel();select(i)},'viz-choice'));
  row.append(...btns);
- function select(i){btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));callback(i);}
+ function select(i){current=i;btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));callback(i);}
+ if(options.auto)auto=autoSequence(row,{advance:()=>select(current+1),done:()=>current>=items.length-1,delay:options.delay||1900});
  return {row,select,btns};
 };
-const stepper=(root,steps,{loopLabel='',footer='',delay=1150}={})=>{
+const stepper=(root,steps,{loopLabel='',footer='',delay=1650}={})=>{
  const track=el('div','viz-step-track');track.style.setProperty('--steps',steps.length);
- const details=live(), controls=group('Điều khiển mô phỏng'), stage=el('div','viz-step-stage');
- let idx=0,timer=null;
- const nodes=steps.map((s,i)=>{const b=button('',()=>{stop();render(i)},'viz-step');put(b,el('span','viz-step-number',String(i+1)),el('span','viz-step-label',s[0]));track.append(b);return b});
- const prev=button('← Trước',()=>{stop();render(Math.max(0,idx-1))});
- const play=button('▶ Phát',()=>{if(timer){stop();return}if(idx===steps.length-1)render(0);play.textContent='Ⅱ Tạm dừng';timer=setInterval(()=>{if(idx+1>=steps.length){stop();return}render(idx+1);if(idx===steps.length-1)stop()},delay)},'viz-button viz-primary');
- const next=button('Tiếp →',()=>{stop();render(Math.min(steps.length-1,idx+1))});
- const reset=button('Làm lại',()=>{stop();render(0)});
- function stop(){if(timer)clearInterval(timer);timer=null;play.textContent='▶ Phát'}
- function render(i){idx=i;nodes.forEach((b,j)=>{b.classList.toggle('is-past',j<i);b.setAttribute('aria-pressed',String(i===j));b.setAttribute('aria-current',i===j?'step':'false')});details.replaceChildren(el('strong','',steps[i][0]),el('p','',steps[i][1]));prev.disabled=i===0;next.disabled=i===steps.length-1}
- controls.append(prev,play,next,reset);stage.append(track);if(loopLabel)stage.append(el('div','viz-loop-caption',loopLabel));root.append(stage,details,controls);if(footer)root.append(note(footer));render(0);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ const details=live(),stage=el('div','viz-step-stage');
+ let idx=0,auto=null;
+ const nodes=steps.map((s,i)=>{const b=button('',()=>{auto?.cancel();render(i)},'viz-step');put(b,el('span','viz-step-number',String(i+1)),el('span','viz-step-label',s[0]));track.append(b);return b});
+ function render(i){idx=i;nodes.forEach((b,j)=>{b.classList.toggle('is-past',j<i);b.setAttribute('aria-pressed',String(i===j));b.setAttribute('aria-current',i===j?'step':'false')});details.replaceChildren(el('strong','',steps[i][0]),el('p','',steps[i][1]));}
+ stage.append(track);if(loopLabel)stage.append(el('div','viz-loop-caption',loopLabel));root.append(stage,details,autoHint('Chọn một bước để xem lại.'));if(footer)root.append(note(footer));render(0);
+ auto=autoSequence(track,{advance:()=>render(idx+1),done:()=>idx>=steps.length-1,delay});
 };
 const bars=(items,max,unit='',label='Biểu đồ thanh')=>{
  const graph=el('div','viz-bars');graph.setAttribute('role','group');graph.setAttribute('aria-label',label);
@@ -99,8 +135,8 @@ mount('3. Huấn luyện','Huấn luyện khác suy luận','Hai đường đi d
  const view=el('div'),modes=[
  [['Dữ liệu có nhãn','Ảnh rác + nhãn'],['Dự đoán thử','Mô hình tính'],['So với nhãn','Đo sai khác'],['Cập nhật','Điều chỉnh tham số']],
  [['Ảnh mới','Chưa có nhãn'],['Mô hình đã học','Sử dụng tham số'],['Kết quả','Nhãn dự đoán']]];
- const c=choose(['Huấn luyện','Suy luận'],i=>{view.replaceChildren(flow(modes[i]),el('div','viz-loop-caption',i===0?'↶ Lặp theo dữ liệu để giảm sai khác.':'Không nhất thiết cập nhật trọng số.'),note(i===0?'Mục tiêu: cải thiện khả năng khái quát hóa, không chỉ nhớ ảnh đã gặp.':'Mục tiêu: dùng mô hình đã huấn luyện trên đầu vào mới.'))});
- root.append(c.row,view);c.select(0);
+ const c=choose(['Huấn luyện','Suy luận'],i=>{view.replaceChildren(flow(modes[i]),el('div','viz-loop-caption',i===0?'↶ Lặp theo dữ liệu để giảm sai khác.':'Không nhất thiết cập nhật trọng số.'),note(i===0?'Mục tiêu: cải thiện khả năng khái quát hóa, không chỉ nhớ ảnh đã gặp.':'Mục tiêu: dùng mô hình đã huấn luyện trên đầu vào mới.'))},'Chế độ mô hình',{auto:true,delay:2600});
+ root.append(c.row,view,autoHint('Chọn một chế độ để so sánh lại.'));c.select(0);
 });
 mount('4.2.','Xác suất token tiếp theo','Bấm chọn một token hoặc lấy mẫu theo xác suất giả lập để thấy ngữ cảnh được nối dài.',root=>{
  const chart=bars([['trường',60],['thư viện',25],['sân',15]],100,'%','Xác suất token giả lập');
@@ -119,14 +155,12 @@ mount('4.3.','Attention: thông tin nào liên quan?','Thử chọn một cụm 
  function render(i){btns.forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));b.classList.toggle('is-related',(links[i]||[]).includes(j))});details.replaceChildren(el('strong','','Cụm đang chọn: '+words[i]),el('p','',explanations[i]||'Vị trí và các cụm xung quanh giúp mô hình xây dựng biểu diễn; các liên hệ không cố định.'))}
  render(8);
 });
-mount('5.2.','Diffusion: từ nhiễu đến ảnh có cấu trúc','Kéo số bước hoặc bấm phát để xem chuỗi giảm nhiễu mô phỏng tạo một hình núi.',root=>{
+mount('5.2.','Diffusion: từ nhiễu đến ảnh có cấu trúc','Quan sát chuỗi giảm nhiễu tự động tạo dần hình núi; kéo thanh để xem lại một bước.',root=>{
  const visual=el('div','viz-diffusion'),canvas=el('canvas','viz-pixel-canvas');canvas.width=48;canvas.height=36;canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Mô phỏng hình phong cảnh được tạo dần từ nhiễu');
- const ctx=canvas.getContext('2d'),desc=live(),phases=['Nhiễu ngẫu nhiên','Dấu hiệu bố cục','Hình dạng lớn','Chi tiết dần hiện','Ảnh có cấu trúc','Kết thúc mô phỏng'];let phase=0,timer=null;
+ const ctx=canvas.getContext('2d'),desc=live(),phases=['Nhiễu ngẫu nhiên','Dấu hiệu bố cục','Hình dạng lớn','Chi tiết dần hiện','Ảnh có cấu trúc','Kết thúc mô phỏng'];let phase=0,auto=null;
  const rng=(i)=>{let t=Math.sin(i*12.9898+78.233)*43758.5453;return t-Math.floor(t)};
- const range=slider('Bước mô phỏng',0,5,1,0,n=>{stop();render(n)});
- const play=button('▶ Phát giảm nhiễu',()=>{if(timer){stop();return}if(phase===5)render(0);play.textContent='Ⅱ Tạm dừng';timer=setInterval(()=>{render(phase+1);if(phase===5)stop()},850)},'viz-button viz-primary');
- const reset=button('Làm lại',()=>{stop();render(0)});visual.append(canvas,desc);root.append(visual,range.wrap,put(group('Điều khiển giảm nhiễu'),play,reset),note('Mô phỏng nội suy từ nhiễu sang mẫu pixel cố định, không chạy mô hình diffusion thật; giúp quan sát ý tưởng giảm nhiễu theo bước.'));
- function stop(){if(timer)clearInterval(timer);timer=null;play.textContent='▶ Phát giảm nhiễu'}
+ const range=slider('Bước mô phỏng',0,5,1,0,n=>{auto?.cancel();render(n)});
+ visual.append(canvas,desc);root.append(visual,range.wrap,autoHint('Kéo thanh để xem từng bước.'),note('Mô phỏng nội suy từ nhiễu sang mẫu pixel cố định, không chạy mô hình diffusion thật; giúp quan sát ý tưởng giảm nhiễu theo bước.'));
  function render(s){phase=Math.min(5,s);setSlider(range,phase);const noise=[1,.78,.54,.34,.14,0][phase];for(let y=0;y<36;y++)for(let x=0;x<48;x++){
   const h1=21-Math.max(0,16-Math.abs(x-15)*1.05),h2=24-Math.max(0,19-Math.abs(x-34)*.92);
   let c=y>27?[37,91,79]:y>h1&&x<31?[59,103,118]:y>h2?[84,137,136]:[189,222,230];
@@ -135,13 +169,13 @@ mount('5.2.','Diffusion: từ nhiễu đến ảnh có cấu trúc','Kéo số b
   const rgb=c.map((v,j)=>Math.round(v*(1-noise)+rand[j]*noise));
   ctx.fillStyle='rgb('+rgb.join(',')+')';ctx.fillRect(x,y,1,1);
  }desc.replaceChildren(el('strong','',phases[phase]),el('p','','Bước '+phase+'/5 · '+(phase===5?'Mẫu minh họa hoàn chỉnh.':'Nhiễu mô phỏng còn '+Math.round(noise*100)+'%.')))}
- render(0);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ render(0);auto=autoSequence(canvas,{advance:()=>render(phase+1),done:()=>phase>=5,delay:850});
 });
 mount('5.3.','GAN: hai mạng đối kháng','Theo dõi mẫu tổng hợp và dữ liệu thật đi đến cùng bộ phân biệt.',root=>{
  const diagram=el('div','viz-gan');const gen=flow([['Vector tiềm ẩn','Đầu vào giả lập'],['Generator','Tạo mẫu'],['Mẫu tổng hợp','G(z)']]);const real=el('div','viz-real-stream','Dữ liệu thực ───────────────→');const disc=el('div','viz-discriminator');disc.append(el('strong','','Discriminator'),el('span','','Phân biệt thật / tổng hợp'));
  diagram.append(gen,real,disc);root.append(diagram);
- const out=live();const c=choose(['Tạo mẫu','Phân biệt','Cập nhật','Khi sử dụng'],i=>{diagram.dataset.phase=i;const a=[['Generator tạo mẫu','Từ vector tiềm ẩn, bộ sinh tạo ra một mẫu tổng hợp.'],['Discriminator đánh giá','Nhận mẫu thực và mẫu tổng hợp; học phân biệt hai nguồn.'],['Tín hiệu học','Bộ sinh và bộ phân biệt được tối ưu theo mục tiêu đối kháng.'],['Sinh mẫu mới','Khi đã huấn luyện, chỉ cần generator trong nhiều tình huống.']][i];out.replaceChildren(el('strong','',a[0]),el('p','',a[1]));});
- root.append(c.row,out);c.select(0);
+ const out=live();const c=choose(['Tạo mẫu','Phân biệt','Cập nhật','Khi sử dụng'],i=>{diagram.dataset.phase=i;const a=[['Generator tạo mẫu','Từ vector tiềm ẩn, bộ sinh tạo ra một mẫu tổng hợp.'],['Discriminator đánh giá','Nhận mẫu thực và mẫu tổng hợp; học phân biệt hai nguồn.'],['Tín hiệu học','Bộ sinh và bộ phân biệt được tối ưu theo mục tiêu đối kháng.'],['Sinh mẫu mới','Khi đã huấn luyện, chỉ cần generator trong nhiều tình huống.']][i];out.replaceChildren(el('strong','',a[0]),el('p','',a[1]));},'Giai đoạn GAN',{auto:true,delay:1650});
+ root.append(c.row,out,autoHint('Chọn giai đoạn để xem lại.'));c.select(0);
 });
 mount('5.4.','VAE: biểu diễn tiềm ẩn','Di chuyển điểm lấy mẫu z và quan sát biến thể hình học giả lập.',root=>{
  const layout=el('div','viz-vae-layout'),latent=el('div','viz-latent'),dot=el('span','viz-latent-dot'),shape=el('div','viz-vae-shape'),sample=el('div','viz-vae-sample');
@@ -201,13 +235,17 @@ mount('5.1.','Prompt ảnh: bố cục và mục đích','Thử các yêu cầu 
  function render(){poster.dataset.palette=color;poster.dataset.direction=direction;$('.viz-output-text',out).textContent='Poster tuyên truyền trường học xanh; bảng màu '+palettes[color].toLowerCase()+', bố cục '+orient[direction].toLowerCase()+', tiêu đề rõ và không chứa thông tin cá nhân.'}
  c1.select(0);c2.select(0);
 });
-mount('6.2.','Nội suy khung hình','Quan sát vị trí giữa hai khung gốc A và B. Kéo thanh hoặc chạy mô phỏng.',root=>{
+mount('6.2.','Nội suy khung hình','Khung trung gian tự thay đổi từ A đến B. Kéo thanh để xem lại vị trí bất kỳ.',root=>{
  const row=el('div','viz-frames'),frames=[];
  ['Khung A','Khung trung gian','Khung B'].forEach((t,i)=>{const tile=el('div','viz-frame'),scene=el('div','viz-frame-scene'),ball=el('div','viz-frame-ball');scene.append(ball);tile.append(el('strong','',t),scene);row.append(tile);frames.push(ball)});
- let position=50,timer=null;const s=slider('Vị trí thời gian (%)',0,100,5,50,n=>{stop();render(n)});
- const play=button('▶ Phát nội suy',()=>{if(timer){stop();return}render(0);play.textContent='Ⅱ Tạm dừng';timer=setInterval(()=>{render(Math.min(100,position+5));if(position===100)stop()},90)},'viz-button viz-primary');const f=live();
- root.append(row,s.wrap,put(group('Điều khiển nội suy'),play,button('Về giữa',()=>{stop();render(50)})),f,note('Mô phỏng nội suy vị trí tuyến tính của một vật thể; video thật có chuyển động phức tạp, che khuất và lỗi tạo ảnh.'));
- function stop(){if(timer)clearInterval(timer);timer=null;play.textContent='▶ Phát nội suy'}function render(n){position=n;setSlider(s,n);frames[0].style.left='12%';frames[1].style.left=(12+n*.76)+'%';frames[2].style.left='88%';f.textContent='Vị trí thời gian '+n+'%: khung giữa được ước lượng từ hai khung gốc.'}render(50);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ let position=0,tick=0,auto=null;const s=slider('Vị trí thời gian (%)',0,100,5,0,n=>{auto?.cancel();render(n)});
+ const f=live();
+ root.append(row,s.wrap,f,autoHint('Kéo thanh để chọn vị trí.'),note('Mô phỏng nội suy vị trí tuyến tính của một vật thể; video thật có chuyển động phức tạp, che khuất và lỗi tạo ảnh.'));
+ function render(n){position=n;setSlider(s,n);frames[0].style.left='12%';frames[1].style.left=(12+n*.76)+'%';frames[2].style.left='88%';f.textContent='Vị trí thời gian '+n+'%: khung giữa được ước lượng từ hai khung gốc.'}
+ render(motionPreference.matches?50:0);
+ // Finish at the meaningful midpoint, after passing through the whole sequence.
+ auto=autoSequence(row,{advance:()=>{tick++;render(tick<=20?tick*5:Math.max(50,100-(tick-20)*5))},done:()=>tick>=30,delay:110});
+
 });
 }
 if(num===5){
