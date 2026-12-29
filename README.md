@@ -25,3 +25,8 @@ GitHub Pages xuất bản từ nhánh `main`, thư mục gốc. Không đưa b�
 ## Tự động chạy mô phỏng — 29/12/2026
 - Chuỗi các bước, huấn luyện/suy luận, GAN, diffusion và nội suy khung hình tự chạy một lượt khi mô hình vào vùng quan sát; tạm hoãn khi cuộn khỏi mô hình hoặc chuyển tab, tiếp tục khi quay lại.
 - Bỏ toàn bộ nút Phát/Tạm dừng; nhấn bước hoặc kéo thanh để học sinh tự điều khiển, các thao tác không bị tự động ghi đè. Tôn trọng tùy chọn giảm chuyển động. Không chạy lặp gây mất tập trung.
+
+## Toàn bộ 33 minh họa tự động — 29/12/2026
+- 33/33 minh họa dùng chuỗi trạng thái định sẵn; tự phát khi vào vùng quan sát, tạm hoãn ngoài vùng quan sát hoặc khi tab ẩn, tự trình diễn lại khi đã hoàn tất và cuộn ra rồi quay lại.
+- Xóa toàn bộ nút, thanh trượt, checkbox và lựa chọn thao tác bên trong minh họa; thay bằng nhãn trạng thái, thanh đo không tương tác và chỉ số tự động. Tùy chọn giảm chuyển động giữ các trạng thái kiến thức, bỏ hiệu ứng chuyển tiếp.
+- 20 mục tiêu luôn hiển thị, không cần thao tác để xem từng nhóm. Không thay đổi 190 câu hỏi, nội dung bài hay QR; không công khai đáp án giáo viên. Tăng phiên bản CSS/JS lên v3.
