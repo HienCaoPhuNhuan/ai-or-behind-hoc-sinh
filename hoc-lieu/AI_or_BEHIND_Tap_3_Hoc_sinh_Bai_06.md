@@ -384,7 +384,7 @@ Sáu dạng luyện giống các bài trước. Mỗi câu có thể làm trên 
 | 1. Tổng | A. 60% |
 | 2. Trung bình, làm tròn đến 2 chữ số sau dấu phẩy | B. 20 kg |
 | 3. Tỷ trọng tuần 2 trong tổng | C. 6,67 kg |
-| 4. Mức tăng tuần 2 so với tuần 1 | D. 40% |
+| 4. Tỷ lệ tăng từ tuần 1 đến tuần 2 (tính theo % so với tuần 1) | D. 40% |
 
 **Chọn sơ đồ (20)**
 
