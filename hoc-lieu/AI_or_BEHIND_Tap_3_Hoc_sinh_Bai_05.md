@@ -390,7 +390,7 @@ Em có thể làm 20 câu này trên giấy. Thay thao tác kéo thả bằng c�
 **GAI-B05-08 [VD, 3.3].** Em giải bài toán 15 × 4 + 2. Ba đầu ra là 62, 62 và 60. Phản ứng tốt nhất khi áp dụng self-consistency?
 - A. Chọn 60 vì ít người chọn.
 - B. Tin 62 mà không kiểm tra.
-- C. Nhận ra hai hướng đồng thuận và đối chiếu phép tính độc lập trước khi chốt.
+- C. Ghi nhận hai lượt cho cùng kết quả và tự tính lại trước khi chốt.
 - D. Khẳng định mọi câu trả lời đều đúng.
 
 **GAI-B05-09 [TH, 3.3].** Trước khi viết lời giải thích, em yêu cầu AI đề xuất khái niệm có thể liên quan và kiểm chứng chúng để dùng ở câu trả lời cuối. Đặc trưng kỹ thuật nào nổi bật?
